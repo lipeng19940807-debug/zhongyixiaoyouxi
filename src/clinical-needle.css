@@ -1,0 +1,59 @@
+.clinical-needle-entry {
+  margin: 2px 0 10px;
+  padding: 11px 12px;
+  border: 1px solid #9ab49c;
+  border-radius: 12px;
+  background: #e8eee0;
+  color: #254e42;
+}
+.clinical-needle-entry > div { display: flex; align-items: center; gap: 8px; }
+.clinical-needle-entry h3 { margin: 0; color: inherit; }
+.clinical-needle-entry p { margin: 4px 0 6px; }
+.clinical-needle-entry button,
+.clinical-needle-options button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 10px;
+  border: 1px solid #a8baa2;
+  border-radius: 9px;
+  background: #fcf8e9;
+  color: #265245;
+  font: inherit;
+  text-align: left;
+  touch-action: manipulation;
+}
+.clinical-needle-entry button svg,
+.clinical-needle-options button svg { flex: none; }
+.clinical-needle-board { padding: 0; }
+.clinical-needle-timing-shell { height: 100%; overflow-y: auto; }
+.clinical-needle-scroll { min-height: 0; padding: 12px 15px 6px; }
+.clinical-needle-scroll h2 { margin: 0; color: #295749; }
+.clinical-needle-scroll blockquote {
+  margin: 8px 0;
+  padding: 7px 10px;
+  border-left: 3px solid #7e9f83;
+  background: #f1eedc;
+}
+.clinical-needle-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+.clinical-needle-options button[aria-pressed="true"] { background: #e0ecdb; border-color: #688e77; }
+.clinical-needle-options button:disabled[aria-pressed="false"] { opacity: .68; }
+.clinical-needle-options small,
+.clinical-needle-record small { color: #5b6956; }
+.clinical-needle-source { margin-top: 9px; }
+.clinical-needle-source summary { min-height: 44px; padding-block: 9px; cursor: pointer; }
+.clinical-needle-source a { display: block; margin-bottom: 8px; color: #255b4c; }
+.clinical-needle-note,
+.clinical-needle-stock,
+.clinical-needle-status { margin: 3px 0; font-size: calc(12px * var(--game-font-scale, 1)); line-height: 1.45; }
+.clinical-needle-status { color: #754f2b; }
+.clinical-needle-footer { padding-block: 7px; }
+.clinical-needle-footer .care-quiet { min-height: 44px; }
+.clinical-needle-record section + section { margin-top: 10px; }
+.clinical-needle-record h4 { margin: 0 0 3px; color: #295749; }
+.clinical-needle-record p { margin: 3px 0; }
+.clinical-needle-record ol { margin: 0; padding: 0; list-style: none; }
+.clinical-needle-record li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; padding: 5px 0; border-bottom: 1px solid #d9cdb1; }

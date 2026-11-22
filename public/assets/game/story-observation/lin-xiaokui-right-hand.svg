@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 600" role="img">
+<title>虚构病例示意：林小葵右手手背</title>
+<defs><linearGradient id="paper" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#fff7e5"/><stop offset="1" stop-color="#e6c89d"/></linearGradient><linearGradient id="skin" x2="1" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f1bc95"/><stop offset=".52" stop-color="#dc997a"/><stop offset="1" stop-color="#b77860"/></linearGradient><radialGradient id="texture"><stop stop-color="#e5c3a8"/><stop offset="1" stop-color="#e5c3a8" stop-opacity="0"/></radialGradient></defs>
+<rect width="450" height="600" fill="url(#paper)"/>
+<rect x="17" y="17" width="416" height="566" rx="21" fill="none" stroke="#b39062" stroke-width="2"/>
+<path d="M0 490Q144 414 450 496V600H0Z" fill="#ead8b3" opacity=".60"/>
+<path d="M164 572Q181 513 144 458Q126 426 105 397L72 360Q50 334 62 315Q72 298 91 300Q111 300 147 347L167 366Q173 355 162 331L139 236Q120 160 125 112Q127 91 145 90Q164 90 172 111L190 204L202 285L205 166L207 63Q207 34 226 29Q249 24 256 54L268 169L273 271L280 176L287 85Q290 63 307 61Q326 60 331 86L333 172L333 283L345 221L354 152Q358 133 373 133Q391 132 395 153L388 226L380 314Q394 358 368 435Q351 506 333 572Z" fill="url(#skin)" stroke="#94664e" stroke-width="2.3"/>
+<path fill="none" stroke="#925a46" stroke-opacity=".42" stroke-width="2" d="M146 133q12-12 24-5m42-58q16-13 42-3m35 28q14-12 35-6m32 80q19-9 33-3m-235 67q15-9 33-7m24-48q23-11 50-5m22 2q20-11 45-5m16 52q22-9 40-4"/>
+<ellipse cx="165" cy="245" rx="29" ry="24" fill="url(#texture)" opacity=".87"/>
+<path d="M151 240l10-4m-8 13l9-4m4 1l8-4m-12 12l8-4m2-14l5 3m-1 12l6-3" stroke="#f4dec4" stroke-width="2.3" stroke-linecap="round"/>
+<path d="M176 420Q244 404 283 421M211 366l3 48m52-61l6 58m51-52l-12 61" stroke="#9d6b54" stroke-width="2.2" fill="none" opacity=".23"/>
+</svg>

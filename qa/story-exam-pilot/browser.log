@@ -1,0 +1,27 @@
+申雁岚 430×932 真问答→圈选→脉台触控(5/9)→缺口→判断→结案
+孟鹭 390×844 真问答→圈选→脉台触控(5/9)→缺口→判断→结案
+许照 390×844 真问答→圈选→脉台触控(5/9)→缺口→判断→结案
+locator.tap: Timeout 18000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '暂不确定', exact: true }).last()[22m
+
+    at tap (/Users/lipeng1/Desktop/中医练习生/story-exam-pilot-candidate-20261121/qa/story-exam-pilot/pilot-browser.cjs:5:82)
+    at /Users/lipeng1/Desktop/中医练习生/story-exam-pilot-candidate-20261121/qa/story-exam-pilot/pilot-browser.cjs:32:9
+    at async /Users/lipeng1/Desktop/中医练习生/story-exam-pilot-candidate-20261121/qa/story-exam-pilot/pilot-browser.cjs:8:2 {
+  log: [
+    "  - waiting for getByRole('button', { name: '暂不确定', exact: true }).last()"
+  ],
+  name: 'TimeoutError'
+}
+locator.tap: Timeout 18000ms exceeded.
+Call log:
+[2m  - waiting for getByRole('button', { name: '暂不确定', exact: true }).last()[22m
+
+    at tap (/Users/lipeng1/Desktop/中医练习生/story-exam-pilot-candidate-20261121/qa/story-exam-pilot/pilot-browser.cjs:5:82)
+    at /Users/lipeng1/Desktop/中医练习生/story-exam-pilot-candidate-20261121/qa/story-exam-pilot/pilot-browser.cjs:32:9
+    at async /Users/lipeng1/Desktop/中医练习生/story-exam-pilot-candidate-20261121/qa/story-exam-pilot/pilot-browser.cjs:8:2 {
+  log: [
+    "  - waiting for getByRole('button', { name: '暂不确定', exact: true }).last()"
+  ],
+  name: 'TimeoutError'
+}

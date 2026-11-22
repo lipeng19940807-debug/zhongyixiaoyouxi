@@ -1,0 +1,44 @@
+.clinic-app .care-settlement-scene{--settlement-scene-height:0px;padding:0;background:#fbf3e2}
+.clinic-app .care-settlement-scene>.care-backdrop{display:none}
+.clinic-app .care-settlement-scene>.care-header{padding:10px 14px;background:#245b4c;color:#fff3d6;gap:10px}
+.clinic-app .care-settlement-scene .care-header>div{display:block;text-align:center;padding-right:44px}
+.clinic-app .care-settlement-scene .care-header h1{color:#fff3d6;font-size:24px!important}
+.clinic-app .care-settlement-scene .care-header p{color:#e9dfc4;background:transparent;border:0;padding:2px 0;margin:0;font-size:12px}
+.clinic-app .care-settlement-scene .care-header>button{background:#ffffff12;color:#fff3d6;border:1px solid #bad0b755;border-radius:50%}
+.clinic-app .care-settlement-scene .settlement-scroll{padding-top:18px;background:linear-gradient(90deg,#d0b7820c,transparent 20%,transparent 80%,#d0b7820c)}
+.course-preview{border-bottom:1px solid #cfbc98;padding:0 0 16px}
+.course-kicker{display:flex;align-items:center;gap:6px;color:#4d7055;flex-wrap:wrap;font-size:12px}
+.course-kicker b{margin-left:auto;background:#efe3c8;border:1px solid #d7c49f;border-radius:12px;padding:3px 8px;color:#745e3d;font-weight:500;font-size:11px}
+.clinic-app .course-preview h2{font:700 27px/1.35 TraineeKai,"Kaiti SC","Songti SC",serif;color:#285d49;margin:14px 0 8px}
+.clinic-app .course-uncertain h2,.clinic-app .course-partial h2,.clinic-app .course-missing h2{color:#7f6032}
+.clinic-app .course-explanation{font-size:14px;line-height:1.8;margin:0 0 10px;color:#65553e}
+.course-timing{display:flex;align-items:center;gap:10px;margin:16px 0;padding:12px 0;color:#42654f;font-size:13px}
+.course-timing-line{height:1px;flex:1;background:#a6b190;position:relative}
+.course-timing-line:before,.course-timing-line:after{content:"";position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:#5a8061}
+.course-timing-line:after{right:0}
+.course-timing strong{font-size:22px;font-family:TraineeKai,"Songti SC",serif}
+.course-timing small{display:block;font:400 12px/1.6 sans-serif;text-align:right;color:#6c6c4e}
+.course-goal{display:grid;grid-template-columns:1fr 20px 1fr;align-items:center;gap:5px 7px;border-top:1px solid #e0d3ba;padding:12px 0}
+.course-goal>b{grid-column:1/-1;font-size:16px;color:#375a47}
+.clinic-app .course-goal p{font-size:13px;line-height:1.7;margin:0;color:#75664e}
+.course-goal>strong{font-size:14px;line-height:1.65;color:#42654f;font-weight:600}
+.course-goal>svg{color:#a28c61}
+.course-goal>small{grid-column:3;font-size:11px;line-height:1.6;color:#827153}
+.clinic-app .course-footnote{font-size:12px;line-height:1.7;margin:10px 0 0;color:#7f715c}
+.course-relationship{padding:0 0 16px;border-bottom:1px solid #cfbc98}
+.course-link{display:flex;gap:9px;padding-top:12px;color:#8b6639;align-items:flex-start}
+.course-link>svg{flex:none;margin-top:2px}
+.course-link[data-supported=true]{color:#436d4f}
+.course-link b{font-size:14px}
+.clinic-app .course-link p{font-size:13px;color:#695b46;line-height:1.7;margin:3px 0 0}
+.course-detail summary{min-height:44px;line-height:1.5;padding:12px 0;color:#7e5a2d;font-size:13px;cursor:pointer}
+.clinic-app .course-detail p{font-size:13px;line-height:1.7;margin:5px 0}
+.course-received{padding:14px;background:#e8edd8;border-left:3px solid #5f805d;margin:16px 0;font-size:14px;line-height:1.7}
+.clinic-app .course-received p{font-size:14px;line-height:1.8;margin:8px 0}
+.course-received small{font-size:11px;color:#6a7057}
+.clinic-app .course-score-heading{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:22px 0 8px;font-size:18px;color:#4b4936}
+.course-score-heading small{font:400 12px sans-serif;color:#7f715c}
+.clinic-app .care-settlement-scene .settlement-overview{min-height:68px}
+.clinic-app .care-settlement-scene .settlement-total strong{font-size:38px}
+.clinic-app .care-settlement-scene .settlement-conclusion h2{font-size:22px!important}
+@media(max-width:350px){.clinic-app .course-preview h2{font-size:24px}.course-kicker b{margin-left:0}.course-timing strong{font-size:20px}.course-goal{grid-template-columns:1fr 16px 1fr;gap:5px}}

@@ -1,0 +1,205 @@
+{
+  "scope": "production domain functions and serialized restart each visit; first seven completed with stock and real prescriptions; separate browser clicks",
+  "visits": [
+    {
+      "caseId": "clinic-qinghe",
+      "day": 1
+    },
+    {
+      "caseId": "clinic-wind",
+      "day": 2
+    },
+    {
+      "caseId": "clinic-blood",
+      "day": 2
+    },
+    {
+      "caseId": "clinic-food",
+      "day": 3
+    },
+    {
+      "caseId": "clinic-qiblood",
+      "day": 3
+    },
+    {
+      "caseId": "clinic-yin",
+      "day": 4
+    },
+    {
+      "caseId": "clinic-stiff",
+      "day": 4
+    },
+    {
+      "caseId": "story-zhou-lan",
+      "day": 5,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-lin-xiaokui",
+      "day": 5,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-xu-zhao",
+      "day": 6,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-chen-ahe",
+      "day": 6,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-jiang-ling",
+      "day": 7,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-song-yuqiao",
+      "day": 7,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-liang-jianping",
+      "day": 8,
+      "route": "settlement",
+      "storyObservation": null
+    },
+    {
+      "caseId": "story-zhao-wenyuan",
+      "day": 9,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-su-yunzhi",
+      "day": 9,
+      "route": "settlement",
+      "storyObservation": null
+    },
+    {
+      "caseId": "story-lu-qian",
+      "day": 10,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-ji-hongsheng",
+      "day": 10,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-bai-weiyang",
+      "day": 11,
+      "route": "settlement",
+      "storyObservation": null
+    },
+    {
+      "caseId": "story-wen-ling",
+      "day": 12,
+      "route": "settlement",
+      "storyObservation": null
+    },
+    {
+      "caseId": "story-fang-baizhou",
+      "day": 12,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-he-chungu",
+      "day": 13,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-shen-yanzhi",
+      "day": 13,
+      "route": "settlement",
+      "storyObservation": null
+    },
+    {
+      "caseId": "story-jiang-fu",
+      "day": 14,
+      "route": "settlement",
+      "storyObservation": null
+    },
+    {
+      "caseId": "story-liang-tang",
+      "day": 14,
+      "route": "settlement",
+      "storyObservation": null
+    },
+    {
+      "caseId": "story-meng-lu",
+      "day": 15,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-shao-pingzhou",
+      "day": 15,
+      "route": "settlement",
+      "storyObservation": null
+    },
+    {
+      "caseId": "story-qiao-rui",
+      "day": 16,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-cui-yunqiao",
+      "day": 16,
+      "route": "settlement",
+      "storyObservation": null
+    },
+    {
+      "caseId": "story-liu-shuyu",
+      "day": 17,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-tang-zhenzhou",
+      "day": 18,
+      "route": "settlement",
+      "storyObservation": null
+    },
+    {
+      "caseId": "story-wen-jingli",
+      "day": 18,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-shen-yanlan",
+      "day": 19,
+      "route": "settlement",
+      "storyObservation": "unknown"
+    },
+    {
+      "caseId": "story-ding-guanhai",
+      "day": 20,
+      "route": "settlement",
+      "storyObservation": null
+    },
+    {
+      "caseId": "story-tian-maizhi",
+      "day": 20,
+      "route": "settlement",
+      "storyObservation": null
+    }
+  ],
+  "total": 35,
+  "day": 20,
+  "pending": [],
+  "next": "trialEnd"
+}

@@ -1,0 +1,87 @@
+/* A single vertical observation sheet. Image gestures remain local to the canvas. */
+.clinic-app.observation-active .live-container{background:#f8f1e2}
+.observe-play,.observe-play:has(.observe-actions[data-can-keep=true]){display:flex;flex-direction:column;gap:0;height:100%;overflow-y:auto;overflow-x:hidden;padding:0 16px 20px;background:#f8f1e2;user-select:none;scrollbar-width:thin}
+.observe-play>*{flex-shrink:0}
+.observe-play .observe-heading{position:sticky;top:0;z-index:10;margin:0 -16px;padding:6px 12px;height:62px;grid-template-columns:44px minmax(0,1fr) 54px;background:#214f43;color:#fff6df}
+.observe-play .observe-heading>div{height:auto;background:none;padding:0}
+.clinic-app .observe-play .observe-heading h1{color:#fff6df!important;font-family:inherit!important;font-size:21px!important;letter-spacing:0}
+.observe-play .observe-heading small{color:#dce7d2!important}
+.observe-play .observe-heading>button{background:transparent;border:0;box-shadow:none;color:#fff6df}
+.observe-play .observe-route{display:flex;margin:0;padding:4px 0;height:auto;border:0;border-bottom:1px solid #d7c9ae;border-radius:0;background:transparent;box-shadow:none}
+.observe-play .observe-route button{min-height:40px}
+.observe-play .paper-surface{border:0;border-image:none;background:transparent;filter:none;box-shadow:none;border-radius:0}
+.observe-play .observe-count{padding:6px 0;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left}
+.clinic-app .observe-play .observe-count h2{font-family:inherit!important;font-size:17px!important;letter-spacing:0;margin:0!important;white-space:nowrap}
+.observe-play .observe-count>div{display:flex;gap:7px;flex-wrap:wrap;justify-content:flex-end}
+.observe-play .observe-count span{font-family:inherit;font-size:11px;padding:5px 7px;border:0;background:#eee5d2;border-radius:5px;gap:3px}
+.observe-play .observe-count .confirmed-count{background:#e3ebd7}
+.observe-play .observe-canvas{height:clamp(232px,35vh,310px);min-height:232px;border:1px solid #c7b596;border-radius:12px;box-shadow:none}
+.observe-stage[data-tool=pan]{cursor:grab}
+.observe-stage[data-tool=pan]:active{cursor:grabbing}
+.observe-play .observe-picture-tools{left:6px;bottom:7px;top:auto;flex-direction:row;max-height:none;border-radius:12px}
+.observe-play .observe-picture-tools button:last-child{border-top:0;width:auto;min-width:44px;padding:0 10px;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-size:12px;font-weight:700;white-space:nowrap}
+.observe-play .observe-picture-tools button:last-child>span{min-width:0;font-size:12px}
+.observe-play .observe-record-button{font-size:12px!important;width:auto;right:6px;bottom:7px;padding:0 10px}
+.observe-play .observe-workbench{padding:10px 0!important;min-height:0;height:auto;overflow:visible;text-align:left;border-bottom:1px solid #ded1b7}
+.clinic-app .observe-play .observe-workbench h2,.clinic-app .observe-play[data-ob-state=complete] .observe-workbench h2{font:700 calc(19px * var(--game-font-scale,1))/1.4 -apple-system,"PingFang SC",sans-serif!important;margin:0 0 6px!important;justify-content:flex-start}
+.observe-play .observe-workbench p,.observe-play[data-ob-state=complete] .observe-workbench p{font:calc(13px * var(--game-font-scale,1))/1.55 -apple-system,"PingFang SC",sans-serif;margin:4px 0}
+.observe-play .observe-workbench .observe-choices{max-height:none;overflow:visible;gap:7px;margin:6px 0}
+.observe-play .observe-workbench .observe-choices button{min-height:44px;white-space:normal;font-family:inherit;font-size:14px;line-height:1.4;background:#fffaf0;border:1px solid #d2bd94;border-radius:9px;padding:8px}
+.observe-inline-confirmed{display:flex;align-items:center;gap:6px;padding:7px 10px;margin:2px 0 6px;border:1px solid #aac092;border-radius:9px;background:#e6eed8;color:#1e5d46;font:700 calc(13px * var(--game-font-scale,1))/1.45 -apple-system,"PingFang SC",sans-serif}
+.observe-inline-confirmed svg{flex:none}
+.observe-gesture-hint{font-size:calc(12px * var(--game-font-scale,1))!important;color:#6c634f;margin:4px 0 2px!important}
+.observe-slider-fold{margin-top:12px;border:1px solid #d8c8a9;border-radius:10px;background:#fbf5e8;padding:4px 10px 8px}
+.observe-slider-fold summary{display:flex;align-items:center;min-height:44px;cursor:pointer;font-size:13px;font-weight:600;color:#4a6049}
+.observe-play .observe-actions,.observe-play .observe-actions[data-can-keep=true]{padding:8px 0 0;height:auto;display:flex;flex-direction:column;gap:5px;background:none;border:0;position:static;box-shadow:none}
+.observe-play .observe-primary,.observe-sheet .observe-primary,.observe-play .observe-actions[data-can-keep=true]>.observe-primary{background:#245f4d;color:#fff8e3!important;border:1px solid #b69d68;border-radius:12px;min-height:48px;font:700 calc(16px * var(--game-font-scale,1))/1.4 -apple-system,"PingFang SC",sans-serif!important;letter-spacing:0;padding:10px 12px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-shadow:none}
+.observe-play .observe-primary:disabled{background:#e4ddcd!important;color:#776e5a!important;border:1px solid #d2c6ad;border-radius:12px;font-size:16px!important}
+.observe-play .observe-secondary,.observe-sheet .observe-secondary{min-height:44px;width:100%;padding:10px;background:transparent;border:1px solid #ccb992;border-radius:10px;color:#315b48;font:14px/1.5 inherit}
+.observe-exit-review{min-height:44px;background:transparent;border:0;color:#8a683a;font-size:12px;text-decoration:underline}
+.observe-play .observe-supporting{display:flex;justify-content:center;gap:18px}
+.observe-play .observe-supporting button{font-size:12px;color:#6d745e;background:transparent;border:0}
+.observe-review-summary{font-size:13px;color:#768066}
+.observe-review-list p{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #e2d6bb;margin:0}
+.observe-review-list b{color:#295e49}
+.observe-transition{padding:12px 14px;background:#e9eedf;border-radius:10px;margin:16px 0;color:#3c5b49}
+.observe-transition small{color:#3e7057;font-weight:700}
+.observe-transition p{font-size:13px;margin:5px 0}
+.observe-simulation-note{font-size:11px;color:#80755f}
+@media(max-width:350px){.observe-play,.observe-play:has(.observe-actions[data-can-keep=true]){padding-inline:12px}.observe-play .observe-heading{margin-inline:-12px}.observe-play .observe-count{align-items:flex-start;flex-direction:column}.observe-play .observe-canvas{height:270px}.observe-play .observe-workbench .observe-choices{grid-template-columns:1fr 1fr}}
+
+/* Keep the feedback card aligned with the observation image at every text size. */
+.observe-play .observe-workbench.needs-review{outline:none;animation:none;width:100%;min-width:0}
+.observe-play .observe-workbench .observe-contrast{width:100%;min-width:0;margin:9px 0 0}
+.observe-play .observe-workbench .observe-contrast>div{width:100%;min-width:0;padding:10px 12px;border-radius:10px;flex-wrap:wrap}
+.observe-play .observe-workbench .observe-contrast span{min-width:0}
+.observe-play .observe-workbench .observe-contrast b{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.observe-play .observe-workbench.needs-review{padding:14px!important;border:1px solid #dfd0b6;border-radius:14px;background:#fbf4e6}
+.observe-play .observe-workbench.needs-review .observe-contrast>div{min-height:44px}
+
+/* Explicit redraw intent lets a new stroke start inside the previous ring. */
+.observe-play .observe-stage[data-redraw=true] .observe-circle{pointer-events:none}
+
+.observe-story-hotspot{position:absolute;z-index:5;width:44px;height:44px;transform:translate(-50%,-50%);display:grid;place-items:center;padding:0;border:2px solid #fff3ca;border-radius:50%;background:#226449;color:#fff5cf;box-shadow:0 0 0 3px #245d4dc2,0 2px 9px #142f29bf;touch-action:manipulation;cursor:pointer}
+.observe-story-hotspot-eye::before{content:"";position:absolute;left:calc(50% - 1px);top:-16px;height:15px;width:2px;background:#f9edcb;box-shadow:0 0 0 1px #245d4d;pointer-events:none}
+.observe-story-hotspot:focus-visible,.observe-story-fallback:focus-visible{outline:2px solid #d38327;outline-offset:2px}
+.observe-story-fallback{min-height:44px;border:1px solid #a1b48f;border-radius:9px;background:#eff3e5;color:#235742;padding:4px 10px;font-weight:700;margin:3px 0;}
+.observe-story-boundary small{display:block}
+.observe-story-hotspot>svg{pointer-events:none}
+
+.observe-route .story-observe-patient-reference{display:inline-flex;align-items:center;gap:5px}
+.story-observe-patient-reference img{width:36px;height:39px;object-fit:cover;object-position:center 28%;border:1px solid #b6a37b;border-radius:7px;}
+
+/* Persistent part selection bar & location-only help list. */
+.observe-part-bar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0 0 8px}
+.observe-part-bar-label{font-size:calc(12px * var(--game-font-scale,1));font-weight:700;color:#6c5c40;margin-right:2px}
+.observe-part-chip{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:5px 11px;border-radius:999px;border:1px solid #c7b48d;background:#fffaf0;color:#315b48;font:700 calc(13px * var(--game-font-scale,1))/1.2 -apple-system,"PingFang SC",sans-serif;cursor:pointer;touch-action:manipulation;transition:background .15s,border-color .15s}
+.observe-part-chip.is-active{background:#235e4a;border-color:#235e4a;color:#fff8e3;box-shadow:0 2px 5px #235e4a33}
+.observe-part-chip.is-confirmed{background:#e4edd6;border-color:#9eb587;color:#1e5c45;opacity:.92}
+.observe-part-chip.is-locked{background:#efe7d5;border-color:#d2c3a4;color:#78684c;opacity:.85}
+.observe-help-list{display:flex;flex-direction:column;gap:8px;margin:10px 0 14px}
+.observe-help-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px solid #dfd1b5;border-radius:10px;background:#fcf7ea}
+.observe-help-row>div{min-width:0}
+.observe-help-row b{display:block;font-size:14px;color:#342617}
+.observe-help-row small{display:block;font-size:12px;color:#6f6147;margin-top:2px;line-height:1.45}
+.observe-help-done{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#1e5d46;white-space:nowrap}
+.observe-help-locked{font-size:12px;font-weight:700;color:#7a6745;white-space:nowrap}
+.observe-help-locate{min-height:38px;padding:5px 12px;border:1px solid #245f4d;border-radius:9px;background:#245f4d;color:#fff8e3;font:700 13px/1 -apple-system,"PingFang SC",sans-serif;white-space:nowrap;cursor:pointer}

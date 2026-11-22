@@ -1,0 +1,463 @@
+.clinic-app .care-settlement-scene {
+  --settlement-paper: #fbf3e2;
+  --settlement-ink: #3d3022;
+  --settlement-muted: #695642;
+  --settlement-jade: #226650;
+  --settlement-line: #d8c9b2;
+  --settlement-gutter: clamp(14px, 5vw, 22px);
+  --settlement-scene-height: clamp(66px, 13vh, 108px);
+  --settlement-scale: var(--game-font-scale, 1);
+  padding: calc(var(--game-top, 0px) + var(--settlement-scene-height)) 0 var(--game-bottom, 0px);
+  background: var(--settlement-paper);
+  color: var(--settlement-ink);
+  font-size: calc(15px * var(--settlement-scale));
+}
+
+.care-settlement-scene > .care-backdrop {
+  inset: 0 0 auto;
+  height: calc(var(--settlement-scene-height) + var(--game-top, 0px) + 20px);
+  -webkit-mask-image: linear-gradient(#000 72%, transparent);
+  mask-image: linear-gradient(#000 72%, transparent);
+}
+
+.care-settlement-scene > .care-backdrop img {
+  object-position: center 6%;
+}
+
+.clinic-app .care-settlement-scene > .care-header {
+  align-items: center;
+  gap: 10px;
+  padding: 4px var(--settlement-gutter) 8px;
+}
+
+.clinic-app .care-settlement-scene .care-header > button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #c9d6bb;
+  box-shadow: none;
+  color: var(--settlement-jade);
+  background: #e4ebd6;
+}
+
+.clinic-app .care-settlement-scene .care-header > div {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  padding: 0;
+  text-align: left;
+}
+
+.clinic-app .care-settlement-scene .care-header h1 {
+  padding: 0 !important;
+  background: none;
+  color: var(--settlement-ink);
+  font-size: calc(24px * var(--settlement-scale)) !important;
+  line-height: 1.25;
+  text-shadow: none;
+  overflow-wrap: anywhere;
+}
+
+.clinic-app .care-settlement-scene .care-header p {
+  margin: 0;
+  padding: 2px 8px;
+  border: 1px solid #dfd0b5;
+  background: #f4e8d1;
+  color: var(--settlement-muted);
+  font-size: calc(12px * var(--settlement-scale));
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.settlement-scroll {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 6px var(--settlement-gutter) 18px;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  touch-action: pan-y;
+}
+
+.settlement-scroll:focus-visible {
+  outline: 2px solid var(--settlement-jade);
+  outline-offset: -3px;
+}
+
+.settlement-overview {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  min-height: 72px;
+}
+
+.settlement-total {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  color: var(--settlement-jade);
+  font-weight: 700;
+}
+
+.settlement-total strong {
+  font: 700 calc(49px * var(--settlement-scale))/1 Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.settlement-conclusion {
+  padding-left: 14px;
+  border-left: 1px solid var(--settlement-line);
+  overflow-wrap: anywhere;
+}
+
+.clinic-app .settlement-conclusion h2 {
+  margin: 0;
+  font: 700 calc(27px * var(--settlement-scale))/1.22 TraineeKai, "Kaiti SC", "Songti SC", serif;
+}
+
+.clinic-app .settlement-conclusion p,
+.clinic-app .settlement-scroll .settlement-note {
+  margin: 4px 0 0;
+  color: var(--settlement-muted);
+  font-size: calc(13px * var(--settlement-scale));
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.settlement-section {
+  margin-top: 16px;
+}
+
+.clinic-app .settlement-section .settlement-section-title {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 0 0 4px;
+  color: var(--settlement-ink);
+  font: 700 calc(18px * var(--settlement-scale))/1.35 TraineeKai, "Kaiti SC", "Songti SC", serif;
+  overflow-wrap: anywhere;
+}
+
+.settlement-section-title::after {
+  flex: 1 1 12px;
+  height: 1px;
+  background: var(--settlement-line);
+  content: "";
+}
+
+.settlement-revision p {
+  margin: 4px 0;
+  overflow-wrap: anywhere;
+}
+
+.settlement-score-row {
+  border-bottom: 1px solid var(--settlement-line);
+}
+
+.settlement-score-row summary {
+  display: grid;
+  grid-template-columns: 20px minmax(0, max-content) minmax(18px, 1fr) auto 16px;
+  grid-template-areas: "icon title bar score caret";
+  gap: 8px;
+  align-items: center;
+  min-height: 44px;
+  padding: 5px 0;
+  line-height: 1.35;
+  list-style: none;
+  cursor: pointer;
+}
+
+.settlement-score-row summary::-webkit-details-marker {
+  display: none;
+}
+
+.settlement-score-row summary:focus-visible {
+  outline: 2px solid var(--settlement-jade);
+  outline-offset: -2px;
+}
+
+.settlement-score-icon {
+  grid-area: icon;
+  color: #805d39;
+}
+
+.settlement-score-name {
+  grid-area: title;
+  overflow-wrap: anywhere;
+}
+
+.settlement-score-row progress {
+  grid-area: bar;
+  width: 100%;
+  height: 6px;
+  overflow: hidden;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  background: #e9dcc7;
+  color: var(--settlement-jade);
+}
+
+.settlement-score-row progress::-webkit-progress-bar {
+  background: #e9dcc7;
+}
+
+.settlement-score-row progress::-webkit-progress-value {
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.settlement-score-row progress::-moz-progress-bar {
+  border-radius: 999px;
+  background: currentColor;
+}
+
+.settlement-score-value {
+  grid-area: score;
+  color: var(--settlement-jade);
+  font-size: 1.12em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.settlement-score-value small,
+.settlement-prescription small {
+  color: var(--settlement-muted);
+  font-size: .8em;
+}
+
+.settlement-score-row[data-partial=true] :is(progress, .settlement-score-value),
+.settlement-forecast[data-matched=false] b {
+  color: #895019;
+}
+
+.settlement-score-row .settlement-caret {
+  grid-area: caret;
+}
+
+.settlement-caret {
+  color: var(--settlement-muted);
+}
+
+.settlement-score-row[open] .settlement-caret,
+.settlement-detail-toggle[aria-expanded=true] .settlement-caret {
+  transform: rotate(180deg);
+}
+
+.clinic-app .settlement-score-row .settlement-note {
+  margin: 0;
+  padding: 0 0 10px 28px;
+}
+
+.settlement-prescription {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 1px 0;
+}
+
+.settlement-prescription .care-herb-art {
+  flex: none;
+  width: 40px;
+  height: 40px;
+}
+
+.settlement-prescription b {
+  min-width: 0;
+  font-size: 1.16em;
+  overflow-wrap: anywhere;
+}
+
+.settlement-prescription strong {
+  margin-left: auto;
+  color: var(--settlement-jade);
+  font-size: 1.18em;
+  white-space: nowrap;
+}
+
+.clinic-app .settlement-section .settlement-forecast-tag {
+  padding: 1px 6px;
+  border: 1px solid #dfd0b5;
+  border-radius: 999px;
+  color: var(--settlement-muted);
+  font-size: calc(12px * var(--settlement-scale));
+  font-weight: 600;
+}
+
+.settlement-forecast {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.settlement-forecast li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) minmax(0, auto);
+  align-items: baseline;
+  gap: 8px;
+  min-height: 35px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--settlement-line);
+  overflow-wrap: anywhere;
+}
+
+.settlement-forecast svg {
+  align-self: center;
+  color: #805d39;
+}
+
+.settlement-forecast b {
+  color: var(--settlement-jade);
+  text-align: right;
+}
+
+.settlement-rewards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0;
+  margin: 14px 0 4px;
+  font-size: calc(13px * var(--settlement-scale));
+}
+
+.settlement-rewards > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-content: flex-start;
+  gap: 3px 5px;
+  padding-inline: 8px;
+}
+
+.settlement-rewards > div:first-child {
+  padding-inline-start: 0;
+}
+
+.settlement-rewards > div + div {
+  border-left: 1px solid var(--settlement-line);
+}
+
+.settlement-rewards dt {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--settlement-muted);
+}
+
+.settlement-rewards dt svg {
+  flex: none;
+}
+
+.settlement-rewards dd {
+  margin: 0;
+  color: var(--settlement-jade);
+  font-weight: 700;
+}
+
+.settlement-detail-toggle,
+.settlement-record-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 6px 0;
+  border: 0;
+  background: transparent;
+  color: var(--settlement-jade);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.settlement-detail-toggle {
+  width: 100%;
+}
+
+.settlement-detail-toggle span {
+  flex: 1;
+}
+
+.settlement-detail-toggle svg,
+.settlement-appointment svg {
+  flex: none;
+}
+
+.settlement-record-link {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.settlement-details {
+  padding: 4px 0 0;
+  border-top: 1px solid var(--settlement-line);
+}
+
+.clinic-app .settlement-details p {
+  margin: 6px 0;
+  color: var(--settlement-muted);
+  font-size: calc(14px * var(--settlement-scale));
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.clinic-app .settlement-appointment {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 0;
+  color: var(--settlement-jade);
+  font-size: calc(14px * var(--settlement-scale));
+  line-height: 1.45;
+}
+
+.settlement-actions {
+  flex: none;
+  padding: 9px var(--settlement-gutter) 2px;
+  border-top: 1px solid var(--settlement-line);
+  background: var(--settlement-paper);
+}
+
+.clinic-app .care-settlement-scene .settlement-actions .care-primary {
+  min-height: 48px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 24px;
+  background: #17604e;
+  color: #fff8e8;
+  font-size: calc(19px * var(--settlement-scale));
+  line-height: 1.3;
+  white-space: normal;
+}
+
+.clinic-app .care-settlement-scene .settlement-actions .care-quiet {
+  min-height: 44px;
+  padding: 6px 3px;
+  color: var(--settlement-muted);
+  font-size: calc(14px * var(--settlement-scale));
+  line-height: 1.35;
+  white-space: normal;
+}
+
+@media (max-width: 350px) {
+  .settlement-score-row summary {
+    grid-template-columns: 20px minmax(0, 1fr) auto 16px;
+    grid-template-areas: "icon title score caret" ". bar bar bar";
+    row-gap: 4px;
+  }
+}
+
+@container (max-height: 590px) {
+  .clinic-app .care-settlement-scene {
+    --settlement-scene-height: 62px;
+  }
+}
+
+@container (max-height: 390px) {
+  .clinic-app .care-settlement-scene {
+    --settlement-scene-height: 32px;
+  }
+}

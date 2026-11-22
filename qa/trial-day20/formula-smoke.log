@@ -1,0 +1,58 @@
+[
+  {
+    "caseId": "clinic-qinghe",
+    "caseName": "沈青禾",
+    "images": 4,
+    "canonical": true,
+    "distinct": 4,
+    "judgedCorrect": true
+  },
+  {
+    "caseId": "clinic-wind",
+    "caseName": "顾小川",
+    "images": 5,
+    "canonical": true,
+    "distinct": 5,
+    "judgedCorrect": true
+  },
+  {
+    "caseId": "clinic-blood",
+    "caseName": "许知夏",
+    "images": 4,
+    "canonical": true,
+    "distinct": 4,
+    "judgedCorrect": true
+  },
+  {
+    "caseId": "clinic-food",
+    "caseName": "罗大成",
+    "images": 7,
+    "canonical": true,
+    "distinct": 7,
+    "judgedCorrect": true
+  },
+  {
+    "caseId": "clinic-qiblood",
+    "caseName": "程书宁",
+    "images": 10,
+    "canonical": true,
+    "distinct": 10,
+    "judgedCorrect": true
+  },
+  {
+    "caseId": "clinic-yin",
+    "caseName": "叶晚舟",
+    "images": 5,
+    "canonical": true,
+    "distinct": 5,
+    "judgedCorrect": true
+  },
+  {
+    "caseId": "clinic-stiff",
+    "caseName": "陆景行",
+    "images": 6,
+    "canonical": true,
+    "distinct": 6,
+    "judgedCorrect": true
+  }
+]

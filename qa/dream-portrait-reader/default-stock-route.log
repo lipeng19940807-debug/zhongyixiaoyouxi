@@ -1,0 +1,8 @@
+{"day":1,"name":"沈青禾","id":"clinic-qinghe","ordinaryInventoryPurchase":false,"balance":144,"inCaseShortageCount":0,"inCaseShortageCost":0}
+{"day":2,"name":"顾小川","id":"clinic-wind","ordinaryInventoryPurchase":false,"balance":130,"inCaseShortageCount":3,"inCaseShortageCost":3}
+{"day":2,"name":"许知夏","id":"clinic-blood","ordinaryInventoryPurchase":false,"balance":167,"inCaseShortageCount":0,"inCaseShortageCost":0}
+{"day":3,"name":"罗大成","id":"clinic-food","ordinaryInventoryPurchase":false,"balance":211,"inCaseShortageCount":5,"inCaseShortageCost":7}
+{"day":3,"name":"程书宁","id":"clinic-qiblood","ordinaryInventoryPurchase":false,"balance":192,"inCaseShortageCount":6,"inCaseShortageCost":11}
+{"day":4,"name":"叶晚舟","id":"clinic-yin","ordinaryInventoryPurchase":false,"balance":225,"inCaseShortageCount":5,"inCaseShortageCost":13}
+{"day":4,"name":"陆景行","id":"clinic-stiff","ordinaryInventoryPurchase":false,"balance":260,"inCaseShortageCount":6,"inCaseShortageCost":7}
+initial run passed with in-case shortage helper, no separate inventory purchases

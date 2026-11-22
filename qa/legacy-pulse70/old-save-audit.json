@@ -1,0 +1,308 @@
+{
+  "caseCount": 35,
+  "identitiesOrderAndIndexSame": true,
+  "rewrites": [
+    {
+      "id": "story-zhou-lan",
+      "name": "周岚",
+      "day": 5,
+      "urgent": false,
+      "changed": true,
+      "before": "这几天在花房一蹲下就一连串打喷嚏，鼻子又痒。昨天也进了园，反倒没怎么打，我说不准是哪儿不一样。",
+      "after": "这几天在花房一蹲下就一连串打喷嚏，鼻子又痒。昨天也进了园，反倒没怎么打，我说不准是哪儿不一样。",
+      "changedTurns": 1
+    },
+    {
+      "id": "story-lin-xiaokui",
+      "name": "林小葵",
+      "day": 5,
+      "urgent": false,
+      "changed": true,
+      "before": "右手食指关节又干又痒，收店洗完盘更明显，休息那天也痒。我带了昨晚的手部照片，另外两张不是这次的。",
+      "after": "右手食指关节又干又痒。收店洗完盘后更明显，歇着那天也没完全消下去。我想让你看看这里。",
+      "changedTurns": 2
+    },
+    {
+      "id": "story-xu-zhao",
+      "name": "许照",
+      "day": 6,
+      "urgent": false,
+      "changed": true,
+      "before": "最近上完夜班，回家明明很困，躺半天还是睡不着；睡着没多久又醒。换回白班，第二天也还是昏昏沉沉。",
+      "after": "夜班回来我明明很困，躺了好久才睡着，没多久又醒。换回白班睡得久一点，第二天还是发沉。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-chen-ahe",
+      "name": "陈阿禾",
+      "day": 6,
+      "urgent": false,
+      "changed": true,
+      "before": "腰一早就有点紧，递地上的小箱时尤其不舒服。工友说准是那只大箱，可那是在第三站才抬的。",
+      "after": "一早出车时腰就有点紧。把地上的小箱递过去那一下尤其难受；空手走到车边倒还好。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-jiang-ling",
+      "name": "江铃",
+      "day": 7,
+      "urgent": false,
+      "changed": true,
+      "before": "上周赶片时头疼了一回，周六压根没开电脑，傍晚又疼。两次的感觉不太一样，我怕回头又把它们记混。",
+      "after": "上周赶片时，我左边太阳穴一阵阵疼。周六没开电脑，坐在外婆家的厨房，又疼了一次。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-song-yuqiao",
+      "name": "宋雨桥",
+      "day": 7,
+      "urgent": false,
+      "changed": true,
+      "before": "车刚开到校门口，我就急着想上厕所，直到终点才真的去。最近碰上好几回，怕车队把我写的时间当成停了好几趟。",
+      "after": "车到校门口那站，我忽然急着想上厕所，到了终点才去。昨晚在家吃完饭，那种急又来了一次。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-liang-jianping",
+      "name": "梁建平",
+      "day": 8,
+      "urgent": true,
+      "changed": false,
+      "before": "胸口像压着……我有点喘。",
+      "after": "胸口像压着……我有点喘。",
+      "changedTurns": 0
+    },
+    {
+      "id": "story-zhao-wenyuan",
+      "name": "赵闻远",
+      "day": 9,
+      "urgent": false,
+      "changed": true,
+      "before": "值班室静下来，我耳边还有那阵细响。班长让我和故障水泵一起报，可泵停了我也听到过。",
+      "after": "机器停了，我坐在安静的值班室，耳边还有一阵细响。周日回家时也遇到过，我想先把耳朵这件事说清楚。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-su-yunzhi",
+      "name": "苏云枝",
+      "day": 9,
+      "urgent": false,
+      "changed": true,
+      "before": "两只眼睛一痒就想揉，有时还流泪。那天在门口整理票箱时已经痒了，师傅却说都是开帘以后沾的布景粉。",
+      "after": "两只眼睛一痒就想揉，有时候还流泪。那天我还在门口理票，没碰帘子，眼睛已经痒起来。等车那天也有过。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-lu-qian",
+      "name": "陆芊",
+      "day": 10,
+      "urgent": false,
+      "changed": true,
+      "before": "左膝下楼时不舒服，在平地走倒还好。教练看见册子上三条路线，以为我都爬过了，其实只完成了一条。",
+      "after": "下楼去拿单据那会儿，左膝不舒服。走平地到前台倒还好；周日没去攀爬，跑楼梯时也有一回。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-ji-hongsheng",
+      "name": "纪鸿生",
+      "day": 10,
+      "urgent": false,
+      "changed": true,
+      "before": "夜里醒来以后睡得不踏实。我只记得起来看过一次钟，同屋说听见两回咳嗽，有一回他也没看见是谁。",
+      "after": "这几晚咳的时候，夜里总觉得睡不踏实。我自己只记得夜里醒了一次；再早那声，同屋说隔着帘听到的。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-bai-weiyang",
+      "name": "白未央",
+      "day": 11,
+      "urgent": false,
+      "changed": true,
+      "before": "有时手指有点麻，针倒还能拿稳，摸扣子时却分不清正反。徒弟听我说手不好使，以为我连针也抓不住。",
+      "after": "坐久了两只手有点麻。一个扣子能拿起来，摸它正反却没平时那么灵。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-wen-ling",
+      "name": "温苓",
+      "day": 12,
+      "urgent": false,
+      "changed": true,
+      "before": "给客人洗了几回头，站到下午脚踝开始胀，裤脚都觉得紧。别人说是新鞋系太紧，可他们看的照片是早上拍的。",
+      "after": "下午连洗了好几位客人的头，脚踝开始发胀，裤脚有点紧。上午拍新鞋的时候还不是那一阵。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-fang-baizhou",
+      "name": "方柏舟",
+      "day": 12,
+      "urgent": false,
+      "changed": true,
+      "before": "补书页做久了，去读旁边字印得很清楚的标签也发糊。旧书上那行另算，它磨得太厉害，徒弟也读不全。",
+      "after": "补完那叠书页，我抬头看印得很清楚的标签，也觉得有点糊。旧书上那一行另外算，它确实磨过，徒弟也没认全。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-he-chungu",
+      "name": "何春谷",
+      "day": 13,
+      "urgent": false,
+      "changed": true,
+      "before": "去巷口拿秤那天我走急了，心里扑扑跳，站着歇了阵才缓过。表里最快那趟别算我头上，那天女儿借戴过。",
+      "after": "周三我走急了，心口扑扑跳。站下歇了一阵才缓过；周六找零钱时也紧了一下。现在我想说清的是这两回。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-shen-yanzhi",
+      "name": "沈砚之",
+      "day": 13,
+      "urgent": false,
+      "changed": true,
+      "before": "手举到头顶那层时不舒服，哪怕捧的是空罐。反倒是更重的釉坯，抱在身前移到隔桌，那回能做。",
+      "after": "空罐不重，可举到头顶那层时我就不舒服。反倒是更重的釉坯，两手抱在身前平移，那次能做。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-jiang-fu",
+      "name": "蒋茯",
+      "day": 14,
+      "urgent": false,
+      "changed": true,
+      "before": "嘴里偶尔有一股苦味，试拍还没开始时就遇过。可同事把我的记录写成“有口气”，那可不是我说的。",
+      "after": "我嘴里偶尔泛起一点苦。试拍前就有过，尝样品那回倒没发苦。别人闻没闻到，那我不知道。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-liang-tang",
+      "name": "梁棠",
+      "day": 14,
+      "urgent": false,
+      "changed": true,
+      "before": "今天有两阵一直打嗝，一开口报车号，广播就被打断了。交班簿上写成“今天三次”，我翻了翻，里面有一笔其实是换岗。",
+      "after": "我报车号报到一半，连打几下嗝，后半句被打断。到午休又来了一阵，这两回跟平时换岗不是一件事。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-meng-lu",
+      "name": "孟鹭",
+      "day": 15,
+      "urgent": false,
+      "changed": true,
+      "before": "主持说到一句的中间，嗓子忽然使不上劲，只好停一下。现场换过话筒，可我在后台不拿话筒时也发生过。",
+      "after": "主持时有一句声音发虚，换过话筒以后也说不准。可是我在后台跟助理说话，没用话筒，那一句还是说到一半停了。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-shao-pingzhou",
+      "name": "邵平舟",
+      "day": 15,
+      "urgent": false,
+      "changed": true,
+      "before": "我一张嘴喊人，旁边的人说听见“咔”一声。可左边脸颊深处不舒服，是吃午饭咬馒头时才留意到的。",
+      "after": "午饭咬馒头时，左脸颊里头不舒服。邻摊说我早上张嘴喊话时咔了一声，那不是我记得疼的那一下。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-qiao-rui",
+      "name": "乔芮",
+      "day": 16,
+      "urgent": false,
+      "changed": true,
+      "before": "我试深色漆后手上有一圈又刺又痒；同事翻过工装，看见袖口里有硬线。周日盘点穿了宽袖子，那小块地方却又刺了一下。",
+      "after": "手上同一小块，有回刺又痒。工装有一道硬线，但我穿宽袖、袖口没碰那块的时候，也突然刺了一下。",
+      "changedTurns": 4
+    },
+    {
+      "id": "story-cui-yunqiao",
+      "name": "崔云桥",
+      "day": 16,
+      "urgent": true,
+      "changed": false,
+      "before": "（值班老师提醒：手里的前几问是先前笔记。）崔云桥抬手叫住你：“我刚才还说得下来，现在突然更喘了。”",
+      "after": "（值班老师提醒：手里的前几问是先前笔记。）崔云桥抬手叫住你：“我刚才还说得下来，现在突然更喘了。”",
+      "changedTurns": 0
+    },
+    {
+      "id": "story-liu-shuyu",
+      "name": "刘疏雨",
+      "day": 17,
+      "urgent": false,
+      "changed": true,
+      "before": "我上午贴书架标签时眼睛就觉得干。下班前我才补填表，表上却像是说我下午才开始不舒服。",
+      "after": "上午贴书架标签时，两只眼睛发涩。抬头合眼歇一会儿松快些，低头接着贴，又干起来了。",
+      "changedTurns": 3
+    },
+    {
+      "id": "story-tang-zhenzhou",
+      "name": "唐镇舟",
+      "day": 18,
+      "urgent": false,
+      "changed": true,
+      "before": "上周五出摊到第三轮，收保温桶时我才记到膝盖酸。换过脚垫后今天又碰上下雨，只做了两轮，还少搬了东西。",
+      "after": "收桶到第三轮时，膝盖才让我留意到发酸。今天只出了两轮，还没自己搬桶，不能只拿垫子解释。",
+      "changedTurns": 3
+    },
+    {
+      "id": "story-wen-jingli",
+      "name": "闻静理",
+      "day": 18,
+      "urgent": false,
+      "changed": true,
+      "before": "我右手腕有一回发麻，本来记成“不到五分钟”。工作台那座钟当天在维修，中间还停过；手机照片也没正好拍到开始和结束。",
+      "after": "右手腕有一回发麻，我只记得拍完第一张图才开始，拍第二张时已经不麻了。桌上那座钟当天还停过。",
+      "changedTurns": 3
+    },
+    {
+      "id": "story-shen-yanlan",
+      "name": "申雁岚",
+      "day": 19,
+      "urgent": false,
+      "changed": true,
+      "before": "合唱排练唱完两首，嗓子越来越费劲，我就下去开门了。可签到表后来写成我全程没唱。",
+      "after": "排练唱到第二首后半段，嗓子越来越费劲，长一点的句子就得停一下。歇过以后，说短话还行。",
+      "changedTurns": 3
+    },
+    {
+      "id": "story-ding-guanhai",
+      "name": "丁观海",
+      "day": 20,
+      "urgent": false,
+      "changed": true,
+      "before": "上坡走到桥脚时，我才留意右脚踝绷。另一趟的路差不多长，但全是平路，我只记得没因为这件事停下来。",
+      "after": "上坡到桥脚，右脚踝这时才留意到绷。另一趟路差不多长，走的是平路，我没因为这个停下来。",
+      "changedTurns": 3
+    },
+    {
+      "id": "story-tian-maizhi",
+      "name": "田麦枝",
+      "day": 20,
+      "urgent": false,
+      "changed": true,
+      "before": "缝偶衣那会没注意到手指紧，可在幕布后举着木偶一阵，左边两根指节又紧了。我不想把这次记录直接写进排班表。",
+      "after": "坐着缝偶衣那会没留意到那种紧。上台把木偶举过幕边，举了一阵，左手两根手指就紧起来了。",
+      "changedTurns": 3
+    }
+  ],
+  "oldProbe": {
+    "id": "story-jiang-fu",
+    "before": "pulseReady",
+    "resumes": "pulseReady",
+    "advance": "diagnose",
+    "archived": "settlement",
+    "earlierUnchanged": 23,
+    "oldNameCorrect": true,
+    "oldNarrativeEqual": true,
+    "oldFeedbackEqual": true,
+    "sameMoneyXPVirtueAndLedger": true,
+    "beforeQueue": [
+      "story-jiang-fu",
+      "story-liang-tang"
+    ],
+    "afterQueue": [
+      "story-liang-tang"
+    ],
+    "followupCount": 0,
+    "oldLegacyFollowupsHiddenAndDataRetained": true,
+    "oldPulseRunningAfterRestore": "pause"
+  }
+}

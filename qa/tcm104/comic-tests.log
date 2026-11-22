@@ -1,0 +1,24 @@
+✔ fresh readers have independent default values (0.631333ms)
+✔ page choices collection survive reload without touching clinic (0.197083ms)
+✔ saving another doctor preserves previous doctor (0.090458ms)
+✔ broken or future reading state never silently overwritten (0.097292ms)
+✔ quota denied storage reports failure (0.058875ms)
+✔ duplicates normalized; invalid pages choices rejected (0.170916ms)
+✔ stale second tab cannot erase collected pages or interactions (0.097916ms)
+✔ six delivered manifests are unique and ordered twelve pages (0.678083ms)
+✔ every doctor has metadata and all optimized assets (0.505625ms)
+✔ shelf is metadata driven without upfront image mounting (0.143834ms)
+✔ shared reader preloads only next image and preserves clinic save boundary (0.11125ms)
+✔ Li Ke retains twelve approved pages and novel framing (0.354084ms)
+✔ Li Ke has no actionable dose or preparation instructions (0.115292ms)
+✔ shared reader opens a saved page directly and completes through the read-end boundary (0.105125ms)
+✔ lobby lists every approved story directly without teaching gates (0.483958ms)
+✔ Li Ke 12 individual images and originals are intact, under 6 MB (0.282542ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 62.880084

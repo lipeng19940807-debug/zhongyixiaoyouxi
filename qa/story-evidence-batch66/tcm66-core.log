@@ -1,0 +1,36 @@
+
+> tcm-clinic-playable@0.2.0-test.66 test:game
+> tsc --ignoreConfig --outDir qa/test-build --module NodeNext --moduleResolution NodeNext --target ES2022 --skipLibCheck src/game/content.ts src/game/catalog-art.ts src/game/followup-booking.ts src/game/model.ts src/game/clinical-guidance.ts src/game/observation-targets.ts src/game/dream-acupoint.ts src/game/period-review.ts src/game/clinical-review.ts src/game/doctor-story-access.ts && node --test tests/game-model.test.mjs
+
+✔ 开馆现金和采购账一致，初始材料可完成两次方药 (0.442458ms)
+✔ 方药只消费库存，诊金全额入现金；同次结算不重复发奖 (1.575291ms)
+✔ 两次初诊、每日营业与购书收支一致 (1.163125ms)
+✔ 不足余额购买失败，不修改原状态 (0.393416ms)
+✔ 针灸按落点消费一次，接诊提交不再扣材料 (0.368833ms)
+✔ 针灸误选与操作精准分别计，不靠命中覆盖依据 (0.239125ms)
+✔ 研习中的针灸不消费临床库存、不发诊断奖励 (0.061166ms)
+✔ 预览不扣次数，正式拜师才扣；重复确认复用原课 (0.151791ms)
+✔ 旧课跨月可续，新月机会保持1次，不随完成旧课消耗 (0.169292ms)
+✔ 研读必须先拥有，重复读不重复开放节点或经验 (0.228125ms)
+✔ 升级不扣钱、累计经验不扣减，重复同一分配不消耗两点 (0.099542ms)
+✔ 采购确认ID幂等，数量校验和库存现金原子变化 (0.143875ms)
+✔ 同一日确认幂等，草稿保留 (0.099208ms)
+✔ 历史流程病例完成后进入教材病例，不再生成重复周叔任务 (1.691ms)
+✔ 存档损坏不会解析成成功，运行中恢复到安全暂停 (0.624333ms)
+✔ 存储失败抛出，主存档保持旧版，可用相同数据重试 (0.204791ms)
+✔ 跨月浏览另一导师后，继续旧课仍回到原老师且不扣新月机会 (0.045042ms)
+✔ 旧馆一次性领取资金补助，不重复发放且保留原始记录 (0.058834ms)
+✔ 暂存后能接另一位，恢复保留问题、克数及针灸已消费数量 (0.531375ms)
+✔ 接诊任务从问诊推进到结案，下一位不会重新打开已结案患者 (0.351208ms)
+✔ 针灸续诊回到剩余操作，不再回到对话或重复扣耗材 (0.167083ms)
+✔ 重复旧草稿已结案时恢复清理活动任务，不重复收款 (0.354083ms)
+✔ 已结束的切脉跨刷新、暂存换人保留，未采样维度不被补齐 (0.209458ms)
+✔ 旧结果页保留已结束状态，旧未开始草稿不伪造成完成 (0.151459ms)
+ℹ tests 24
+ℹ suites 0
+ℹ pass 24
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50.130584

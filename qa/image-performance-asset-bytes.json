@@ -1,0 +1,1345 @@
+{
+  "sourceCandidate": "consult-unified-candidate-20261121",
+  "runtimeCandidate": "image-loading-candidate-20261121",
+  "reencodeBackend": "FFmpeg libwebp and MJPEG",
+  "totalsByGroup": {
+    "observation-art": {
+      "beforeBytes": 5768236,
+      "afterBytes": 881378,
+      "optimized": 4
+    },
+    "pulse-art": {
+      "beforeBytes": 931094,
+      "afterBytes": 416010,
+      "optimized": 6
+    },
+    "opening-or-clinic-art": {
+      "beforeBytes": 3286907,
+      "afterBytes": 2042909,
+      "optimized": 9
+    },
+    "story-portrait": {
+      "beforeBytes": 5613218,
+      "afterBytes": 4086882,
+      "optimized": 23
+    }
+  },
+  "assets": [
+    {
+      "asset": "observation-v2/observe-face-zhoulan-initial-v2.webp",
+      "group": "observation-art",
+      "kept": true,
+      "beforeBytes": 1459824,
+      "afterBytes": 225284,
+      "beforeDimensions": [
+        941,
+        1672
+      ],
+      "afterDimensions": [
+        941,
+        1672
+      ],
+      "webpQuality": 91,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        46.216151,
+        48.494674,
+        49.293195,
+        47.7981
+      ],
+      "ssimAll": 0.99047,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "ea3144517e34426eb1bf4dc7f2f0d605663ca1b9beed2c71ecf6bc9b3297ca89",
+      "afterSha256": "7ea9e8ae2a8bbde49a0cc65c49b05a704c71f5471d13e58393f43c0bcf789a2b"
+    },
+    {
+      "asset": "observation-v2/observe-face-baiweiyang-initial-v2.webp",
+      "group": "observation-art",
+      "kept": true,
+      "beforeBytes": 1476598,
+      "afterBytes": 224484,
+      "beforeDimensions": [
+        941,
+        1672
+      ],
+      "afterDimensions": [
+        941,
+        1672
+      ],
+      "webpQuality": 91,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        46.194933,
+        48.113061,
+        48.931408,
+        47.590545
+      ],
+      "ssimAll": 0.989754,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "c7c4209e5d78a9f1f446b0d7d6bde0d9a75f0f7328b7ca814bd35da6602fdc3b",
+      "afterSha256": "0fbd4277034b483d028d5fb516c8c367a9fc8f69ba3da2ef1d0bc25f6bbb0965"
+    },
+    {
+      "asset": "observation-v2/observe-face-liangjianping-initial-v2.webp",
+      "group": "observation-art",
+      "kept": true,
+      "beforeBytes": 1573256,
+      "afterBytes": 248266,
+      "beforeDimensions": [
+        941,
+        1672
+      ],
+      "afterDimensions": [
+        941,
+        1672
+      ],
+      "webpQuality": 91,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        46.187724,
+        49.079682,
+        48.923874,
+        47.849048
+      ],
+      "ssimAll": 0.990058,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "cb4dfa72cca50c7c6dab503073d93a4b5fc5e0ddfe6b287be27eb0e78067e741",
+      "afterSha256": "d6883f28463d054b8c6c08aff633c2f2c69cad59f5fef74f9633770c4e3d31b2"
+    },
+    {
+      "asset": "observation-v2/observe-tongue-zhoulan-v1.webp",
+      "group": "observation-art",
+      "kept": true,
+      "beforeBytes": 1258558,
+      "afterBytes": 183344,
+      "beforeDimensions": [
+        1448,
+        1086
+      ],
+      "afterDimensions": [
+        1448,
+        1086
+      ],
+      "webpQuality": 95,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        49.046757,
+        51.278634,
+        49.763559,
+        49.933397
+      ],
+      "ssimAll": 0.991279,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "37ccce1e95c53ba5132c25da7a9bad5192278e0a51ac42fa7492fbaa153b89f9",
+      "afterSha256": "2391a65e1b353df589cf0033bd0332a89ddd097fb64235d6c7e07657ad0b1653"
+    },
+    {
+      "asset": "pulse/note-orb.webp",
+      "group": "pulse-art",
+      "kept": true,
+      "beforeBytes": 222028,
+      "afterBytes": 10872,
+      "beforeDimensions": [
+        1254,
+        1254
+      ],
+      "afterDimensions": [
+        192,
+        192
+      ],
+      "webpQuality": 89,
+      "losslessAfterResize": false,
+      "psnrDomain": "composited",
+      "psnrYUVAndAverageDb": [
+        44.905842,
+        49.056681,
+        40.122984,
+        43.249865
+      ],
+      "ssimAll": null,
+      "alphaIdenticalAtOutputSize": true,
+      "beforeSha256": "79eefcb02365b70cfbc2e33109a181268de07429161427a2f8a041a5f5c1d39a",
+      "afterSha256": "2d8ed987208d249e4da15eb4d1a4b338bde9dbdf70fdb09d64dabfe44f2b5087"
+    },
+    {
+      "asset": "pulse/note-hold.webp",
+      "group": "pulse-art",
+      "kept": true,
+      "beforeBytes": 117418,
+      "afterBytes": 50494,
+      "beforeDimensions": [
+        756,
+        2079
+      ],
+      "afterDimensions": [
+        180,
+        495
+      ],
+      "webpQuality": 89,
+      "losslessAfterResize": true,
+      "psnrDomain": "composited",
+      "psnrYUVAndAverageDb": [
+        120.0,
+        120.0,
+        120.0,
+        120.0
+      ],
+      "ssimAll": null,
+      "alphaIdenticalAtOutputSize": true,
+      "beforeSha256": "6e6a5c8ae666826c998952b67909abdbd4b4769190d54ba1a2e88f233224e465",
+      "afterSha256": "a4f26ba3e9d3e8d6d8811417bffe7843756eb4274e8fd7b029bc3e76c1eafb63"
+    },
+    {
+      "asset": "light3d/pulse-track-jade-v1.webp",
+      "group": "pulse-art",
+      "kept": true,
+      "beforeBytes": 107884,
+      "afterBytes": 44624,
+      "beforeDimensions": [
+        724,
+        2172
+      ],
+      "afterDimensions": [
+        440,
+        1320
+      ],
+      "webpQuality": 89,
+      "losslessAfterResize": false,
+      "psnrDomain": "composited",
+      "psnrYUVAndAverageDb": [
+        44.201661,
+        49.100281,
+        46.111655,
+        46.032917
+      ],
+      "ssimAll": null,
+      "alphaIdenticalAtOutputSize": true,
+      "beforeSha256": "a20edd53e920098416123f9ddca5988e8269469854ba19e152c019978c851a59",
+      "afterSha256": "9288a302b9a85aa08d426a4ac3aa7a51df507c4a3867afe4fd382cfc56ecd9a9"
+    },
+    {
+      "asset": "light3d/pulse-pad-jade-v1.webp",
+      "group": "pulse-art",
+      "kept": true,
+      "beforeBytes": 80722,
+      "afterBytes": 26524,
+      "beforeDimensions": [
+        768,
+        768
+      ],
+      "afterDimensions": [
+        360,
+        360
+      ],
+      "webpQuality": 89,
+      "losslessAfterResize": false,
+      "psnrDomain": "composited",
+      "psnrYUVAndAverageDb": [
+        42.563473,
+        44.851347,
+        42.030183,
+        42.987173
+      ],
+      "ssimAll": null,
+      "alphaIdenticalAtOutputSize": true,
+      "beforeSha256": "33b3a12bf4066d755566486b41262044a57d7cb5d410f94006a7e73586387b3a",
+      "afterSha256": "3d01f963278e517938e168633ae92d52fd39a6005db478c7dc96e3f896ce504b"
+    },
+    {
+      "asset": "light3d/pulse-room-v1.webp",
+      "group": "pulse-art",
+      "kept": true,
+      "beforeBytes": 183208,
+      "afterBytes": 136002,
+      "beforeDimensions": [
+        853,
+        1843
+      ],
+      "afterDimensions": [
+        853,
+        1843
+      ],
+      "webpQuality": 81,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.733808,
+        47.027524,
+        47.010627,
+        45.630024
+      ],
+      "ssimAll": 0.986414,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "09011698e034bf2fd7da4732467ddf472d08fae10eb780ed29ac5a2bbb2b6c56",
+      "afterSha256": "38ff1af983fb65b92219e82fff8b53721f894d804d6ff4a8fe2b0d73b939450a"
+    },
+    {
+      "asset": "pulse/wrist-banner.webp",
+      "group": "pulse-art",
+      "kept": true,
+      "beforeBytes": 219834,
+      "afterBytes": 147494,
+      "beforeDimensions": [
+        2172,
+        724
+      ],
+      "afterDimensions": [
+        2172,
+        724
+      ],
+      "webpQuality": 82,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.470868,
+        44.909522,
+        45.027903,
+        44.409806
+      ],
+      "ssimAll": 0.984298,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "777e07697eae63fc659f6782feff9ea9e369be66fa58df006b24dc23ee767e2a",
+      "afterSha256": "610ae1618e32ae8fb07346a49df68ea736d2fff62a9d1e1ee078fbed35691745"
+    },
+    {
+      "asset": "light3d/clinic-interior.webp",
+      "group": "opening-or-clinic-art",
+      "kept": true,
+      "beforeBytes": 367684,
+      "afterBytes": 294142,
+      "beforeDimensions": [
+        853,
+        1844
+      ],
+      "afterDimensions": [
+        853,
+        1844
+      ],
+      "webpQuality": 81,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        41.440816,
+        42.709949,
+        43.204511,
+        42.386748
+      ],
+      "ssimAll": 0.979259,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "0dbf26fb97ee2484e2479175135b3444285201d51e879172da40e84719b02032",
+      "afterSha256": "eae9b0b09623efe2fd0fcce45c95992d7e43f750e408dc34a50630e6378959df"
+    },
+    {
+      "asset": "light3d/diagnostic-desk.webp",
+      "group": "opening-or-clinic-art",
+      "kept": true,
+      "beforeBytes": 266888,
+      "afterBytes": 208780,
+      "beforeDimensions": [
+        853,
+        1844
+      ],
+      "afterDimensions": [
+        853,
+        1844
+      ],
+      "webpQuality": 81,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        42.580955,
+        46.269082,
+        46.398594,
+        44.697086
+      ],
+      "ssimAll": 0.984237,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "80fd3d403db4fdf13645748375a64c362daecc5da41504f7a0789fe2be7f4947",
+      "afterSha256": "43c7ef4d45a5b4b0b08370f20cbf2f2b763160fae6c608b45fa1c3a77522e54e"
+    },
+    {
+      "asset": "light3d/care-counter-v1.webp",
+      "group": "opening-or-clinic-art",
+      "kept": true,
+      "beforeBytes": 232682,
+      "afterBytes": 155484,
+      "beforeDimensions": [
+        852,
+        1846
+      ],
+      "afterDimensions": [
+        852,
+        1846
+      ],
+      "webpQuality": 81,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        42.967251,
+        45.72657,
+        45.773332,
+        44.612841
+      ],
+      "ssimAll": 0.979524,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "bc503d8b326c57b7f6e8de59ab8a9687d892961928e1bce57d6d0d4bbcbd5fac",
+      "afterSha256": "e93737c38b904415c5d8be89edecfd0599603ca2eec25e8a011348005575f2b2"
+    },
+    {
+      "asset": "light3d/study-room-v2.webp",
+      "group": "opening-or-clinic-art",
+      "kept": true,
+      "beforeBytes": 237604,
+      "afterBytes": 182962,
+      "beforeDimensions": [
+        853,
+        1844
+      ],
+      "afterDimensions": [
+        853,
+        1844
+      ],
+      "webpQuality": 81,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.26035,
+        44.11768,
+        44.207885,
+        43.840537
+      ],
+      "ssimAll": 0.983045,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "5731c999e775f14611a7b4f7a288d34a0b9b31b03f73816cc6e6f743b4620062",
+      "afterSha256": "1074825fbd66d495085a9f5b4fe41ad7c0761960bf343a61f7b35f5ab2cd2f77"
+    },
+    {
+      "asset": "light3d/pharmacy-room-v1.webp",
+      "group": "opening-or-clinic-art",
+      "kept": true,
+      "beforeBytes": 256750,
+      "afterBytes": 203282,
+      "beforeDimensions": [
+        911,
+        1727
+      ],
+      "afterDimensions": [
+        911,
+        1727
+      ],
+      "webpQuality": 81,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        42.921686,
+        43.819714,
+        44.046979,
+        43.568395
+      ],
+      "ssimAll": 0.982757,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "8360e0f3889818fb28c6c113b19a04ac868addb94be7992f6a9c11a4d380bd82",
+      "afterSha256": "d4cbde8c1e5954c8ddeef0f136ab0a15ea52593d55d2f368d38011548b0f0c6c"
+    },
+    {
+      "asset": "light3d/clinical-brewing-room-v1.webp",
+      "group": "opening-or-clinic-art",
+      "kept": true,
+      "beforeBytes": 249270,
+      "afterBytes": 191746,
+      "beforeDimensions": [
+        853,
+        1844
+      ],
+      "afterDimensions": [
+        853,
+        1844
+      ],
+      "webpQuality": 81,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        42.778518,
+        44.218322,
+        44.236424,
+        43.688902
+      ],
+      "ssimAll": 0.982298,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "46ce0e249500c6a61656bf3133fcde14fee1971a77378cbdce13bd821e9763a7",
+      "afterSha256": "32e0dd808696c62d8b0de6a7ce89e1229f9bdea559e1d04a33f7586694a30520"
+    },
+    {
+      "asset": "inventory/黄芪-v1.webp",
+      "group": "opening-or-clinic-art",
+      "kept": true,
+      "beforeBytes": 224380,
+      "afterBytes": 75968,
+      "beforeDimensions": [
+        512,
+        512
+      ],
+      "afterDimensions": [
+        512,
+        512
+      ],
+      "webpQuality": 91,
+      "losslessAfterResize": false,
+      "psnrDomain": "composited",
+      "psnrYUVAndAverageDb": [
+        43.125502,
+        39.896197,
+        42.560127,
+        41.620519
+      ],
+      "ssimAll": null,
+      "alphaIdenticalAtOutputSize": true,
+      "beforeSha256": "0b6fc77575ee22717847b65d633d5e99d3c493827f671234c80f288b873671b8",
+      "afterSha256": "5d0d66cb57c74dd6ce8f706cdbcfd937ebc6cbd6c062759b9ad4f74f69210862"
+    },
+    {
+      "asset": "clinic-exterior.jpg",
+      "group": "opening-or-clinic-art",
+      "kept": true,
+      "beforeBytes": 828918,
+      "afterBytes": 397130,
+      "beforeDimensions": [
+        853,
+        1844
+      ],
+      "afterDimensions": [
+        853,
+        1844
+      ],
+      "jpegQscale": 4,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        38.256759,
+        40.98638,
+        42.670958,
+        40.251251
+      ],
+      "ssimAll": 0.974058,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "1afbd7c29c17308ff11e9f7da6905516032a81a0f0deaffb4869fbdd8a432a18",
+      "afterSha256": "66c733dc0f31c76ce4718324e65f06df5ce327a9e56b0d3a514746104ca15f6b"
+    },
+    {
+      "asset": "opening-comic.jpg",
+      "group": "opening-or-clinic-art",
+      "kept": true,
+      "beforeBytes": 622731,
+      "afterBytes": 333415,
+      "beforeDimensions": [
+        979,
+        1606
+      ],
+      "afterDimensions": [
+        979,
+        1606
+      ],
+      "jpegQscale": 3,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        41.565192,
+        47.600436,
+        47.68543,
+        44.594387
+      ],
+      "ssimAll": 0.989635,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "fb83f8940408c9feebfe8b1b94e1775fe6a5c945ac36d1ad4c87c67da2d36dbb",
+      "afterSha256": "ffe25fb285941c64ae6ffb8f53c00eb9513b98fc6d83c66a7cb1489f8771879a"
+    },
+    {
+      "asset": "story-clinic/bai-weiyang.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 192554,
+      "afterBytes": 142212,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.133231,
+        48.080586,
+        48.300465,
+        46.385553
+      ],
+      "ssimAll": 0.989095,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "f486e890507ce80385ed1be844681c303776e5d96456eb336cf0f867b61025e6",
+      "afterSha256": "cd9de6def4ac04e15d33b7960946d359dc3e7229634278a5ea65af6f564c6844"
+    },
+    {
+      "asset": "story-clinic/chen-ahe.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 306780,
+      "afterBytes": 171180,
+      "beforeDimensions": [
+        941,
+        1672
+      ],
+      "afterDimensions": [
+        941,
+        1672
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.245081,
+        47.189226,
+        47.450372,
+        45.504812
+      ],
+      "ssimAll": 0.986623,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "1d04cff8ab1f914675fbad2326f1b41de4ecc0fa38d7517b3d0d15de1933cf5a",
+      "afterSha256": "92dd64035690839f5374c18b59fd435517a90c92059c1455b85b71827685c592"
+    },
+    {
+      "asset": "story-clinic/cui-yunqiao.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 177754,
+      "afterBytes": 129886,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.231592,
+        47.767803,
+        48.306579,
+        46.368179
+      ],
+      "ssimAll": 0.989282,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "94ce7fd2abc7607be25001b3bc4af445aace0ed13b790b931513fc5db761ee03",
+      "afterSha256": "54b0ed61561b02a7011e5660a64f68bb62ed7c6066c25ce64a5128ad46fc276a"
+    },
+    {
+      "asset": "story-clinic/ding-guanhai.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 155444,
+      "afterBytes": 134470,
+      "beforeDimensions": [
+        810,
+        1440
+      ],
+      "afterDimensions": [
+        810,
+        1440
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.829277,
+        48.439737,
+        49.012987,
+        47.006739
+      ],
+      "ssimAll": 0.991163,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "3d34cba5fa802e4e479377aa2397d16bb8ac8af5a28bd39cbdd58478a1eff30f",
+      "afterSha256": "02dc42e7d0abe6310a97bbef964485c0b78915af50636386122820a8959c4dde"
+    },
+    {
+      "asset": "story-clinic/fang-baizhou.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 208248,
+      "afterBytes": 160356,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.415697,
+        47.480829,
+        47.825651,
+        45.745554
+      ],
+      "ssimAll": 0.98799,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "fe37f8fc9c5e0734c769cb785b6022b3951981fda5201516ca1f6d0cf32a0f79",
+      "afterSha256": "9daa8c05c1d89f773e26075d00d3a6aeb0a43e3031f94745c1331669d8ddac3b"
+    },
+    {
+      "asset": "story-clinic/he-chungu.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 217516,
+      "afterBytes": 172008,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.200768,
+        45.68169,
+        46.063484,
+        44.786964
+      ],
+      "ssimAll": 0.985357,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "da877765c6a55bb0ef40bfc25ef52cd31ad1813af220402a8a9093fb56283531",
+      "afterSha256": "95dcd84f6ae270693cbb25b7fa13d7e4fab03aded29a83aa3f7030e01f2e7098"
+    },
+    {
+      "asset": "story-clinic/ji-hongsheng.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 204894,
+      "afterBytes": 156882,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.22252,
+        48.154356,
+        48.410859,
+        45.887773
+      ],
+      "ssimAll": 0.989379,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "d5a684e0ccfcde8d9284f1691919ffd34369a514e49d396f0f64d44f60dd5732",
+      "afterSha256": "412918af0e98804417bb0c8bca69ae183e62931f16e19dcf15431fd3992a09d0"
+    },
+    {
+      "asset": "story-clinic/jiang-fu.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 193826,
+      "afterBytes": 152072,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.04962,
+        47.062176,
+        47.370293,
+        45.886645
+      ],
+      "ssimAll": 0.98795,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "10f6c834c800a8b5a169926c9fd5dd8405848d5615eb9f8dde0fb8a44c01311d",
+      "afterSha256": "2dc7a90c4de80089d78eb35215faa0f1afc3080b7cc8ed46de813f713264f23b"
+    },
+    {
+      "asset": "story-clinic/jiang-ling.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 259318,
+      "afterBytes": 148748,
+      "beforeDimensions": [
+        941,
+        1672
+      ],
+      "afterDimensions": [
+        941,
+        1672
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.992207,
+        47.388992,
+        47.394478,
+        45.943374
+      ],
+      "ssimAll": 0.986893,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "07747f47c5a33825eb539e8820feacec92a6cbd63787969f82d52beef1cc64e8",
+      "afterSha256": "2a8005b9ce942dd3b396de370bec3c503058c1e99b4479e1cf962bad7371297a"
+    },
+    {
+      "asset": "story-clinic/liang-jianping.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 296230,
+      "afterBytes": 166492,
+      "beforeDimensions": [
+        941,
+        1672
+      ],
+      "afterDimensions": [
+        941,
+        1672
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.140155,
+        46.509663,
+        46.441207,
+        45.060454
+      ],
+      "ssimAll": 0.983922,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "b72da8553000021b3427aaa4cd2a055ecf98687d515c9811aab5d8c0328c863d",
+      "afterSha256": "1e09415762880c7a5c060590ce6f32ddbed826ea9eb8326a957fb0158d96f1f7"
+    },
+    {
+      "asset": "story-clinic/liang-tang.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 157676,
+      "afterBytes": 111256,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.752759,
+        47.907933,
+        48.247884,
+        46.666641
+      ],
+      "ssimAll": 0.989292,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "ad9bd3b02c41ab58c08dacb020c290647130c090e18aa8ffc218ad42fe0bf15d",
+      "afterSha256": "c31591725b298c3abb9cc4a8f99c17542497b5321831588fc9f3eaf389ab5955"
+    },
+    {
+      "asset": "story-clinic/lin-xiaokui.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 275820,
+      "afterBytes": 148458,
+      "beforeDimensions": [
+        941,
+        1672
+      ],
+      "afterDimensions": [
+        941,
+        1672
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.91551,
+        46.105837,
+        46.285444,
+        45.295508
+      ],
+      "ssimAll": 0.98434,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "644532a299b7a8c35def70b9db7fe3cebffb25eb2bd143bae3deed635b25b8c5",
+      "afterSha256": "53fad3c52d320a21c5bf006baefe1b51a0d7291b46c13e6b7c259f2b3a4a6d43"
+    },
+    {
+      "asset": "story-clinic/liu-shuyu.webp",
+      "group": "story-portrait",
+      "kept": false,
+      "beforeBytes": 159620,
+      "afterBytes": 159620,
+      "beforeDimensions": [
+        810,
+        1440
+      ],
+      "afterDimensions": [
+        810,
+        1440
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        45.203126,
+        48.710476,
+        48.977978,
+        47.267042
+      ],
+      "ssimAll": 0.991679,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "0dbb6eaee03a864e21c835407e63a974f3faad6a89ae493db03290ac66983a4e",
+      "afterSha256": "0dbb6eaee03a864e21c835407e63a974f3faad6a89ae493db03290ac66983a4e"
+    },
+    {
+      "asset": "story-clinic/lu-qian.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 164004,
+      "afterBytes": 126794,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.797772,
+        47.600559,
+        47.845392,
+        46.515057
+      ],
+      "ssimAll": 0.990071,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "8ed80d6609c2a9c3b53f1cac818cfbde3c9d98e40694856c7026b269b3a4ba8a",
+      "afterSha256": "e00a67deebd5d34f3189b173b9ba556b55a32d47519ed6cf8559ea69d3c520d1"
+    },
+    {
+      "asset": "story-clinic/meng-lu.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 146372,
+      "afterBytes": 108586,
+      "beforeDimensions": [
+        810,
+        1438
+      ],
+      "afterDimensions": [
+        810,
+        1438
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        45.178346,
+        47.557075,
+        47.852083,
+        46.689162
+      ],
+      "ssimAll": 0.989579,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "0eb5c91544e123b5e2f15ad489b45e5b1b83f3ca2cb1530c89cf01d25872965b",
+      "afterSha256": "6fd36f8316f64198ab7c99f42bf4e311ce6ed58edd427d54677b8a924450dbf4"
+    },
+    {
+      "asset": "story-clinic/qiao-rui.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 181360,
+      "afterBytes": 136254,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.239507,
+        47.832101,
+        48.157114,
+        46.355483
+      ],
+      "ssimAll": 0.989129,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "d9a22802eebdee6f1e46f1b51c1857751670f133b29732dd1dbf1c01a2408ed1",
+      "afterSha256": "556ec343af9fd77392e942c415faa5fb4fa682975d7ed34cffb25774f23859a3"
+    },
+    {
+      "asset": "story-clinic/shao-pingzhou.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 202730,
+      "afterBytes": 152674,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.684467,
+        47.21941,
+        47.624683,
+        45.791647
+      ],
+      "ssimAll": 0.988109,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "019e2ba192521dbe79b9c208db28c8ecd83bf6ac9ded584ab140aa3cbc05e236",
+      "afterSha256": "e7063368f0ead214072d303232cabce572b333a79d07f76a3fe80c46b90d5478"
+    },
+    {
+      "asset": "story-clinic/shen-yanlan.webp",
+      "group": "story-portrait",
+      "kept": false,
+      "beforeBytes": 176486,
+      "afterBytes": 176486,
+      "beforeDimensions": [
+        810,
+        1440
+      ],
+      "afterDimensions": [
+        810,
+        1440
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.434251,
+        48.158197,
+        48.3479,
+        46.580155
+      ],
+      "ssimAll": 0.990249,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "74ff0f90ab3bb55611611dce62f956ff7fd599c5fd043bf0e101b59ceede168d",
+      "afterSha256": "74ff0f90ab3bb55611611dce62f956ff7fd599c5fd043bf0e101b59ceede168d"
+    },
+    {
+      "asset": "story-clinic/shen-yanzhi.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 204942,
+      "afterBytes": 156926,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.541972,
+        47.583868,
+        48.019284,
+        45.88043
+      ],
+      "ssimAll": 0.988995,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "c4f76c4c3b132111847bfb02dd226c1013526c906d8702c254227c674b4d1ee9",
+      "afterSha256": "b25dab525bd844920dacf2b0ff07a40945c70b18ed10052402af8956001f4325"
+    },
+    {
+      "asset": "story-clinic/song-yuqiao.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 233198,
+      "afterBytes": 126998,
+      "beforeDimensions": [
+        941,
+        1672
+      ],
+      "afterDimensions": [
+        941,
+        1672
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.511855,
+        47.561325,
+        47.998332,
+        46.397027
+      ],
+      "ssimAll": 0.988053,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "11eeba34cd0f3d6c9daf09193979c4905144828d00581918adbf84c1e0910df7",
+      "afterSha256": "de963a7e7795fa2eaef0f02e149a41209151366a54e4de844f540518545ec1ac"
+    },
+    {
+      "asset": "story-clinic/su-yunzhi.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 181104,
+      "afterBytes": 139798,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.389647,
+        47.186786,
+        47.546442,
+        46.131993
+      ],
+      "ssimAll": 0.988308,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "f8ce5748114e193c18a313fdbdd60e0c6d8b758069ee28b6def0a107d603a618",
+      "afterSha256": "166a7261534cdda8c20b5a7435cbea86dfdbd4ec6572ad6bb1e6a6a0a12c1bed"
+    },
+    {
+      "asset": "story-clinic/tang-zhenzhou.webp",
+      "group": "story-portrait",
+      "kept": false,
+      "beforeBytes": 156846,
+      "afterBytes": 156846,
+      "beforeDimensions": [
+        810,
+        1440
+      ],
+      "afterDimensions": [
+        810,
+        1440
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        45.097797,
+        48.605166,
+        48.811034,
+        47.147789
+      ],
+      "ssimAll": 0.991079,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "0e525d48e4892571bdf53e8cb6823065e924b490d961f91e6363d3b20c985280",
+      "afterSha256": "0e525d48e4892571bdf53e8cb6823065e924b490d961f91e6363d3b20c985280"
+    },
+    {
+      "asset": "story-clinic/tian-maizhi.webp",
+      "group": "story-portrait",
+      "kept": false,
+      "beforeBytes": 181300,
+      "afterBytes": 181300,
+      "beforeDimensions": [
+        810,
+        1440
+      ],
+      "afterDimensions": [
+        810,
+        1440
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.992797,
+        47.398534,
+        47.68056,
+        46.012583
+      ],
+      "ssimAll": 0.988735,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "6d6b4ad9c6b6c6319937097facfc26811f6dcedd9e24214a9b850cf321a27e6a",
+      "afterSha256": "6d6b4ad9c6b6c6319937097facfc26811f6dcedd9e24214a9b850cf321a27e6a"
+    },
+    {
+      "asset": "story-clinic/wen-jingli.webp",
+      "group": "story-portrait",
+      "kept": false,
+      "beforeBytes": 153540,
+      "afterBytes": 153540,
+      "beforeDimensions": [
+        810,
+        1440
+      ],
+      "afterDimensions": [
+        810,
+        1440
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.986651,
+        47.855406,
+        48.290406,
+        46.782676
+      ],
+      "ssimAll": 0.990456,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "31d583319b5982a3477817b35fd8694ca44e6507528d3a348a10652f71bc0eea",
+      "afterSha256": "31d583319b5982a3477817b35fd8694ca44e6507528d3a348a10652f71bc0eea"
+    },
+    {
+      "asset": "story-clinic/wen-ling.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 162284,
+      "afterBytes": 120730,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.925175,
+        47.341749,
+        47.723236,
+        46.477733
+      ],
+      "ssimAll": 0.989378,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "dd10e708a6c9148c333729afa1b1ae2f3b22f61fae7bb640a9a5286c980ce256",
+      "afterSha256": "3aee787323469c71604999a7d3f00798c80c4c8e1fa3582b32fc20f48f1965fb"
+    },
+    {
+      "asset": "story-clinic/xu-zhao.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 225012,
+      "afterBytes": 120946,
+      "beforeDimensions": [
+        941,
+        1672
+      ],
+      "afterDimensions": [
+        941,
+        1672
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.580875,
+        47.306213,
+        47.844683,
+        46.329737
+      ],
+      "ssimAll": 0.98777,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "fdf14f8a38f970f87546e131df7aabb033aae08acf49996d4f097e1137f61aae",
+      "afterSha256": "2eccd17e17a6dc8014935f9bfd53aaa861d36aa4fd7f385d19370d29e98b1c4f"
+    },
+    {
+      "asset": "story-clinic/zhao-wenyuan.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 166084,
+      "afterBytes": 120996,
+      "beforeDimensions": [
+        810,
+        1439
+      ],
+      "afterDimensions": [
+        810,
+        1439
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        44.47281,
+        47.098093,
+        47.674916,
+        46.180311
+      ],
+      "ssimAll": 0.988764,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "647604dca35e3f6ca0c431ba935d7a6ef024e028add0e336f24e3e045f0bb354",
+      "afterSha256": "6f11e89ab14104c423f4a303126e04327b54959740581d979304e84ff66d8ee5"
+    },
+    {
+      "asset": "story-clinic/zhou-lan.webp",
+      "group": "story-portrait",
+      "kept": true,
+      "beforeBytes": 272276,
+      "afterBytes": 154368,
+      "beforeDimensions": [
+        941,
+        1672
+      ],
+      "afterDimensions": [
+        941,
+        1672
+      ],
+      "webpQuality": 84,
+      "losslessAfterResize": false,
+      "psnrDomain": "frame",
+      "psnrYUVAndAverageDb": [
+        43.44619,
+        46.633145,
+        47.102678,
+        45.404921
+      ],
+      "ssimAll": 0.985793,
+      "alphaIdenticalAtOutputSize": null,
+      "beforeSha256": "6690939f376658f07a170694667915ff5993ee0cc7055c6135b9407b2cb08c43",
+      "afterSha256": "fe99ae1f568a3409dae6643b71fbd8fc9c31a7a35298df3b30d50abaa829ce1e"
+    }
+  ]
+}

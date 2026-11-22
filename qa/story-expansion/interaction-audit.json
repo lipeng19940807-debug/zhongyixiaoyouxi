@@ -1,0 +1,94 @@
+[
+  {
+    "kind": "original",
+    "interaction": {
+      "route": "visit",
+      "heading": [
+        "沈青禾 · 初诊",
+        "饭量和二便"
+      ],
+      "controls": [
+        {
+          "text": "",
+          "disabled": false
+        },
+        {
+          "text": "",
+          "disabled": false
+        },
+        {
+          "text": "病案 · 1",
+          "disabled": false
+        },
+        {
+          "text": "A最近一顿能吃多少？饭后和大便有什么变化？",
+          "disabled": false
+        },
+        {
+          "text": "B这阵子大便和平常一样吗？",
+          "disabled": false
+        },
+        {
+          "text": "C是不是嫌菜不合口味，换样菜就能吃？",
+          "disabled": false
+        }
+      ],
+      "root": "consultation case-plan-consultation qinghe-inquiry-consultation"
+    }
+  },
+  {
+    "kind": "extension",
+    "interaction": {
+      "route": "storyClinic",
+      "heading": [
+        "周岚 · 初诊",
+        "周岚｜花房的两张出工单",
+        "听清经过",
+        "选择下一步"
+      ],
+      "controls": [
+        {
+          "text": "",
+          "disabled": false
+        },
+        {
+          "text": "",
+          "disabled": false
+        },
+        {
+          "text": "头一次明显是什么时候？",
+          "disabled": false
+        },
+        {
+          "text": "同一天不在花圃时呢？",
+          "disabled": false
+        },
+        {
+          "text": "每次进园都一样吗？",
+          "disabled": false
+        },
+        {
+          "text": "你今天一定要知道什么？",
+          "disabled": false
+        },
+        {
+          "text": "补齐时段、棚位与场景对照",
+          "disabled": true
+        },
+        {
+          "text": "只记最重的一次",
+          "disabled": true
+        },
+        {
+          "text": "按职业和早班直接下结论",
+          "disabled": true
+        },
+        {
+          "text": "回候诊簿（保留进度）",
+          "disabled": false
+        }
+      ],
+      "root": "story-clinic"
+    }
+  }
+]

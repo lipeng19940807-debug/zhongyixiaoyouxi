@@ -1,0 +1,238 @@
+✖ 28 新病例去重、28张立绘，排班D5–D20；早期7人不变 (2.091542ms)
+✔ 真实模型新档D1→D20，D4原档接班，35人结案/存档不变，类型无复诊 (161.035292ms)
+✔ 旧档晚到可补接、锁定空队列可更新、草稿草稿跨设置可恢复 (13.383125ms)
+✖ test.55/56已在第16日结局旧档续到第17天，不重复扣当天营业费或重放D16弹窗 (6.89725ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 2
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 225.416292
+
+✖ failing tests:
+
+test at tests/story-clinic.test.mjs:80:1
+✖ 28 新病例去重、28张立绘，排班D5–D20；早期7人不变 (2.091542ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(STORY_CASES.every(c=>fs.existsSync('public/assets/game/'+c.portrait)&&!c.tongue.used))
+  
+      at TestContext.<anonymous> (file:///Users/lipeng1/Desktop/%E4%B8%AD%E5%8C%BB%E7%BB%83%E4%B9%A0%E7%94%9F/trial-day20-candidate-20261120/tests/story-clinic.test.mjs:85:9)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.start (node:internal/test_runner/test:1003:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/story-clinic.test.mjs:140:1
+✖ test.55/56已在第16日结局旧档续到第17天，不重复扣当天营业费或重放D16弹窗 (6.89725ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      allocations: [],
+      assistant: '接待',
+      books: [
+        'neijing',
+  ...
+        messages: [],
+  -     pendingAdvance: undefined,
+        version: 1
+      },
+      cash: 253,
+      contentEdition: 2,
+      day: 17,
+  
+      at TestContext.<anonymous> (file:///Users/lipeng1/Desktop/%E4%B8%AD%E5%8C%BB%E7%BB%83%E4%B9%A0%E7%94%9F/trial-day20-candidate-20261120/tests/story-clinic.test.mjs:149:39)
+      at Test.runInAsyncScope (node:async_hooks:214:14)
+      at Test.run (node:internal/test_runner/test:1106:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:788:18)
+      at Test.postRun (node:internal/test_runner/test:1235:19)
+      at Test.run (node:internal/test_runner/test:1163:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:788:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {
+      careTimeline: { version: 1, courses: [Array], appointments: [], messages: [] },
+      learning: { version: 1, insight: 40, virtue: 17, paidUnits: [Array], claimed: [Array], entries: [Array] },
+      contentEdition: 2,
+      version: 1,
+      inventoryVersion: 2,
+      revision: 319,
+      route: 'home',
+      day: 17,
+      period: 17,
+      cash: 253,
+      xp: 200,
+      stock: { baishao: 0, zhigancao: 0, renshen: 0, baizhu: 0, fuling: 0, danggui: 0, chuanxiong: 0, shudihuang: 0, chenpi: 7, guizhi: 0, shengjiang: 0, dazao: 0, shanzha: 0, shenqu: 0, fabanxia: 0, lianqiao: 0, laifuzi: 0, beishashen: 0, maidong: 0, shengdihuang: 0, yuzhu: 0, bingtang: 0, gegen: 0, needle: 3 },
+      visits: [
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object]
+      ],
+      draft: null,
+      lastVisitId: 'visit-story-cui-yunqiao',
+      ledger: [
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object]
+      ],
+      books: [ 'neijing', 'qianjin' ],
+      readUnits: [ 'neijing-0', 'neijing-1', 'neijing-2', 'qianjin-0' ],
+      nodes: [ '病程对照', '八纲关系', '四诊来源', '医者沟通' ],
+      allocations: [],
+      masterUses: {},
+      lesson: null,
+      lessons: [],
+      facilities: [],
+      assistant: '接待',
+      settings: { sound: false, largeText: 100, pulseAssist: false, needleAssist: false, reduceMotion: false },
+      selectedCase: 'story-cui-yunqiao',
+      selectedBook: 'qianjin',
+      selectedMaster: 'cheng',
+      unitIndex: 0,
+      selectedRecord: 'visit-story-cui-yunqiao',
+      returnTo: 'home',
+      practice: 'none',
+      practiceTargets: [],
+      practiceShots: [],
+      practiceGuess: null,
+      practiceSupport: [],
+      transactions: [
+        'opening',               'starter-stock',
+        'visit-clinic-qinghe',   'book-neijing',
+        'period-1',              'supply-clinic-wind',
+        'visit-clinic-wind',     'visit-clinic-blood',
+        'period-2',              'supply-clinic-food',
+        'visit-clinic-food',     'book-qianjin',
+        'supply-clinic-qiblood', 'visit-clinic-qiblood',
+        'period-3',              'supply-clinic-yin',
+        'visit-clinic-yin',      'supply-clinic-stiff',
+        'visit-clinic-stiff',    'period-4',
+        'period-5',              'period-6',
+        'period-7',              'period-8',
+        'period-9',              'period-10',
+        'period-11',             'period-12',
+        'period-13',             'period-14',
+        'period-15'
+      ],
+      lastClosedPeriod: 16,
+      directResults: true,
+      singleVisitResults: true,
+      parkedDrafts: {},
+      studyReminderResolvedDay: 3,
+      trialPromptShown: true
+    },
+    expected: {
+      careTimeline: { version: 1, courses: [Array], appointments: [], messages: [], pendingAdvance: undefined },
+      learning: { version: 1, insight: 40, virtue: 17, paidUnits: [Array], claimed: [Array], entries: [Array] },
+      contentEdition: 2,
+      version: 1,
+      inventoryVersion: 2,
+      revision: 319,
+      route: 'home',
+      day: 17,
+      period: 17,
+      cash: 253,
+      xp: 200,
+      stock: { baishao: 0, zhigancao: 0, renshen: 0, baizhu: 0, fuling: 0, danggui: 0, chuanxiong: 0, shudihuang: 0, chenpi: 7, guizhi: 0, shengjiang: 0, dazao: 0, shanzha: 0, shenqu: 0, fabanxia: 0, lianqiao: 0, laifuzi: 0, beishashen: 0, maidong: 0, shengdihuang: 0, yuzhu: 0, bingtang: 0, gegen: 0, needle: 3 },
+      visits: [
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object]
+      ],
+      draft: null,
+      lastVisitId: 'visit-story-cui-yunqiao',
+      ledger: [
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object], [Object], [Object],
+        [Object]
+      ],
+      books: [ 'neijing', 'qianjin' ],
+      readUnits: [ 'neijing-0', 'neijing-1', 'neijing-2', 'qianjin-0' ],
+      nodes: [ '病程对照', '八纲关系', '四诊来源', '医者沟通' ],
+      allocations: [],
+      masterUses: {},
+      lesson: null,
+      lessons: [],
+      facilities: [],
+      assistant: '接待',
+      settings: { sound: false, largeText: 100, pulseAssist: false, needleAssist: false, reduceMotion: false },
+      selectedCase: 'story-cui-yunqiao',
+      selectedBook: 'qianjin',
+      selectedMaster: 'cheng',
+      unitIndex: 0,
+      selectedRecord: 'visit-story-cui-yunqiao',
+      returnTo: 'home',
+      practice: 'none',
+      practiceTargets: [],
+      practiceShots: [],
+      practiceGuess: null,
+      practiceSupport: [],
+      transactions: [
+        'opening',               'starter-stock',
+        'visit-clinic-qinghe',   'book-neijing',
+        'period-1',              'supply-clinic-wind',
+        'visit-clinic-wind',     'visit-clinic-blood',
+        'period-2',              'supply-clinic-food',
+        'visit-clinic-food',     'book-qianjin',
+        'supply-clinic-qiblood', 'visit-clinic-qiblood',
+        'period-3',              'supply-clinic-yin',
+        'visit-clinic-yin',      'supply-clinic-stiff',
+        'visit-clinic-stiff',    'period-4',
+        'period-5',              'period-6',
+        'period-7',              'period-8',
+        'period-9',              'period-10',
+        'period-11',             'period-12',
+        'period-13',             'period-14',
+        'period-15'
+      ],
+      lastClosedPeriod: 16,
+      directResults: true,
+      singleVisitResults: true,
+      parkedDrafts: {},
+      studyReminderResolvedDay: 3,
+      trialPromptShown: true
+    },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

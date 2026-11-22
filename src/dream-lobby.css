@@ -1,0 +1,42 @@
+.comic-completion-receipt{position:sticky;top:12px;z-index:2;display:flex;align-items:flex-start;gap:8px;margin:12px 12px 0;padding:10px;border:1px solid #a8bd82;border-radius:14px;background:#e4ecd4;color:#245d3c}
+.comic-completion-receipt svg{flex:none}
+.comic-completion-receipt>div{display:flex;flex-wrap:wrap;gap:5px 10px;font-size:calc(13px * var(--game-font-scale,1));line-height:1.5}
+.comic-completion-receipt small{flex-basis:100%;font-size:calc(12px * var(--game-font-scale,1))}
+
+.dream-portrait-gallery{position:relative;isolation:isolate;display:flex;flex-flow:column nowrap;height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#13202b var(--comic-courtyard) center/cover;color:#f7e7c4;padding:0 0 max(13px,var(--game-bottom,0px))}
+.dream-portrait-gallery:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,#0b1724b5,transparent 26%,#142a3634 58%,#121b29dd)}
+.dream-gallery-header{flex:none;display:grid;grid-template-columns:44px 1fr 44px;align-items:center;padding:calc(5px + max(0px,var(--game-top,0px))) 12px 5px;min-height:55px;background:linear-gradient(#142f2a,#184538);border-bottom:1px solid #cbac76;box-shadow:0 4px 14px #08282380}
+.dream-gallery-header .jade-back{background:none;color:#ffe9bb;box-shadow:none;border:0;width:44px;height:44px;display:grid;place-items:center}
+.dream-gallery-header h1{font:700 calc(24px * var(--game-font-scale,1))/1.3 TraineeKai,"Songti SC",serif;text-align:center;letter-spacing:.14em;margin:0;color:#fff1cf}
+.dream-gallery-label{flex:none;display:flex;align-items:center;justify-content:space-between;padding:13px 15px 2px;font-size:12px;letter-spacing:.12em;text-shadow:0 1px 5px #08141c;font-weight:650}
+.dream-gallery-label>span:first-child:before{content:"";display:inline-block;width:12px;height:1px;background:#e6bf74;margin:0 7px 3px 0}
+.dream-gallery-label>span:last-child{letter-spacing:.04em;padding:4px 9px;border-radius:20px;border:1px solid #b49766;background:#142720e6}
+.dream-gallery-stage{min-height:267px;position:relative;flex:1;z-index:0;display:grid;place-items:center;padding:8px 51px 33px}
+.dream-gallery-moon{position:absolute;width:min(71%,270px);aspect-ratio:1;top:46%;left:50%;transform:translate(-50%,-50%);border:1px solid #e5be7bbf;border-radius:50%;box-shadow:0 0 19px #ffdc916b,inset 0 0 19px #ffca7c5c;background:radial-gradient(ellipse,#f1c9852b,transparent 69%);pointer-events:none}
+.dream-gallery-moon:after{content:"";position:absolute;inset:7px;border:1px dashed #ffdd966b;border-radius:50%}
+.dream-gallery-portrait{position:absolute;inset:7px 48px 36px;z-index:1;display:grid;place-items:end center;border:0;background:transparent;padding:0;cursor:pointer;color:inherit;opacity:1!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.dream-gallery-portrait:disabled{cursor:default}
+.dream-gallery-portrait:focus-visible{outline:2px solid #ffe3a1;outline-offset:2px;border-radius:16px}
+.dream-profile{display:block;position:relative;width:100%;height:100%;pointer-events:none}
+.dream-profile img{display:block;width:100%;height:100%;object-fit:contain;object-position:bottom center;filter:drop-shadow(0 12px 9px #0f152bac)}
+.dream-profile.comic-portrait{align-self:center;height:min(76%,348px);width:min(100%,220px);overflow:hidden;border-radius:46% 46% 27% 27%;box-shadow:0 0 0 1px #efcc8f88,0 5px 18px #0e192c94;mask-image:linear-gradient(#000 75%,transparent 100%)}
+.dream-profile.comic-portrait img{position:absolute;width:430%;height:auto;max-width:none;top:35%;left:50%;transform:translate(-82%,-64%);filter:none}
+.dream-gallery-arrow{position:absolute;z-index:2;top:48%;transform:translateY(-50%);width:44px;height:44px;border:1px solid #dac184;border-radius:50%;display:grid;place-items:center;color:#fff1c7;background:#254537f0;box-shadow:inset 0 0 0 3px #517a615e,0 2px 12px #101b2577;touch-action:manipulation;padding:0}
+.dream-gallery-arrow.previous{left:10px}.dream-gallery-arrow.next{right:10px}
+.dream-gallery-hint{position:absolute;bottom:10px;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:5px;letter-spacing:.10em;font-size:12px;font-weight:650;text-shadow:0 1px 6px #101c2c;background:#1425316b;padding:4px 2px}
+.dream-gallery-paper{flex:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(95px,auto);gap:10px;align-items:center;margin:0 11px;padding:10px 11px;min-height:92px;border:1px solid #d6b982;border-radius:10px;background:linear-gradient(145deg,#fbf0d8,#ead6ac);box-shadow:0 8px 18px #0c162ba6,inset 0 0 0 3px #fff6e2a8;color:#3e3220}
+.dream-gallery-paper h2{margin:2px 0 3px;font:700 calc(29px * var(--game-font-scale,1))/1.12 TraineeKai,"Songti SC",serif;color:#23483b}
+.dream-gallery-paper p{margin:0;font-size:calc(12px * var(--game-font-scale,1));line-height:1.35}
+.dream-gallery-paper>div:first-child>span{font-size:11px;color:#765a3c}
+.dream-gallery-meta{padding-left:9px;border-left:1px solid #bba475;display:flex;flex-direction:column;align-items:flex-end;color:#345042;text-align:right;line-height:1.32;font-size:11px}
+.dream-gallery-meta strong,.dream-gallery-meta b{font-size:12px}.dream-gallery-meta small{font-size:10px}.dream-gallery-meta b{color:#654a29;padding-top:3px;letter-spacing:.08em}
+.dream-gallery-dots{flex:none;min-height:19px;padding-top:9px;display:flex;gap:8px;justify-content:center;align-items:center}
+.dream-gallery-dots i{width:5px;height:5px;border-radius:50%;display:block;background:#ffdd9d91}.dream-gallery-dots i.current{width:15px;border-radius:10px;background:#ffd183;box-shadow:0 0 6px #ffd98c; }
+.dream-portrait-gallery .comic-completion-receipt{top:2px;margin:5px 12px 0}
+.dream-gallery-transition{position:absolute;inset:0;z-index:18;display:grid;place-items:center;overflow:hidden;background:#16242394;animation:dream-gate-shade .65s ease-out both}
+.dream-gallery-transition>span{display:block;width:min(45%,210px);aspect-ratio:1;border-radius:50%;border:2px solid #ffe3a7;box-shadow:0 0 20px #f8cb7f,inset 0 0 28px #ffe8b2;background:radial-gradient(circle,#ffedc98c,#b68a4600);animation:dream-gate-cross .65s cubic-bezier(.42,.02,.55,1) both}
+.dream-gallery-transition button{position:absolute;bottom:calc(19px + var(--game-bottom,0px));right:16px;min-height:44px;padding:0 15px;border:1px solid #e3c183;border-radius:22px;color:#ffe9be;background:#28453d}
+@keyframes dream-gate-cross{from{transform:scale(.6);opacity:.48}to{transform:scale(5.4);opacity:1}}
+@keyframes dream-gate-shade{0%{background-color:#10232366}75%,100%{background-color:#e2c987bf}}
+@media(prefers-reduced-motion:reduce){.dream-gallery-transition,.dream-gallery-transition>span{animation:none}}
+@media(max-height:680px){.dream-gallery-stage{min-height:230px}.dream-gallery-label{padding-top:7px}.dream-gallery-paper{min-height:82px}.dream-gallery-header{padding-bottom:2px;min-height:50px}}

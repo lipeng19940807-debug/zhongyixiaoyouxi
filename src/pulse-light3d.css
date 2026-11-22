@@ -1,0 +1,229 @@
+/* The selected light 3D clinic, assembled from individual raster assets and live rhythm controls. */
+.clinic-app .paper-pulse-container{background:#5b3d25}
+.pulse-screen.light3d-pulse{grid-template-rows:calc(91px + var(--game-top,0px)) 44px minmax(92px,16vh) minmax(185px,1fr) 48px calc(82px + var(--game-bottom,0px));background:#65482d;color:#f7edd2;overflow:hidden}
+.light3d-pulse::before{background:var(--pulse-room) center top / cover no-repeat;opacity:1;pointer-events:none}
+.light3d-pulse-station::before{display:none}
+.light3d-pulse .pulse-header,.light3d-pulse-station .pulse-header{position:relative;display:flex;align-items:flex-start;justify-content:space-between;gap:5px;padding:calc(13px + var(--game-top,0px)) 12px 0;background:none;border:0;z-index:2}
+.pulse-hanging-title{position:absolute;top:calc(4px + var(--game-top,0px));left:18%;right:18%;height:88px;background:url('/assets/game/light3d/title-plaque-v1.webp') center/100% 100% no-repeat;pointer-events:none;display:flex;align-items:center;justify-content:center;padding-top:5px}
+.clinic-app .pulse-hanging-title h1{font-family:TraineeKai,"Songti SC",serif!important;font-size:calc(34px * var(--game-font-scale,1));font-weight:900;letter-spacing:3px;margin:0;line-height:1.2;color:#193f31;text-shadow:0 1px #ffedc3}
+.light3d-pulse .pulse-header-button,.light3d-pulse-station .pulse-header-button{min-width:45px;width:45px;height:45px;border:2px solid #e7d8a7;background:#c4e4c6;color:#1a5b46;border-radius:16px;box-shadow:0 2px 4px #251b0d88;z-index:1}
+.light3d-pulse .pulse-header-button:last-child{background:#f4dfbc;color:#5e4129;border-radius:12px}
+.light3d-pulse .pulse-meta,.light3d-pulse-station .pulse-meta{margin:0 12%;padding:5px 13px;min-height:44px;background:#fff0d8;color:#644728;border:8px solid transparent;border-image:url('/assets/game/light3d/paper-panel-v2.webp') 130 fill / 13px / 0 stretch;font-family:inherit;gap:8px;justify-content:center;position:relative;z-index:1}
+.light3d-pulse .pulse-meta strong{font-size:calc(12px * var(--game-font-scale,1));font-weight:600;max-width:80px;overflow:hidden;text-overflow:ellipsis}.light3d-pulse .pulse-meta>div{gap:5px}.light3d-pulse .pulse-layer{background:none;color:#286650;padding:0;font-size:calc(13px * var(--game-font-scale,1));font-family:TraineeKai,"Songti SC",serif}
+.light3d-pulse .pulse-time{flex:1;justify-content:flex-end}.light3d-pulse .pulse-time>span{font-size:calc(12px * var(--game-font-scale,1))}.light3d-pulse .pulse-time progress{position:absolute;left:9px;right:9px;bottom:-6px;width:calc(100% - 18px);height:5px}
+.pulse-scene-window{min-height:0;pointer-events:none}
+.light3d-pulse .pulse-score{width:calc(100% - 20px);max-width:calc(var(--visible-lanes,3)*178px);margin:0 auto 0;--pulse-pad-height:85px;--pulse-label-height:49px}
+.pulse-track-surfaces{position:absolute;inset:0 0 2px;display:grid;grid-template-columns:repeat(var(--visible-lanes,3),minmax(0,1fr));gap:3px;pointer-events:none}
+.pulse-track-surfaces>div{min-height:0;filter:var(--pad-filter);opacity:.94}
+.pulse-track-surfaces img,.pulse-track-fallback{display:block;width:100%;height:100%;max-width:none;object-fit:fill}
+.pulse-track-fallback{
+  border:1px solid #c7b483;
+  border-radius:18px;
+  background:linear-gradient(90deg,#234638,#33634f 18%,#33634f 82%,#234638);
+}
+.light3d-pulse .pulse-pad-fallback{
+  position:absolute;
+  width:min(86%,150px);
+  height:60%;
+  border:2px solid #d3bf83;
+  border-radius:24px;
+  background:linear-gradient(#e0f3d8,#a3c9a2);
+  box-shadow:0 3px 6px #203a3066,inset 0 0 0 2px #f1ecd566;
+}
+.light3d-pulse .paper-pad.pressed .pulse-pad-fallback{transform:scale(.94);filter:brightness(1.13)}
+.pulse-orb-fallback,.pulse-hold-fallback{
+  display:block;
+  box-sizing:border-box;
+  width:100%;
+  height:100%;
+  border:1px solid #edfff2;
+  pointer-events:none;
+}
+.pulse-orb-fallback{
+  border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f4fff7 5%,#96e7c7 21%,#387e65 71%,#245345);
+  box-shadow:0 1px 4px #244c44a0;
+}
+.pulse-hold-fallback{
+  border-radius:999px;
+  background:linear-gradient(90deg,#328b72,#d2fff0 52%,#328b72);
+}
+.light3d-pulse .paper-note.slide>.pulse-hold-fallback.paper-slide-tail{
+  position:absolute;
+  left:8px;
+  top:-6px;
+  width:16px;
+  height:54px;
+  transform:rotate(90deg);
+  opacity:.65;
+}
+.pulse-guide-note .pulse-orb-fallback{width:32px;height:32px}
+.pulse-guide-note .pulse-hold-fallback{width:20px;height:52px}
+.pulse-guide-note .pulse-hold-fallback.guide-note-tail{width:16px;height:22px}
+.pulse-legend .pulse-orb-fallback,.pulse-legend .pulse-hold-fallback{width:22px;height:22px}
+.pulse-legend .pulse-hold-fallback{width:12px}
+.pulse-lesson-gestures .pulse-orb-fallback{width:38px;height:38px;margin:3px 0;filter:var(--lane-filter)}
+.pulse-lesson-gestures .pulse-hold-fallback{width:20px;height:44px}
+.light3d-pulse .pulse-lane-labels{left:8px;right:8px;top:14px;height:35px;gap:3px}.light3d-pulse .paper-lane h2{font-family:TraineeKai,"Songti SC",serif;font-size:calc(26px * var(--game-font-scale,1));color:#fff2d3;text-shadow:0 2px 2px #31220d;margin:0;line-height:1.15}.light3d-pulse .paper-lane>img{display:none}
+.light3d-pulse .pulse-playfield{left:8px;right:8px;gap:3px;clip-path:inset(0 -8px -22px)}.light3d-pulse .paper-track{border:0;background:transparent}.light3d-pulse .paper-track-line{border-color:#e7f5d5;opacity:.45;box-shadow:0 0 4px #c6f6e577}
+.light3d-pulse .paper-note{width:45px;height:45px;filter:var(--lane-filter) drop-shadow(0 0 5px #e6ffdf88)}.light3d-pulse .paper-note.hold{width:35px;height:100px}.light3d-pulse .paper-note.slide>img{width:45px;height:45px}.light3d-pulse .paper-judge-line{left:5px;right:5px;background:#fff3b4;height:3px;box-shadow:0 0 8px #fff39b}
+.light3d-pulse .paper-pads{left:3px;right:3px;bottom:-3px;height:85px;gap:4px}.light3d-pulse .paper-pad{height:85px;min-height:70px}.light3d-pulse .paper-pad>img{object-fit:contain}.light3d-pulse .paper-pad>span{font-family:TraineeKai,"Songti SC",serif;font-size:calc(34px * var(--game-font-scale,1));color:var(--lane-ink);font-weight:900;text-shadow:0 1px #fff2d1}
+.light3d-pulse .paper-hit-effects{left:8px;right:8px;gap:3px}.light3d-pulse .paper-hit-effect>span{background:#fff4dcec;border:1px solid #b99b61;border-radius:5px;font-family:TraineeKai,"Songti SC",serif;top:-4px;color:#276a4e;font-size:13px}
+.light3d-pulse .pulse-legend{margin:0 12px;gap:18px;padding:16px 8px 2px;background:#faeed6;color:#61462a;border:9px solid transparent;border-image:url('/assets/game/light3d/paper-panel-v2.webp') 130 fill / 13px / 0 stretch;font-family:TraineeKai,"Songti SC",serif;font-size:calc(13px * var(--game-font-scale,1));line-height:1.4}.light3d-pulse .pulse-difficulty-label{top:-2px;color:#3f684e;font-family:inherit;font-size:calc(10px * var(--game-font-scale,1))}.light3d-pulse .pulse-legend img{width:22px;height:22px}.light3d-pulse .pulse-legend .legend-hold img{width:12px}.light3d-pulse .paper-evidence{display:none}
+.light3d-pulse .pulse-footer,.light3d-pulse-station .pulse-footer{padding:4px 12px calc(5px + var(--game-bottom,0px));gap:1px}
+.light3d-pulse .pulse-finish-button,.light3d-pulse-station .pulse-finish-button{background:url('/assets/game/light3d/button-jade.webp') center/100% 150% no-repeat;font-family:TraineeKai,"Songti SC",serif!important;font-size:calc(21px * var(--game-font-scale,1));font-weight:900;letter-spacing:1px;min-height:59px;height:59px;padding:10px 15px;line-height:1.25;color:#fff2ce;gap:7px}
+.light3d-pulse .pulse-footer p{color:#ffedca;text-shadow:0 1px 2px #2a190c;font-family:inherit;font-size:calc(10px * var(--game-font-scale,1))}
+.pulse-countdown{position:absolute;inset:30px 0 80px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;z-index:8;pointer-events:none;color:#fff1d0;text-shadow:0 3px 7px #183c2a}
+.pulse-countdown>b{font-size:64px;line-height:1;font-family:TraineeKai,"Songti SC",serif}.pulse-countdown>span{padding:5px 9px;background:#234c3cdb;border:1px solid #baad71;border-radius:7px;font-size:12px;line-height:1.5;text-align:center;max-width:160px}.pulse-score[data-countdown=true] .paper-note{opacity:.3}
+/* Preparation and results share the same desk, but keep their options scrollable. */
+.pulse-screen.light3d-pulse-station{background:#725034;color:#503a25;isolation:isolate}
+.light3d-pulse-station .pulse-header{min-height:calc(94px + var(--game-top,0px));flex:none}.light3d-pulse-station .pulse-navigation{margin:4px 13px 8px;background:#ffefd4e8;min-height:44px;flex:none}.light3d-pulse-station .pulse-navigation button{font-family:TraineeKai,"Songti SC",serif;font-size:calc(20px * var(--game-font-scale,1));min-height:44px}.light3d-pulse-station .pulse-meta{margin:0 13px;justify-content:space-between;min-height:44px;flex:none}.light3d-pulse-station .pulse-meta strong{font-family:TraineeKai,"Songti SC",serif;font-size:calc(17px * var(--game-font-scale,1))}.light3d-pulse-station .pulse-station-status{font-size:calc(11px * var(--game-font-scale,1));color:#856943}
+.light3d-pulse-station .pulse-scene-window{height:125px;flex:none}.light3d-pulse-station .pulse-station-content{margin:0 12px;padding:14px 5px 8px;border:20px solid transparent;border-image:url('/assets/game/light3d/paper-panel-v2.webp') 130 fill / 25px / 0 stretch;filter:drop-shadow(0 3px 3px #32200d55);flex:1}
+.light3d-pulse-station .pulse-station-heading h2,.light3d-pulse-station .pulse-records h3{font-family:TraineeKai,"Songti SC",serif;font-weight:900}.light3d-pulse-station .pulse-station-heading h2{font-size:calc(24px * var(--game-font-scale,1));margin:4px 0 6px}.light3d-pulse-station .pulse-station-heading small{font-size:calc(11px * var(--game-font-scale,1))}.light3d-pulse-station .pulse-station-heading p{font-size:calc(13px * var(--game-font-scale,1));line-height:1.8}.light3d-pulse-station .pulse-lesson-gestures b{font-family:TraineeKai,"Songti SC",serif;font-size:calc(17px * var(--game-font-scale,1))}.light3d-pulse-station .pulse-lesson-gestures small{font-size:calc(10px * var(--game-font-scale,1));line-height:1.5}.light3d-pulse-station .pulse-assist{min-height:64px}.light3d-pulse-station .pulse-assist b{font-size:calc(14px * var(--game-font-scale,1))}.light3d-pulse-station .pulse-assist small{font-size:calc(11px * var(--game-font-scale,1));line-height:1.5}.light3d-pulse-station .pulse-records{border:0;box-shadow:none;background:transparent;padding:0}.light3d-pulse-station .pulse-records h3{font-size:calc(20px * var(--game-font-scale,1))}.light3d-pulse-station .pulse-records p{font-size:calc(13px * var(--game-font-scale,1));line-height:1.8}.light3d-pulse-station .pulse-honest{font-size:calc(11px * var(--game-font-scale,1));line-height:1.7}.light3d-pulse-station .pulse-source{font-size:calc(13px * var(--game-font-scale,1))}
+.light3d-pulse-station .pulse-footer{position:sticky;bottom:0;z-index:2;background:#f5e5c5 url('/assets/game/light3d/paper-panel-v2.webp') center/100% 100%;margin-top:12px}.light3d-pulse-station .pulse-footer p{color:#7b6443;font-family:inherit}.light3d-pulse-station .pulse-retry{font-size:calc(13px * var(--game-font-scale,1));min-height:44px}
+.light3d-pulse.teaching-pulse{grid-template-rows:calc(91px + var(--game-top,0px)) 44px minmax(80px,13vh) auto minmax(185px,1fr) 48px calc(82px + var(--game-bottom,0px))}.light3d-pulse .dream-pulse-guide{margin:0 12px;padding:7px 10px;background:#fff0d6ed;color:#35644a;border-radius:8px;text-align:center;font-size:12px}
+@media(max-height:680px){.pulse-screen.light3d-pulse{min-height:0;height:100%;bottom:0;grid-template-rows:calc(79px + var(--game-top,0px)) 36px 68px minmax(160px,1fr) 40px calc(70px + var(--game-bottom,0px))}.light3d-pulse .pulse-hanging-title{height:78px}.light3d-pulse .pulse-meta{min-height:36px;margin-left:13%;margin-right:13%}.light3d-pulse .pulse-score{--pulse-pad-height:68px;--pulse-label-height:38px}.light3d-pulse .paper-pads,.light3d-pulse .paper-pad{height:68px;min-height:60px}.light3d-pulse .pulse-lane-labels{top:10px;height:30px}.light3d-pulse .paper-lane h2{font-size:23px}.light3d-pulse .pulse-finish-button{min-height:54px;height:54px;font-size:19px}.light3d-pulse .pulse-legend{padding-top:10px}.light3d-pulse .pulse-legend img{height:18px;width:18px}.light3d-pulse .pulse-footer p{font-size:9px}.light3d-pulse.teaching-pulse{grid-template-rows:calc(79px + var(--game-top,0px)) 36px 48px auto minmax(150px,1fr) 40px calc(70px + var(--game-bottom,0px))}}
+@media(max-width:350px){.light3d-pulse .pulse-meta{margin-left:10%;margin-right:10%}.light3d-pulse .pulse-meta strong{max-width:68px}.light3d-pulse .pulse-difficulty-label{font-size:10px}.light3d-pulse .pulse-legend{gap:13px}.light3d-pulse-station .pulse-scene-window{height:85px}.light3d-pulse-station .pulse-finish-button{font-size:calc(18px * var(--game-font-scale,1))}}
+
+.light3d-pulse .pulse-scene-window{display:flex;align-items:flex-end;justify-content:center;padding:0 18px 9px}.clinic-app .pulse-live-hint{font-family:TraineeKai,"Songti SC",serif;font-size:calc(13px * var(--game-font-scale,1));line-height:1.6;margin:0;padding:5px 11px;color:#3b6047;background:#fff2dce8;border:1px solid #d3b880;border-radius:10px;box-shadow:0 2px 3px #42240d66;text-align:center}.light3d-pulse-station[data-pulse-mode=sequential] .pulse-lesson-gestures>div:nth-child(2) img{width:38px;filter:var(--lane-filter)}
+
+.light3d-pulse .pulse-hanging-title h1{font-size:calc(43px * var(--game-font-scale,1))}.light3d-pulse.teaching-pulse .pulse-hanging-title h1{font-size:calc(32px * var(--game-font-scale,1))}
+.light3d-pulse .pulse-legend{padding-top:20px}.light3d-pulse .pulse-difficulty-label{top:2px;line-height:1.4}.pulse-screen.light3d-pulse{grid-template-rows:calc(91px + var(--game-top,0px)) 44px minmax(92px,16vh) minmax(185px,1fr) 66px calc(82px + var(--game-bottom,0px))}.light3d-pulse .pulse-track-surfaces>.lane-1{filter:sepia(.9) saturate(1.8) brightness(1.35)}
+@media(max-height:680px){.pulse-screen.light3d-pulse{grid-template-rows:calc(79px + var(--game-top,0px)) 36px 68px minmax(150px,1fr) 59px calc(70px + var(--game-bottom,0px))}.light3d-pulse .pulse-legend{padding-top:17px}}
+
+/* Score and evidence availability are separate from the medical case text. */
+.pulse-result-score{text-align:center;border:1px solid #bb9e6e;border-radius:17px;padding:15px 10px;background:#fff4dd;color:#72532b;margin-bottom:12px}.pulse-result-score.usable{background:#e6eed8;border-color:#8eaf83;color:#21654d}.pulse-result-score.lost{background:#f9e7ca;border-color:#c2a05f;color:#88551e}.pulse-score-label{font-size:13px}.pulse-result-score>div{display:flex;justify-content:center;align-items:baseline;gap:5px}.pulse-result-score strong{font:800 62px/1.15 TraineeKai,'Songti SC',serif}.pulse-result-score>div>span{font-size:17px}.pulse-result-score>b{display:block;font-size:calc(17px * var(--game-font-scale,1));line-height:1.5}.pulse-result-score p{font-size:13px;line-height:1.6!important;margin:5px 0!important}.pulse-result-score small{display:block;font-size:13px;margin-top:7px;color:inherit}.pulse-result-score meter{display:block;width:90%;height:12px;margin:8px auto;accent-color:#347b5c}.pulse-reference-state{padding:12px;border:1px solid #d1b78c;border-radius:12px;background:#fff7e8;margin-bottom:12px}.pulse-reference-state h3{font-size:calc(19px * var(--game-font-scale,1));margin:0 0 8px}.pulse-reference-state p{font-size:calc(14px * var(--game-font-scale,1));line-height:1.7;margin:0}.pulse-reference-state.lost{border-left:5px solid #b3843d}.pulse-reference-state.usable{border-left:5px solid #4a8768}.pulse-retry{min-height:44px!important}
+@media(max-height:720px){.pulse-result-score{padding:9px 8px}.pulse-result-score strong{font-size:49px}.pulse-result-score>b{font-size:16px}.pulse-reference-state{padding:9px}.pulse-reference-state h3{font-size:18px}}
+
+/* The guide sits inside the game safe frame and leaves the rhythm chart intact. */
+.pulse-screen[data-guide-open=true] {
+  z-index: 5;
+}
+.light3d-pulse .pulse-guide-trigger {
+  gap: clamp(4px, 2vw, 14px);
+  min-height: 44px;
+}
+.light3d-pulse .pulse-guide-trigger > span {
+  gap: 3px;
+  white-space: nowrap;
+}
+.pulse-guide-link {
+  border-radius: 5px;
+  background: #e2edda;
+  color: #275940;
+  font-size: calc(11px * var(--game-font-scale, 1));
+  font-weight: 700;
+  padding: 2px 5px;
+}
+.pulse-guide-overlay {
+  position: absolute;
+  z-index: 20;
+  inset: 0;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  padding: 12px;
+  background: #251b12b8;
+}
+.pulse-guide {
+  width: min(100%, 390px);
+  max-height: 100%;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(14px, 4vw, 22px);
+  border: 1px solid #c2a476;
+  border-radius: 16px;
+  background: #fff4df;
+  color: #483824;
+  box-shadow: 0 6px 28px #21150866;
+}
+.pulse-guide h2 {
+  margin: 0 0 8px;
+  color: #205544;
+  font-family: TraineeKai, 'Songti SC', serif;
+  font-size: calc(24px * var(--game-font-scale, 1));
+  line-height: 1.25;
+}
+.pulse-guide p {
+  margin: 0;
+  font-size: calc(14px * var(--game-font-scale, 1));
+  line-height: 1.55;
+}
+.pulse-guide-list {
+  display: grid;
+  padding: 0;
+  margin: 12px 0 16px;
+  list-style: none;
+}
+.pulse-guide-list li {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 10px;
+  align-items: center;
+  min-height: 62px;
+  padding: 8px 0;
+  border-top: 1px solid #d8c49f;
+}
+.pulse-guide-list b {
+  display: block;
+  margin-bottom: 2px;
+  color: #205544;
+  font-size: calc(15px * var(--game-font-scale, 1));
+  line-height: 1.35;
+}
+.pulse-guide-note {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 52px;
+  position: relative;
+}
+.pulse-guide-note img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+.guide-note-hold img {
+  width: 20px;
+  height: 52px;
+  filter: hue-rotate(110deg);
+}
+.guide-note-slide svg {
+  position: absolute;
+  color: #fff;
+  filter: drop-shadow(0 1px 2px #205544);
+}
+.guide-note-slide .guide-note-tail {
+  position: absolute;
+  top: 2px;
+  width: 16px;
+  height: 22px;
+  opacity: .8;
+}
+.pulse-guide-confirm,
+.pulse-guide-back {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: calc(15px * var(--game-font-scale, 1));
+  font-weight: 700;
+  line-height: 1.35;
+}
+.pulse-guide-confirm {
+  background: #25644f;
+  color: #fff9e9;
+}
+.pulse-guide-back {
+  margin-top: 4px;
+  background: transparent;
+  color: #2a5d48;
+}
+.pulse-guide button:focus-visible,
+.pulse-guide-trigger:focus-visible {
+  outline: 3px solid #a56927;
+  outline-offset: 2px;
+}

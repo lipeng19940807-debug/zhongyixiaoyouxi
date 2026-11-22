@@ -1,0 +1,179 @@
+127.0.0.1 - - [21/Nov/2026 22:54:31] "GET /slow/game/ HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:31] "GET /slow/game/assets/index-DJJSeaVz.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:31] code 404, message File not found
+127.0.0.1 - - [21/Nov/2026 22:54:31] "GET /favicon.ico HTTP/1.1" 404 -
+127.0.0.1 - - [21/Nov/2026 22:54:34] "GET /slow/game/assets/index-UZIn3TpA.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:34] "GET /slow/game/assets/game/light3d/diagnostic-desk.webp HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:34] "GET /slow/game/assets/fonts/trainee-kai-subset.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:34] "GET /slow/game/assets/game/light3d/paper-panel-v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:34] "GET /slow/game/assets/game/light3d/button-jade.webp HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:44] "GET /failed/game/ HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:44] "GET /failed/game/assets/index-DJJSeaVz.css HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/index-UZIn3TpA.js HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/game/light3d/diagnostic-desk.webp HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/fonts/trainee-kai-subset.woff2 HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] code 404, message Simulated missing pulse image
+127.0.0.1 - - [21/Nov/2026 22:54:45] code 404, message Simulated missing pulse image
+127.0.0.1 - - [21/Nov/2026 22:54:45] code 404, message Simulated missing pulse image
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/game/pulse/note-hold.webp HTTP/1.1" 404 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/game/light3d/pulse-track-jade-v1.webp HTTP/1.1" 404 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] code 404, message Simulated missing pulse image
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/game/pulse/note-orb.webp HTTP/1.1" 404 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/game/light3d/pulse-pad-jade-v1.webp HTTP/1.1" 404 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] code 404, message Simulated missing pulse image
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/game/pulse/note-orb.webp HTTP/1.1" 404 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] code 404, message Simulated missing pulse image
+127.0.0.1 - - [21/Nov/2026 22:54:45] code 404, message Simulated missing pulse image
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/game/pulse/note-hold.webp HTTP/1.1" 404 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/game/light3d/pulse-track-jade-v1.webp HTTP/1.1" 404 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] code 404, message Simulated missing pulse image
+127.0.0.1 - - [21/Nov/2026 22:54:45] code 404, message Simulated missing pulse image
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/game/light3d/pulse-pad-jade-v1.webp HTTP/1.1" 404 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/game/light3d/button-jade.webp HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/game/light3d/paper-panel-v2.webp HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:45] "GET /failed/game/assets/game/light3d/pulse-room-v1.webp HTTP/1.1" 404 -
+127.0.0.1 - - [21/Nov/2026 22:54:46] "GET /slow/game/assets/game/pulse/note-orb.webp HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:46] "GET /slow/game/assets/game/pulse/note-hold.webp HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:46] "GET /slow/game/assets/game/light3d/pulse-pad-jade-v1.webp HTTP/1.1" 200 -
+127.0.0.1 - - [21/Nov/2026 22:54:46] "GET /slow/game/assets/game/light3d/pulse-track-jade-v1.webp HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 63424)
+----------------------------------------
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 63426)
+Exception occurred during processing of request from ('127.0.0.1', 63425)
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 63427)
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/lipeng1/Desktop/中医练习生/image-loading-candidate-20261121/qa/image-loading/serve-image-test.py", line 21, in do_GET
+    super().do_GET()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 667, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 867, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 208, in copyfileobj
+    fdst_write(buf)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+Traceback (most recent call last):
+Traceback (most recent call last):
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/lipeng1/Desktop/中医练习生/image-loading-candidate-20261121/qa/image-loading/serve-image-test.py", line 21, in do_GET
+    super().do_GET()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 667, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 867, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+----------------------------------------
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 208, in copyfileobj
+    fdst_write(buf)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Users/lipeng1/Desktop/中医练习生/image-loading-candidate-20261121/qa/image-loading/serve-image-test.py", line 21, in do_GET
+    super().do_GET()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 667, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 867, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 208, in copyfileobj
+    fdst_write(buf)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/lipeng1/Desktop/中医练习生/image-loading-candidate-20261121/qa/image-loading/serve-image-test.py", line 21, in do_GET
+    super().do_GET()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 667, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 867, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 208, in copyfileobj
+    fdst_write(buf)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+----------------------------------------
+127.0.0.1 - - [21/Nov/2026 22:54:46] "GET /slow/game/assets/game/light3d/pulse-room-v1.webp HTTP/1.1" 200 -
+----------------------------------------
+Exception occurred during processing of request from ('127.0.0.1', 63446)
+Traceback (most recent call last):
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Users/lipeng1/Desktop/中医练习生/image-loading-candidate-20261121/qa/image-loading/serve-image-test.py", line 21, in do_GET
+    super().do_GET()
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 667, in do_GET
+    self.copyfile(f, self.wfile)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 867, in copyfile
+    shutil.copyfileobj(source, outputfile)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/shutil.py", line 208, in copyfileobj
+    fdst_write(buf)
+  File "/Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+127.0.0.1 - - [21/Nov/2026 22:54:56] code 404, message Simulated missing pulse image
+127.0.0.1 - - [21/Nov/2026 22:54:56] "GET /failed/game/assets/game/pulse/wrist-banner.webp HTTP/1.1" 404 -
+127.0.0.1 - - [21/Nov/2026 22:54:56] code 404, message Simulated missing pulse image
+127.0.0.1 - - [21/Nov/2026 22:54:56] "GET /failed/game/assets/game/pulse/paper-background.webp HTTP/1.1" 404 -
+127.0.0.1 - - [21/Nov/2026 22:54:56] "GET /failed/game/assets/game/light3d/title-plaque-v1.webp HTTP/1.1" 200 -

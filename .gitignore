@@ -1,0 +1,12 @@
+# 依赖与构建产物
+node_modules/
+dist/
+qa/test-build/
+.openai/
+.DS_Store
+
+# 发布与归档包（体积大，留在本地 releases/ 或 TapTap 后台）
+*.zip
+*.tgz
+*.tar.gz
+releases/

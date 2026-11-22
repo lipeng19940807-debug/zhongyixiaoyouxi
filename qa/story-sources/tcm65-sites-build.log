@@ -1,0 +1,35 @@
+
+> tcm-clinic-playable@0.2.0-test.65 prebuild
+> npm run check:runtime
+
+
+> tcm-clinic-playable@0.2.0-test.65 check:runtime
+> node scripts/check-mobile-runtime.mjs
+
+Runtime integrity check passed (29 protected files).
+
+> tcm-clinic-playable@0.2.0-test.65 build
+> tsc && vite build && node scripts/prepare-sites-build.mjs
+
+vite v8.1.3 building client environment for production...
+[2Ktransforming...✓ 4745 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/client/index.html                              0.47 kB │ gzip:   0.33 kB
+dist/client/assets/tongue-D28URCv3.jpg            155.86 kB
+dist/client/assets/zhou-UQK-7w7a.jpg              158.82 kB
+dist/client/assets/xiaoman-tongue-DUDHAQmm.jpg    166.66 kB
+dist/client/assets/xiaoman-D4CcsiSE.jpg           168.36 kB
+dist/client/assets/yuning-CYrlgAlg.jpg            174.05 kB
+dist/client/assets/face-BuJjO6O5.jpg              262.48 kB
+dist/client/assets/material-trays-CdXyR8_N.jpg    508.46 kB
+dist/client/assets/index-BGz1-lNh.css             355.81 kB │ gzip:  67.84 kB
+dist/client/assets/index-DUVMgiXF.js            1,164.18 kB │ gzip: 370.73 kB
+
+✓ built in 262ms
+[plugin builtin:vite-reporter] 
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+Prepared Sites build: dist/server/index.js and dist/.openai/hosting.json
