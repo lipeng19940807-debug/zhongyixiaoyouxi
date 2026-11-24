@@ -47,6 +47,49 @@
 .completion-note{margin:12px 0;padding:12px 14px;background:#eaf0e2;border:1px solid #b6c9ae;border-radius:10px;color:#245b4d}.completion-note p{font-size:14px;line-height:1.7;margin:6px 0 0}
 .save-transfer{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}.save-transfer h4{display:flex;align-items:center;gap:7px}.save-transfer>p{font-size:13px;line-height:1.8;color:var(--muted)}.save-transfer>div{display:flex;gap:8px}.save-transfer .game-button{font-size:14px!important;min-height:48px;flex:1;padding:8px}.save-transfer>small{display:block;margin-top:9px;line-height:1.7}
 
-.ledger-improvement-locked{width:100%;justify-content:flex-start;gap:8px;min-height:48px}.ledger-improvement-locked small{margin-inline-start:auto;font-size:12px}
+.ledger-improvement-locked,.ledger-improvement-open{width:100%;justify-content:flex-start;gap:8px;min-height:48px}.ledger-improvement-locked small,.ledger-improvement-open small{margin-inline-start:auto;font-size:12px}
+.home-alert-dot{display:inline-block;width:8px;height:8px;margin-left:5px;border-radius:50%;background:#d84b36;vertical-align:middle;box-shadow:0 0 0 2px #fff8e7}
 
 .legacy-pulse-recovery{position:relative;box-sizing:border-box;max-height:100%;overflow-y:auto;padding:calc(24px + var(--game-top,0px)) 16px calc(24px + var(--game-bottom,0px))}.legacy-pulse-recovery .paper-panel{margin:0 auto;max-width:28rem}.legacy-pulse-actions{display:grid;gap:10px;margin-top:16px}.legacy-pulse-actions .game-button{width:100%;min-height:48px}
+.clinic-app .settings-audio-hint{margin:2px 3px 16px;font-size:11px;line-height:1.6;color:#7d6a4f}
+
+/* Save selection: a distinctive first-run opening, without competing with an existing clinic. */
+.save-entry-group{display:grid;gap:11px;min-width:0;width:100%}
+.clinic-save-new,.clinic-save-resume{width:100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;font-family:inherit;border-radius:13px}
+.clinic-save-resume{min-height:64px;padding:11px 14px;border:1px solid #94b795;background:linear-gradient(110deg,#dcebe0,#f3f7e9);color:#21483c;box-shadow:0 3px 8px #3156441a}
+.clinic-save-resume>span{min-width:0;display:grid;gap:2px}
+.clinic-save-resume strong{font-size:calc(18px * var(--game-font-scale,1));line-height:1.25}
+.clinic-app .clinic-save-resume small{color:#395749;font-size:calc(11px * var(--game-font-scale,1));line-height:1.45}
+.clinic-save-new{min-height:95px;padding:12px 13px;color:#fff3d6;background:radial-gradient(ellipse at 0 0,#366f5d 0,transparent 63%),linear-gradient(110deg,#245444,#174239);border:1px solid #ad8a51;box-shadow:inset 0 0 0 3px #dfc58c29,0 3px 8px #2a493833}
+.clinic-save-new-secondary{color:#4c3a24;background:linear-gradient(110deg,#f6e6c4,#fff8e9 70%);border-color:#c7a46b;box-shadow:inset 0 0 0 3px #fff9e0a8,0 2px 7px #4d341018}
+.clinic-save-emblem,.clinic-save-arrow{display:grid;place-items:center;flex:none}
+.clinic-save-emblem{width:42px;height:42px;border-radius:11px;color:#f5dfad;background:#e9daaa1f;border:1px solid #dfc58c58}
+.clinic-save-arrow{width:32px;height:32px;color:#f8e4b6;border:1px solid #dfc58c58;border-radius:50%}
+.clinic-save-new-secondary .clinic-save-emblem,.clinic-save-new-secondary .clinic-save-arrow{color:#725129;background:#e0be762a;border-color:#c49a545a}
+.clinic-save-new-copy{display:grid;gap:3px;min-width:0}
+.clinic-save-new-copy strong{font-size:calc(23px * var(--game-font-scale,1));font-weight:780;line-height:1.2;letter-spacing:.04em}
+.clinic-app .clinic-save-new-copy small{font-size:calc(12px * var(--game-font-scale,1));color:#f6ecd7;line-height:1.36}
+.clinic-save-money{color:#efd8a4;font-size:calc(11px * var(--game-font-scale,1));line-height:1.35}
+.clinic-app .clinic-save-new-secondary .clinic-save-new-copy small{color:#604c31}
+.clinic-save-new-secondary .clinic-save-money{color:#665033}
+@media(max-width:365px){.clinic-save-new,.clinic-save-resume{gap:9px;padding-inline:10px}.clinic-save-emblem{width:35px;height:35px}.clinic-save-arrow{width:28px;height:28px}}
+.clinic-app .save-footer>.game-button{min-height:46px;font-size:calc(16px * var(--game-font-scale,1));font-family:inherit!important;letter-spacing:.03em}
+.clinic-app .save-footer{justify-content:center}
+@media(max-width:365px){.clinic-app .clinic-saves-hero{height:142px;overflow:hidden;border-radius:11px;flex:none}.clinic-app .clinic-saves-hero .scene-hero{display:block;height:100%;max-height:142px;object-fit:cover}}
+
+.trial-record h2{margin:6px 0 4px;font-size:32px;color:var(--jade);letter-spacing:.08em}
+.trial-record>p{font-size:13px;line-height:1.85;color:#61513b}
+.trial-record-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.trial-record-grid>div{display:flex;flex-direction:column;gap:3px;padding:11px 10px;border:1px solid #e0cfb2;border-radius:9px;background:#fbf3e3}
+.trial-record-grid>div:last-child{grid-column:1/-1}
+.trial-record-grid small{font-size:10px;letter-spacing:.08em;color:#8a6a3c}
+.trial-record-grid b{font:800 26px/1.1 "TraineeKai","Songti SC",serif;color:var(--jade)}
+.trial-record-grid b em{font-size:14px;font-style:normal;color:#8a6a3c}
+.trial-record-grid span{font-size:10px;color:var(--muted);line-height:1.55}
+
+.record-filters{margin-top:8px}
+.record-filters button{min-height:36px;font-size:12px}
+.patient-row>.record-tag{flex:none;display:inline-flex;align-items:center;justify-content:center;max-width:104px;padding:4px 7px;border-radius:6px;border:1px solid #d9c5a7;background:#f4ead6;color:#6d573a;font-size:10px;line-height:1.35;text-align:center}
+.patient-row>.record-tag.formula{border-color:#c4d4bd;background:#eaf1e1;color:#24574b}
+.patient-row>.record-tag.needle{border-color:#e0c188;background:#fbf0d8;color:#8a5a22}
+.patient-row>.record-tag.observe{border-color:#d8cbb6;background:#f1ece1;color:#71624c}

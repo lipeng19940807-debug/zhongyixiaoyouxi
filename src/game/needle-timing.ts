@@ -10,7 +10,10 @@ export function needleTimingPhase(elapsedMs: number, config: NeedleTimingConfig 
   const grade: NeedleTimingGrade = distanceMs <= config.perfectMs ? '正好' : distanceMs <= config.goodMs ? '接近' : phase < .5 ? '稍早' : '稍晚';
   return { phase, brightness: .16 + .84 * Math.sin(Math.PI * phase) ** 4, distanceMs, grade };
 }
-export function needleTimingConfig(assist: boolean, beginner: boolean): NeedleTimingConfig {
+export function needleTimingConfig(assist: boolean, beginner: boolean, technique: 'bu' | 'ping' | 'xie' = 'ping'): NeedleTimingConfig {
+  if (technique === 'xie') {
+    return { cycleMs: beginner ? 2300 : 1850, perfectMs: assist ? 340 : beginner ? 230 : 170, goodMs: assist ? 680 : beginner ? 520 : 390 };
+  }
   return { cycleMs: beginner ? 3200 : 2600, perfectMs: assist ? 400 : beginner ? 280 : 200, goodMs: assist ? 800 : beginner ? 650 : 480 };
 }
 

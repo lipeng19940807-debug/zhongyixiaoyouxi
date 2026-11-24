@@ -4,11 +4,11 @@ import fs from 'node:fs';
 import * as m from '../qa/test-build/model.js';
 const candidate='qa/queue-count/old-d20-draft-and-parked.json';
 const ids=g=>m.availableCases(g).map(c=>c.id);
-test('复现旧存档D20的3位继续接诊及4/4配额，退出、重开、换人不加号不丢数据',()=>{
+test('复现旧存档D20的3位继续接诊及旧超额记录，退出、重开、换人不加号不丢数据',()=>{
  const original=m.restoreSave(fs.readFileSync(candidate,'utf8')), trio=['story-zhou-lan','story-lin-xiaokui','story-chen-ahe'];
  assert.equal(original.day,20);assert.equal(original.draft.caseId,trio[2]);assert.deepEqual(ids(original),trio);
  assert.equal(m.availableCases(original).filter(c=>c.id!==original.draft.caseId).length,2,'旧badge原式可实际复现2');
- assert.deepEqual(m.dailyClinicCapacity(original),{limit:4,finished:1,admitted:3,slots:0});
+ assert.deepEqual(m.dailyClinicCapacity(original),{limit:2,finished:1,admitted:3,slots:0});
  assert.ok(!ids(original).includes('story-xu-zhao'),'已结案不混入');
  const back=m.restoreSave(JSON.stringify(m.parkVisit(original)));
  assert.deepEqual(ids(back),trio);assert.deepEqual(m.dailyClinicCapacity(back),m.dailyClinicCapacity(original));

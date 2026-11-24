@@ -3,6 +3,7 @@ import {planFeedback} from './three-patient-plan';
 import FollowupBooking from './FollowupBooking';
 import ClinicalReview from './ClinicalReview';
 import {ClinicalNeedleRecord} from './ClinicalNeedle';
+import {needleMasterBonuses} from './acupoint-guide';
 import {bookingDate} from './followup-booking';
 import {useRef,useState} from 'react';
 import {SealCheck,ClipboardText,YinYang,Leaf,BookOpen,Coins,Moon,CalendarBlank,CheckCircle,Envelope,Clock,ArrowRight,CaretDown} from '@phosphor-icons/react';
@@ -100,7 +101,7 @@ export default function SettlementScene({game:g,visit:v,update,onNext,onHome,onR
      {v.route==='formula'&&<strong>{recipeWeight(v.recipe)} <small>g</small></strong>}
      {needle&&<strong>{v.recipe.needle} <small>份针具</small></strong>}
     </div>
-    {needle&&<ClinicalNeedleRecord basis={needle.basis} points={needle.points} shots={v.shots}/>}
+    {needle&&<ClinicalNeedleRecord basis={needle.basis} points={needle.points} shots={v.shots} technique={needle.technique} masterNote={needleMasterBonuses(g).masterNote}/>}
    </section>
    {observationClosed?<section className="settlement-section">
     <h3 className="settlement-section-title">本次复诊已归档</h3>
@@ -111,7 +112,7 @@ export default function SettlementScene({game:g,visit:v,update,onNext,onHome,onR
     {recoveryBonus>0&&<p className="settlement-note">复诊目标好转 · 医德 +{recoveryBonus}</p>}
    </section>:null}
    <dl className="settlement-rewards" aria-label="结案所得">
-    <div><dt><Coins size={17} aria-hidden="true"/>诊金</dt><dd>+{v.income}文</dd>{amounts.incomeBefore!==undefined&&<small className="growth-reward-receipt">原约定 {amounts.incomeBefore} 文</small>}{!!v.growthBonus?.fee&&<small className="growth-reward-receipt">医术加成 +{v.growthBonus.fee} 文</small>}</div>
+    <div><dt><Coins size={17} aria-hidden="true"/>诊金</dt><dd>+{v.income}文</dd>{amounts.incomeBefore!==undefined&&<small className="growth-reward-receipt">原约定 {amounts.incomeBefore} 文</small>}{!v.ineffectiveSettlement&&!!v.growthBonus?.fee&&<small className="growth-reward-receipt">医术加成 +{v.growthBonus.fee} 文</small>}</div>
     <div><dt><BookOpen size={17} aria-hidden="true"/>感悟</dt><dd>+{v.rewards?.insight??0}</dd>{amounts.insightBefore!==undefined&&<small className="growth-reward-receipt">原可得 {amounts.insightBefore}</small>}</div>
     <div><dt><Moon size={17} aria-hidden="true"/>医德</dt><dd>{virtue?'+'+virtue:g.singleVisitResults?'本次未新增':observationClosed?'—':recovered?'已核对':'待回访'}</dd>{!!v.growthBonus?.virtue&&<small className="growth-reward-receipt">有据处置 +{v.growthBonus.virtue}</small>}</div>
    </dl>

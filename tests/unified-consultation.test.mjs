@@ -164,7 +164,7 @@ test('针灸病例首版下线不可接诊；开启开关后可带缺口和错�
  const result=closed.visits.at(-1);
  assert.equal(result.clinicalReport.needle.basis,'本次选穴依据待核对');
  assert.equal(result.clinicalReport.matched,false);
- assert.equal(result.settlementReport.items.find(item=>item.id==='formula').score,30*(rule.points.length-1)/rule.points.length);
+ assert.equal(result.settlementReport.items.find(item=>item.id==='formula').score,24*(rule.points.length-1)/rule.points.length+6);
  assert.equal(result.recipe.needle,rule.points.length);
  assert.equal(closed.stock.needle,Math.max(0,game.stock.needle-rule.points.length));
  assert.strictEqual(model.commitVisit(closed),closed);

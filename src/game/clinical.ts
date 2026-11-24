@@ -1,4 +1,5 @@
 import {clinicalPortrait} from './clinical-art.js';
+import {recommendedTechniqueFor, type NeedleTechnique} from './acupoint-guide.js';
 import {FORMULAS, type CaseInfo, type Clue, type HerbId, type Stock} from './content.js';
 import {CLINICAL_INQUIRY_FACTS, UNIFIED_CLINICAL_SEEDS, unifiedClinicalSeed} from './unified-clinical-cases.js';
 
@@ -73,7 +74,7 @@ export const QINGHE_NEEDLE = {
  evidenceId:'digest', points:['ST36','CV12','PC6'], sources:['needle-fd-consensus','needle-pds-trial'],
  options:[{id:'PC6',name:'内关'},{id:'GB20',name:'风池'},{id:'CV12',name:'中脘'},{id:'LI4',name:'合谷'},{id:'ST36',name:'足三里'}],
 };
-export type ClinicalNeedleReport={ruleId:string;basis:string;points:{id:string;name:string}[]};
+export type ClinicalNeedleReport={ruleId:string;basis:string;points:{id:string;name:string}[];technique?:NeedleTechnique};
 const needleAlternatives = [
  {id:'li4',name:'合谷'}, {id:'pc6',name:'内关'}, {id:'st36',name:'足三里'},
  {id:'sp6',name:'三阴交'}, {id:'cv12',name:'中脘'}, {id:'gb34',name:'阳陵泉'},
@@ -82,12 +83,19 @@ const needleAlternatives = [
 const expandedNeedleRules = UNIFIED_CLINICAL_SEEDS.filter(seed=>seed.needle.length).map(seed=>{
  const options = seed.needle.map(([id,name])=>({id,name}));
  const points = options.map(option=>option.id);
- options.splice(1,0,...needleAlternatives.filter(point=>!points.includes(point.id)).slice(0,2));
+ options.splice(1,0,...needleAlternatives.filter(point=>!points.includes(point.id)).slice(0,4));
  return {id:seed.id+'-needle-v1',caseId:seed.id,pattern:seed.id+'-pattern',method:seed.method,
   evidenceId:'course',points,sources:[] as string[],options};
 });
 const needleRules = [QINGHE_NEEDLE,...expandedNeedleRules];
 export const clinicalNeedleRule=(caseId:string)=>needleRules.find(rule=>rule.caseId===caseId);
+/** The authored case's own 虚实, not the player's current eight-principles choice. */
+export function expectedNeedleTechnique(caseId:string):NeedleTechnique{
+ return recommendedTechniqueFor(clinicalCase(caseId)?.eight.strength[0]);
+}
+export function needleTechniqueMatches(caseId:string,technique?:NeedleTechnique):boolean{
+ return !!technique&&technique===expectedNeedleTechnique(caseId);
+}
 export function clinicalNeedleBasis(caseId:string,clues:readonly Clue[]){
  const rule=clinicalNeedleRule(caseId),source=clinicalCase(caseId)?.facts.find(f=>f.id===rule?.evidenceId);
  return clues.find(clue=>source&&clue.id===source.id&&clue.kind===source.kind&&clue.title===source.title);
@@ -279,7 +287,7 @@ export function assessClinical(id:string,decision:ClinicalDecision|undefined,clu
  }
  if(route==='formula'&&!rules.length)issues=['所选方不在本例已核对的可接受方案中。'];
  const needleRule=route==='needle'&&needle?clinicalNeedleRule(id):undefined;
- const treatmentOK=needleRule?needle!.ruleId===needleRule.id&&clinicalNeedleSelectionMatches(needle!.points.map(p=>p.id),id)&&!!clinicalNeedleBasis(id,clues):c.revisit?.outcome==='improved'?route==='observe':formulaOK===true&&doseOK;
+ const treatmentOK=needleRule?needle!.ruleId===needleRule.id&&clinicalNeedleSelectionMatches(needle!.points.map(p=>p.id),id)&&!!clinicalNeedleBasis(id,clues)&&(!needle!.technique||needleTechniqueMatches(id,needle!.technique)):c.revisit?.outcome==='improved'?route==='observe':formulaOK===true&&doseOK;
  const matched=!missing.length&&eight.every(a=>a.correct)&&pattern&&method&&evidence&&treatmentOK;
  const summary=needleRule?(matched?'本例选穴与已记录的判断依据相符。后续变化等待复诊记录。':'本例已保留选穴及点击记录，其他诊察与判断可在病案逐项核对。'):matched?(c.revisit?.outcome==='improved'?'本次记录支持原先目标好转，继续随访观察。':'证据、辨证与本例方药方案相互吻合。'):route==='observe'?'已保留暂缓治疗与继续核查安排，不记为方证已匹配。':'本次仍有待核对之处，可在病案中逐项复盘。';
  return {caseRevision:c.revision,sources:[...c.sources,...(needleRule?.sources??[])],eight,pattern,method,evidence,missing,formula:formulaOK,dose:route==='formula'?doseOK:null,doseIssues:issues,matchedRule:match,...(needleRule&&{needle}),matched,summary};
@@ -289,6 +297,7 @@ export function validClinicalNeedleReport(value:unknown):value is ClinicalNeedle
  const r=value as ClinicalNeedleReport;
  const rule=r&&needleRules.find(item=>item.id===r.ruleId);
  if(!rule||typeof r.basis!=='string'||!r.basis.trim()||!Array.isArray(r.points)||r.points.length!==rule.points.length)return false;
+ if(r.technique!==undefined&&!['bu','ping','xie'].includes(r.technique))return false;
  if(!r.points.every(p=>p&&rule.options.some(option=>option.id===p.id&&option.name===p.name)))return false;
  const selected=r.points.map(p=>p.id);
  return rule.id===QINGHE_NEEDLE.id?clinicalNeedleSelectionMatches(selected):new Set(selected).size===selected.length;

@@ -17,3 +17,19 @@ test('正在保持、已采与已报失败不误报漏采，真漏拍只在窗�
  assert.equal(shouldReportPulseMiss(1,1,2,.46,empty,new Set([1]),[]),false);
 });
 test('80分规则不变：7段78分未达标，8段89分达标',()=>{assert.equal(pulseSamplingResult(7).usable,false);assert.equal(pulseSamplingResult(8).usable,true);});
+
+test('near the late edge a valid hold keeps its visible mark at the line until release',async()=>{
+ const {pulseNoteDisplayPosition}=await import('../src/game/pulse-feedback.ts');
+ const {PULSE_WINDOW,pulseChart,pulseNotePosition}=await import('../src/game/pulse.ts');
+ for (const mode of ['gestures','paired','full']) {
+   const note=pulseChart(mode).find(n=>n.type==='hold');
+   const timing=note.time+PULSE_WINDOW-.01;
+   assert.ok(pulseNotePosition(note.time,timing) <= 125);
+   assert.ok(pulseNotePosition(note.time,timing+.26) > 125); // original crop dropped the mark mid-hold
+   for (let ms=0;ms<=260;ms+=10) assert.equal(pulseNoteDisplayPosition(pulseNotePosition(note.time,timing+ms/1000),true),100);
+   assert.equal(pulseNoteDisplayPosition(89,true),89);
+   assert.equal(pulseNoteDisplayPosition(130,false),130);
+   assert.equal(pulseGestureComplete(note,259,0),false);
+   assert.equal(pulseGestureComplete(note,260,0),true);
+ }
+});

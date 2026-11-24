@@ -6,54 +6,269 @@
   background: #e8eee0;
   color: #254e42;
 }
-.clinical-needle-entry > div { display: flex; align-items: center; gap: 8px; }
+.clinical-needle-entry.is-primary {
+  border-color: #c29b59;
+  background: linear-gradient(180deg, #f5eed8 0%, #e7edd9 100%);
+  box-shadow: 0 2px 8px rgba(45, 78, 62, 0.08);
+}
+.clinical-needle-entry > div { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .clinical-needle-entry h3 { margin: 0; color: inherit; }
-.clinical-needle-entry p { margin: 4px 0 6px; }
+.needle-entry-badge {
+  margin-inline-start: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #2b5c4d;
+  color: #fdf6e3;
+  font-size: 11px;
+  font-weight: 700;
+}
+.clinical-needle-entry p { margin: 5px 0 8px; font-size: 13px; line-height: 1.5; }
 .clinical-needle-entry button,
 .clinical-needle-options button {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 5px;
+  gap: 8px;
   width: 100%;
-  min-height: 44px;
-  padding: 6px 10px;
+  min-height: 46px;
+  padding: 7px 10px;
   border: 1px solid #a8baa2;
-  border-radius: 9px;
+  border-radius: 10px;
   background: #fcf8e9;
   color: #265245;
   font: inherit;
   text-align: left;
   touch-action: manipulation;
+  cursor: pointer;
+}
+.clinical-needle-entry.is-primary button {
+  background: #255a4b;
+  border-color: #1f4d40;
+  color: #fff8e7;
+  font-weight: 700;
 }
 .clinical-needle-entry button svg,
 .clinical-needle-options button svg { flex: none; }
 .clinical-needle-board { padding: 0; }
 .clinical-needle-timing-shell { height: 100%; overflow-y: auto; }
-.clinical-needle-scroll { min-height: 0; padding: 12px 15px 6px; }
-.clinical-needle-scroll h2 { margin: 0; color: #295749; }
-.clinical-needle-scroll blockquote {
-  margin: 8px 0;
-  padding: 7px 10px;
-  border-left: 3px solid #7e9f83;
-  background: #f1eedc;
+.clinical-needle-scroll { min-height: 0; padding: 10px 14px 8px; }
+.clinical-needle-scroll h2 { margin: 0; font-size: 17px; color: #295749; }
+
+/* Copper figure interactive stage */
+.needle-copper-stage {
+  display: grid;
+  grid-template-columns: 124px minmax(0, 1fr);
+  gap: 10px;
+  align-items: stretch;
+  margin-bottom: 10px;
+  padding: 8px;
+  border: 1px solid #cdb98e;
+  border-radius: 12px;
+  background: #f5ecd6;
 }
-.clinical-needle-options { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
-.clinical-needle-options button[aria-pressed="true"] { background: #e0ecdb; border-color: #688e77; }
-.clinical-needle-options button:disabled[aria-pressed="false"] { opacity: .68; }
-.clinical-needle-options small,
-.clinical-needle-record small { color: #5b6956; }
-.clinical-needle-source { margin-top: 9px; }
-.clinical-needle-source summary { min-height: 44px; padding-block: 9px; cursor: pointer; }
-.clinical-needle-source a { display: block; margin-bottom: 8px; color: #255b4c; }
+.needle-copper-figure {
+  position: relative;
+  width: 124px;
+  aspect-ratio: 9 / 16;
+  border-radius: 9px;
+  overflow: hidden;
+  border: 1px solid #b89b6a;
+  background: #d3bc94;
+}
+.needle-copper-figure > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.needle-meridian-lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.needle-meridian-lines line {
+  stroke: #ffe58f;
+  stroke-width: 1.4;
+  stroke-dasharray: 2.5 2;
+  filter: drop-shadow(0 0 2px rgba(24, 65, 52, 0.7));
+}
+.needle-copper-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.needle-copper-pin i {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 1.5px solid #fff8df;
+  background: rgba(34, 92, 76, 0.72);
+  color: #1f4437;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 14px;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+.needle-copper-pin.selected i {
+  width: 17px;
+  height: 17px;
+  border-color: #fff6c2;
+  background: #f3c458;
+  box-shadow: 0 0 0 2px rgba(255, 232, 140, 0.45), 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+.needle-copper-pin span {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(24, 62, 51, 0.9);
+  color: #fff7dc;
+  font-size: 10px;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.needle-stage-summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  min-width: 0;
+}
+.needle-stage-basis {
+  margin: 0;
+  padding: 6px 8px;
+  border-left: 3px solid #7e9f83;
+  border-radius: 0 6px 6px 0;
+  background: #fbf6e6;
+  font-size: 12px;
+  line-height: 1.45;
+  color: #3f4b3c;
+}
+.clinical-needle-count { margin: 0; font-size: 13px; color: #265245; }
+.needle-bonus-tag {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: #8b5b17;
+  font-weight: 700;
+}
+
+/* Acupoint cards */
+.clinical-needle-options { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.clinical-needle-options button[aria-pressed="true"] {
+  background: #e0ecdb;
+  border-color: #5b876e;
+  box-shadow: inset 0 0 0 1px rgba(91, 135, 110, 0.35);
+}
+.clinical-needle-options button:disabled[aria-pressed="false"] { opacity: .62; }
+.needle-opt-copy { display: grid; gap: 2px; min-width: 0; }
+.needle-opt-title { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; }
+.needle-opt-title strong { font-size: 14px; color: #1d493d; }
+.needle-opt-title small { font-size: 11px; color: #5b6956; }
+.needle-opt-role { font-size: 12px; color: #4d5a4b; line-height: 1.35; }
+.needle-main-pill {
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #f0d797;
+  color: #6a4410;
+}
+
+/* Technique selector */
+.needle-technique-box {
+  margin-top: 10px;
+  padding: 9px 10px;
+  border: 1px solid #cbb78c;
+  border-radius: 10px;
+  background: #f7f0dd;
+}
+.needle-technique-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 7px;
+}
+.needle-technique-head strong { font-size: 13px; color: #265245; }
+.needle-technique-head small { font-size: 11px; color: #6c593c; }
+.needle-technique-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+.needle-tech-btn {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  padding: 7px 4px;
+  border: 1px solid #bda982;
+  border-radius: 9px;
+  background: #fffaf0;
+  color: #3b4b3d;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.needle-tech-btn b { font-size: 13px; }
+.needle-tech-btn small { font-size: 10px; color: #6c624e; }
+.needle-tech-btn.active {
+  border-color: #275e4e;
+  background: #255a4b;
+  color: #fff9e8;
+}
+.needle-tech-btn.active small { color: #d8f0e4; }
+.needle-tech-tip {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  color: #534632;
+  line-height: 1.4;
+}
+
+.clinical-needle-source { margin-top: 8px; }
+.clinical-needle-source summary { min-height: 40px; padding-block: 7px; cursor: pointer; font-size: 13px; }
+.clinical-needle-source a { display: block; margin-bottom: 6px; color: #255b4c; font-size: 12px; }
 .clinical-needle-note,
 .clinical-needle-stock,
 .clinical-needle-status { margin: 3px 0; font-size: calc(12px * var(--game-font-scale, 1)); line-height: 1.45; }
-.clinical-needle-status { color: #754f2b; }
+.clinical-needle-status { color: #8c4d1e; font-weight: 600; }
 .clinical-needle-footer { padding-block: 7px; }
-.clinical-needle-footer .care-quiet { min-height: 44px; }
+.clinical-needle-footer .care-quiet { min-height: 42px; }
 .clinical-needle-record section + section { margin-top: 10px; }
-.clinical-needle-record h4 { margin: 0 0 3px; color: #295749; }
-.clinical-needle-record p { margin: 3px 0; }
+.clinical-needle-record h4 { margin: 0 0 4px; color: #295749; }
+.clinical-needle-record p { margin: 4px 0; font-size: 13px; line-height: 1.5; }
+.needle-master-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: #f5ebd0;
+  color: #784f15;
+}
 .clinical-needle-record ol { margin: 0; padding: 0; list-style: none; }
-.clinical-needle-record li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; padding: 5px 0; border-bottom: 1px solid #d9cdb1; }
+.clinical-needle-record li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 3px 10px; padding: 6px 0; border-bottom: 1px solid #d9cdb1; }
+.clinical-needle-record small { color: #5b6956; }
+
+.needle-first-hint{margin:8px 0 0!important;padding:7px 9px;border-left:3px solid #d6aa67;background:#fbf0d9;border-radius:0 7px 7px 0;font-size:11px!important;line-height:1.65;color:#6d573a}

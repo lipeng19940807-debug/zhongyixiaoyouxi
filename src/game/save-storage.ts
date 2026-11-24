@@ -1,4 +1,4 @@
-import { BACKUP_KEY, SAVE_KEY, restoreSave, validateSave, type Game } from './model.js';
+import { BACKUP_KEY, LEGACY_BACKUP_KEY, LEGACY_SAVE_KEY, SAVE_KEY, restoreSave, validateSave, type Game } from './model.js';
 
 const DB_NAME = 'qinghe-clinic-save-db';
 const DB_VERSION = 1;
@@ -11,6 +11,8 @@ export interface SaveDatabaseSnapshot {
  backupRaw: string | null;
  game: Game | null;
  backup: Game | null;
+ /** Which backend record supplied `raw`; 'legacy' means the temporary read-only original. */
+ source?: 'permanent' | 'legacy' | 'none';
 }
 
 export interface SaveDatabaseCommitResult {
@@ -133,17 +135,62 @@ function createIndexedDBAdapter(): SaveDatabaseAdapter {
 
 const defaultAdapter = createIndexedDBAdapter();
 
+export async function readRecordFromDatabase(
+ key: string,
+ adapter: SaveDatabaseAdapter = defaultAdapter,
+): Promise<string | null> {
+ return adapter.get(key);
+}
+
+export async function writeRecordToDatabase(
+ key: string,
+ value: string,
+ adapter: SaveDatabaseAdapter = defaultAdapter,
+): Promise<boolean> {
+ await adapter.writeTransaction({ puts: { [key]: value } });
+ return (await adapter.get(key)) === value;
+}
+
+/** One-way, copy-only migration of the permanent save records inside IndexedDB. */
+export async function migrateSaveDatabaseKeys(
+ adapter: SaveDatabaseAdapter = defaultAdapter,
+): Promise<{ migrated: string[]; failed: string[] }> {
+ const report = { migrated: [] as string[], failed: [] as string[] };
+ let values: Record<string, string | null>;
+ try {
+  values = await adapter.readMany([SAVE_KEY, BACKUP_KEY, LEGACY_SAVE_KEY, LEGACY_BACKUP_KEY]);
+ } catch {
+  report.failed.push(SAVE_KEY, BACKUP_KEY);
+  return report;
+ }
+ const pairs: [string, string][] = [[SAVE_KEY, LEGACY_SAVE_KEY], [BACKUP_KEY, LEGACY_BACKUP_KEY]];
+ for (const [permanentKey, temporaryKey] of pairs) {
+  if (values[permanentKey] !== null && values[permanentKey] !== undefined) continue;
+  const temporaryRaw = values[temporaryKey] ?? null;
+  if (temporaryRaw === null || !restoreSave(temporaryRaw)) continue;
+  try {
+   await adapter.writeTransaction({ puts: { [permanentKey]: temporaryRaw } });
+   if ((await adapter.get(permanentKey)) !== temporaryRaw) throw new Error('迁移副本未能读回核实。');
+   report.migrated.push(permanentKey);
+  } catch { report.failed.push(permanentKey); }
+ }
+ return report;
+}
+
 export async function readSaveFromDatabase(
  adapter: SaveDatabaseAdapter = defaultAdapter,
 ): Promise<SaveDatabaseSnapshot> {
- const values = await adapter.readMany([SAVE_KEY, BACKUP_KEY]);
- const raw = values[SAVE_KEY] ?? null;
- const backupRaw = values[BACKUP_KEY] ?? null;
+ try { await migrateSaveDatabaseKeys(adapter); } catch { /* read-only fallback below */ }
+ const values = await adapter.readMany([SAVE_KEY, BACKUP_KEY, LEGACY_SAVE_KEY, LEGACY_BACKUP_KEY]);
+ const permanentRaw = values[SAVE_KEY] ?? null;
+ const raw = permanentRaw ?? values[LEGACY_SAVE_KEY] ?? null;
+ const backupRaw = values[BACKUP_KEY] ?? values[LEGACY_BACKUP_KEY] ?? null;
  return {
   raw,
   backupRaw,
   game: restoreSave(raw),
   backup: restoreSave(backupRaw),
+  source: permanentRaw !== null ? 'permanent' : raw !== null ? 'legacy' : 'none',
  };
 }
 
@@ -159,8 +206,8 @@ export async function writeSaveToDatabase(
   throw new Error('存档校验未通过，旧存档保留。');
  }
  const adapter = options.adapter ?? defaultAdapter;
- const existing = await adapter.readMany([SAVE_KEY, BACKUP_KEY]);
- const dbPrevious = existing[SAVE_KEY] ?? null;
+ const existing = await adapter.readMany([SAVE_KEY, BACKUP_KEY, LEGACY_SAVE_KEY, LEGACY_BACKUP_KEY]);
+ const dbPrevious = existing[SAVE_KEY] ?? existing[LEGACY_SAVE_KEY] ?? null;
  if (options.expectedRaw !== undefined && dbPrevious !== options.expectedRaw) {
   throw new Error('另一页面已更新医馆。为保留双方进度，本页暂停写入；请先导出当前操作，再重新打开游戏。');
  }
@@ -176,7 +223,7 @@ export async function writeSaveToDatabase(
  const saved: Game = { ...next, revision: Math.max(next.revision, previousRevision) + 1 };
  const serialized = JSON.stringify(saved);
  const puts: Record<string, string> = { [SAVE_KEY]: serialized };
- let nextBackupRaw = existing[BACKUP_KEY] ?? null;
+ let nextBackupRaw = existing[BACKUP_KEY] ?? existing[LEGACY_BACKUP_KEY] ?? null;
  if (previousValid && previousSource) {
   puts[BACKUP_KEY] = previousSource;
   nextBackupRaw = previousSource;

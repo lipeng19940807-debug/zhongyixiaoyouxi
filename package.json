@@ -1,7 +1,7 @@
 {
   "name": "tcm-clinic-playable",
   "private": true,
-  "version": "0.2.0-test.80",
+  "version": "0.3.0-test.1",
   "type": "module",
   "scripts": {
     "check:runtime": "node scripts/check-mobile-runtime.mjs",
@@ -12,7 +12,7 @@
     "dev": "vite",
     "prebuild": "npm run check:runtime",
     "build": "tsc && vite build && node scripts/prepare-sites-build.mjs",
-    "test:game": "tsc --ignoreConfig --outDir qa/test-build --module NodeNext --moduleResolution NodeNext --target ES2022 --skipLibCheck src/game/content.ts src/game/catalog-art.ts src/game/followup-booking.ts src/game/model.ts src/game/clinical-guidance.ts src/game/observation-targets.ts src/game/dream-acupoint.ts src/game/period-review.ts src/game/clinical-review.ts src/game/doctor-story-access.ts src/game/first-visit-lesson.ts && node --test tests/game-model.test.mjs",
+    "test:game": "tsc --ignoreConfig --outDir qa/test-build --module NodeNext --moduleResolution NodeNext --target ES2022 --skipLibCheck src/game/content.ts src/game/catalog-art.ts src/game/followup-booking.ts src/game/model.ts src/game/clinical-guidance.ts src/game/observation-targets.ts src/game/dream-acupoint.ts src/game/period-review.ts src/game/clinical-review.ts src/game/doctor-story-access.ts src/game/first-visit-lesson.ts src/game/save-keys.ts src/game/local-markers.ts src/game/save-storage.ts src/game/comic-progress.ts src/game/cloud-save.ts src/game/herb-knowledge.ts src/game/settings-navigation.ts src/game/acupoint-guide.ts src/game/clinic-facilities.ts src/game/trial-summary.ts && node --test tests/game-model.test.mjs",
     "preview": "vite preview --outDir dist/client",
     "test:assets": "tsc --ignoreConfig --outDir qa/test-build --module NodeNext --moduleResolution NodeNext --target ES2022 --skipLibCheck src/game/content.ts src/game/model.ts && node --test tests/game-assets.test.mjs",
     "test:pulse": "node --test tests/pulse.test.mjs",
@@ -27,7 +27,8 @@
     "test:inquiry": "tsc --ignoreConfig --outDir qa/test-build --module NodeNext --moduleResolution NodeNext --target ES2022 --skipLibCheck --resolveJsonModule src/game/qinghe-inquiry.ts src/game/patient-inquiry-content.ts src/game/unified-clinical-cases.ts && node --test tests/inquiry-reasoning.test.mjs",
     "test:settlement": "tsc --ignoreConfig --outDir qa/test-build --module NodeNext --moduleResolution NodeNext --target ES2022 --skipLibCheck --resolveJsonModule src/game/treatment-result.ts src/game/qinghe-inquiry.ts src/game/patient-inquiry-content.ts src/game/unified-clinical-cases.ts && node --test tests/settlement-reasoning.test.mjs",
     "test:observe-gesture": "tsc --ignoreConfig --outDir qa/test-build --module NodeNext --moduleResolution NodeNext --target ES2022 --skipLibCheck --resolveJsonModule src/game/observation.ts && node --test tests/observation-gesture.test.mjs",
-    "test:story-inquiry": "tsc --ignoreConfig --outDir qa/test-build --module NodeNext --moduleResolution NodeNext --target ES2022 --skipLibCheck --resolveJsonModule src/game/story-exam-pilot.ts src/game/story-clinic.ts && node --test tests/story-inquiry-options.test.mjs"
+    "test:story-inquiry": "tsc --ignoreConfig --outDir qa/test-build --module NodeNext --moduleResolution NodeNext --target ES2022 --skipLibCheck --resolveJsonModule src/game/story-exam-pilot.ts src/game/story-clinic.ts && node --test tests/story-inquiry-options.test.mjs",
+    "test:save": "npm run test:game && node --test tests/save-reliability.test.mjs tests/cloud-save.test.mjs"
   },
   "dependencies": {
     "@fontsource/roboto": "5.2.10",

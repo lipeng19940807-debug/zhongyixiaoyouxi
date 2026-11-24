@@ -7,7 +7,8 @@ import { pulseSamplingResult,PULSE_REFERENCE_SCORE,PULSE_DURATION, PULSE_HOLD_MS
 import '../pulse.css';
 import '../pulse-light3d.css';
 import '../pulse-feedback.css';
-import { holdProgress, pulseReleaseFeedback, shouldReportPulseMiss, type PulseFeedbackKind } from './pulse-feedback';
+import { holdProgress, pulseNoteDisplayPosition, pulseReleaseFeedback, shouldReportPulseMiss, type PulseFeedbackKind } from './pulse-feedback';
+import { PULSE_GUIDE_KEY, hasSeenPulseGuide, rememberPulseGuide } from './local-markers.js';
 
 const ART = import.meta.env.BASE_URL + 'assets/game/pulse/';
 // CSS custom-property URLs resolve against the stylesheet, so use a document-absolute URL.
@@ -18,7 +19,6 @@ const PULSE_ART = {
   track: SCENE + 'pulse-track-jade-v1.webp',
   pad: SCENE + 'pulse-pad-jade-v1.webp',
   orb: ART + 'note-orb.webp',
-  hold: ART + 'note-hold.webp',
 } as const;
 type PulseArt = keyof typeof PULSE_ART;
 const loadedPulseArt = new Set<PulseArt>();
@@ -49,17 +49,17 @@ function warmPulseArt(kind: PulseArt) {
 }
 
 // The rhythm uses visible DOM marks immediately while its artwork loads.
-function usePulseArt(withGestures: boolean, enabled = true) {
+function usePulseArt(enabled = true) {
   const [ready, setReady] = useState(() => new Set(loadedPulseArt));
   useEffect(() => {
     if (!enabled) return;
     let active = true;
-    const kinds: PulseArt[] = withGestures ? ['orb', 'hold', 'track', 'pad'] : ['orb', 'track', 'pad'];
+    const kinds: PulseArt[] = ['orb', 'track', 'pad'];
     for (const kind of kinds) void warmPulseArt(kind).then(ok => {
       if (active && ok) setReady(ready => ready.has(kind) ? ready : new Set([...ready, kind]));
     });
     return () => { active = false; };
-  }, [enabled, withGestures]);
+  }, [enabled]);
   return ready;
 }
 
@@ -70,16 +70,28 @@ function PulseSprite({ready,kind,className=''}:{ready:ReadonlySet<PulseArt>;kind
     : <i className={['pulse-' + kind + '-fallback', className].filter(Boolean).join(' ')} aria-hidden="true"/>;
 }
 
+function PulseHoldMark({className=''}:{className?:string}){
+  return <i className={['pulse-hold-mark',className].filter(Boolean).join(' ')} aria-hidden="true"/>;
+}
+
+function PulseMeter({value,max,label,className=''}:{value:number;max:number;label:string;className?:string}){
+  return <div className={['pulse-stable-meter',className].filter(Boolean).join(' ')} role="progressbar"
+    aria-label={label} aria-valuemin={0} aria-valuemax={max} aria-valuenow={Math.min(max,Math.floor(value))}>
+    <span aria-hidden="true" style={{transform:'scaleX('+Math.min(1,Math.max(0,value/max))+')'}}/>
+  </div>;
+}
+
 const LANES = ['寸', '关', '尺'];
 const HOLD_HINT = `按住约 ${Math.ceil(PULSE_HOLD_MS / 100) / 10} 秒再松手`;
-const GUIDE_KEY = 'qa-unified-test71-20261121:tcm-pulse-guide-v1-';
+/** Permanent tutorial key; the temporary QA namespace is migrated by local-markers. */
+export const GUIDE_KEY = PULSE_GUIDE_KEY;
 type GuideLevel = 'tap' | 'gestures';
 const seenGuides = new Set<GuideLevel>();
 
 // Tutorial acknowledgement is local UI state, separate from the clinic save.
 function hasSeenGuide(level: GuideLevel) {
   if (seenGuides.has(level)) return true;
-  try { return localStorage.getItem(GUIDE_KEY + level) === '1'; }
+  try { return hasSeenPulseGuide(localStorage, level); }
   catch { return false; }
 }
 
@@ -87,7 +99,7 @@ function rememberGuide(level: GuideLevel) {
   const covered: GuideLevel[] = level === 'gestures' ? ['tap', 'gestures'] : ['tap'];
   for (const kind of covered) {
     seenGuides.add(kind);
-    try { localStorage.setItem(GUIDE_KEY + kind, '1'); }
+    try { rememberPulseGuide(localStorage, kind); }
     catch { /* Session acknowledgement is enough to continue playing. */ }
   }
 }
@@ -101,8 +113,8 @@ function PulseGuide({first, hold, slide, assisted, art, onBack}: {
       <Dialog.Description>{assisted ? '稳定观察已开启。所有音符抵达金线时，都只需轻点对应触区。' : '等音符抵达金线，在它所在轨道下方的触区落指。'}</Dialog.Description>
       <ul className="pulse-guide-list">
         <li><span className="pulse-guide-note" aria-hidden="true"><PulseSprite ready={art} kind="orb"/></span><div><b>{assisted?'所有音符 · 轻点':'圆珠 · 轻点'}</b><p>抵线时点一下，再松手。</p></div></li>
-        {hold&&<li><span className="pulse-guide-note guide-note-hold" aria-hidden="true"><PulseSprite ready={art} kind="hold"/></span><div><b>无箭头长条 · 长按</b><p>抵线时{HOLD_HINT}。</p></div></li>}
-        {slide&&<li><span className="pulse-guide-note guide-note-slide" aria-hidden="true"><PulseSprite ready={art} kind="hold" className="guide-note-tail"/><PulseSprite ready={art} kind="orb"/><ArrowRight size={20} weight="bold"/></span><div><b>带箭头音符 · 短滑</b><p>抵线时按住，向左或向右滑一小段，再松手。</p></div></li>}
+        {hold&&<li><span className="pulse-guide-note guide-note-hold" aria-hidden="true"><PulseHoldMark/></span><div><b>无箭头长条 · 长按</b><p>抵线时{HOLD_HINT}。</p></div></li>}
+        {slide&&<li><span className="pulse-guide-note guide-note-slide" aria-hidden="true"><PulseHoldMark className="guide-note-tail"/><PulseSprite ready={art} kind="orb"/><ArrowRight size={20} weight="bold"/></span><div><b>带箭头音符 · 短滑</b><p>抵线时按住，向左或向右滑一小段，再松手。</p></div></li>}
       </ul>
       <Dialog.Close className="pulse-guide-confirm">{first?'知道了，开始采样':'继续采样'}</Dialog.Close>
       <button className="pulse-guide-back" type="button" onClick={onBack}>先回准备页</button>
@@ -141,11 +153,12 @@ export default function PulseGame({ game, teaching, onSave, onFinish, onPause, o
   callbacks.current = { onSave, onFinish, onPause, tone };
   const countdownMs = useRef(initial>0?0:2000);
   const [countdown,setCountdown]=useState(Math.ceil(countdownMs.current/1000));
-  const art = usePulseArt(notes.some(note => note.type !== 'tap'));
+  const art = usePulseArt();
   const [elapsed, setElapsed] = useState(initial), [hits, setHits] = useState(initialHits);
   const [pressedLanes, setPressedLanes] = useState<number[]>([]);
   const lanes = activePulseLanes(mode,elapsed);
   const inputWindow=mode==='sequential'?.62:PULSE_WINDOW;
+  const laneGestures=new Map([...gestures.current.values()].map(g=>[notes.find(n=>n.id===g.note)!.lane,g]));
   const [feedback, setFeedback] = useState<{key:number; lane:number; kind:PulseFeedbackKind; text:string; at:number}[]>([]);
   const feedbackSequence = useRef(0);
   const [instruction, setInstruction] = useState('音符抵达金线时，在下方落指');
@@ -242,14 +255,14 @@ export default function PulseGame({ game, teaching, onSave, onFinish, onPause, o
     save(); onNavigate(route);
   }
   const patient = getCase(game.draft?.caseId ?? game.selectedCase);
-  const legend = <><b className="pulse-difficulty-label">{assisted?'稳定观察 · 所有音符只需轻点':mode==='sequential'?'寸 → 关 → 尺 · 每次只轻点一轨':PULSE_DIFFICULTY_LABELS[mode]}</b><span><PulseSprite ready={art} kind="orb"/>轻点</span>{showHold&&<span className="legend-hold"><PulseSprite ready={art} kind="hold"/>长按</span>}{showSlide&&<span className="legend-slide"><PulseSprite ready={art} kind="orb"/><ArrowRight size={17} />短滑</span>}</>;
+  const legend = <><b className="pulse-difficulty-label">{assisted?'稳定观察 · 所有音符只需轻点':mode==='sequential'?'寸 → 关 → 尺 · 每次只轻点一轨':PULSE_DIFFICULTY_LABELS[mode]}</b><span><PulseSprite ready={art} kind="orb"/>轻点</span>{showHold&&<span className="legend-hold"><PulseHoldMark/>长按</span>}{showSlide&&<span className="legend-slide"><PulseSprite ready={art} kind="orb"/><ArrowRight size={17} />短滑</span>}</>;
   return <Dialog.Root open={!!guide} onOpenChange={changeGuide}><section data-text-size={game.settings.largeText > 100 ? "large" : "normal"} onContextMenu={event=>event.preventDefault()} onDragStart={event=>event.preventDefault()} className={"pulse-screen light3d-pulse pulse-feedback-screen"+(teaching?" teaching-pulse":" clinical-pulse")} data-pulse-mode={mode} data-pulse-elapsed={elapsed.toFixed(3)} data-guide-open={!!guide} aria-label="寸关尺音游诊脉" style={{ '--pulse-room': `url("${CSS_ROOM}")`, '--pulse-button': `url("${CSS_ART}finish-button.webp")` } as CSSProperties}>
     <header className="pulse-header">
       <button type="button" className="pulse-header-button" aria-label="返回并暂存诊脉" onClick={pause}><ArrowLeft size={24} weight="light" /></button>
       <div className="pulse-hanging-title"><h1>{teaching?'随师切脉':'切脉'}</h1></div>
       <button type="button" className="pulse-header-button" aria-label="暂停切脉" onClick={pause}><Pause size={23} /></button>
     </header>
-    <div className="pulse-meta"><div><strong>{teaching?.teacher??patient.name}</strong>{teaching&&<span className="pulse-layer">{teaching.sample.layer}层</span>}</div><div className="pulse-time"><span>{Math.min(9, Math.floor(elapsed))} / 9 秒</span><progress aria-label="诊脉采样进度" value={elapsed} max={9} /></div></div>
+    <div className="pulse-meta"><div><strong>{teaching?.teacher??patient.name}</strong>{teaching&&<span className="pulse-layer">{teaching.sample.layer}层</span>}</div><div className="pulse-time"><span>{Math.min(9, Math.floor(elapsed))} / 9 秒</span><PulseMeter value={elapsed} max={PULSE_DURATION} label="诊脉采样进度" className="pulse-time-meter"/></div></div>
     <div className="pulse-scene-window pulse-feedback-window">
       <p className="pulse-live-hint">{countdown>0?'先静候一拍，再跟着玉珠落指':gestures.current.size?'按住看进度，提示到时后松手':'音符抵达金线时落指 · 已采 '+hits+' / 9段'}</p>
       <div className="pulse-feedback-history" aria-label="最近采样反馈">{feedback.filter(f=>performance.now()-f.at<2200).slice(-3).map(f=><div key={f.key} className={'pulse-outcome '+f.kind} role="status">{f.kind==='success'?<CheckCircle weight="fill" size={18}/>:<WarningCircle size={18}/>}<b>{LANES[f.lane]}</b><span>{f.text}</span></div>)}</div>
@@ -262,18 +275,20 @@ export default function PulseGame({ game, teaching, onSave, onFinish, onPause, o
         {lanes.map(lane=>{const name=LANES[lane];return <div className={'paper-track lane-' + lane} key={name}>
           <div className="paper-track-line" />
           {notes.filter(n => n.lane === lane && !samplesRef.current.has(n.id)).map(n => {
-            const y = pulseNotePosition(n.time, elapsed);
-            return y >= -40 && y <= 125 ? <div key={n.id} className={'paper-note ' + n.type} data-note-id={n.id} data-note-type={n.type} style={{ top: y + '%' }}>
-              {teaching?.guided&&<span className="dream-ghost-ring" aria-hidden="true" />}
-              {n.type === 'slide' && <PulseSprite ready={art} kind="hold" className="paper-slide-tail"/>}
-              <PulseSprite ready={art} kind={n.type==='hold'?'hold':'orb'}/>
-              {n.type === 'slide' && <ArrowRight className="paper-slide-arrow" size={21} weight="bold" />}
+            const y = pulseNoteDisplayPosition(pulseNotePosition(n.time, elapsed), n.type==='hold' && laneGestures.get(lane)?.note===n.id);
+            return y >= -40 && y <= 125 ? <div key={n.id} className="pulse-note-motion" style={{ transform:'translate3d(0,'+y+'%,0)' }}>
+              <div className={'paper-note ' + n.type} data-note-id={n.id} data-note-type={n.type}>
+                {teaching?.guided&&<span className="dream-ghost-ring" aria-hidden="true" />}
+                {n.type === 'slide' && <PulseHoldMark className="paper-slide-tail"/>}
+                {n.type==='hold'?<PulseHoldMark/>:<PulseSprite ready={art} kind="orb"/>}
+                {n.type === 'slide' && <ArrowRight className="paper-slide-arrow" size={21} weight="bold" />}
+              </div>
             </div> : null;
           })}
         </div>;})}
       </div>
       <div className="paper-judge-line" aria-hidden="true" />
-      <div className="pulse-gesture-progress" aria-live="polite">{lanes.map(lane=>{const gesture=[...gestures.current.values()].find(g=>notes.find(n=>n.id===g.note)?.lane===lane);const note=gesture?notes.find(n=>n.id===gesture.note):undefined;const progress=gesture?holdProgress(performance.now()-gesture.start,PULSE_HOLD_MS):0;return <div key={lane}>{gesture&&<div className={'pulse-hold-status '+(progress===100?'ready':'')} data-hold-progress={progress}>{note?.type==='hold'?<><strong>{progress===100?'已到时 · 松手收采':'按住中 '+progress+'%'}</strong><progress aria-label={LANES[lane]+'长按进度'} max={100} value={progress}/></>:<strong>向左右短滑，再松手</strong>}</div>}</div>;})}</div>
+      <div className="pulse-gesture-progress" aria-live="polite">{lanes.map(lane=>{const gesture=laneGestures.get(lane);const note=gesture?notes.find(n=>n.id===gesture.note):undefined;const progress=gesture?holdProgress(performance.now()-gesture.start,PULSE_HOLD_MS):0;return <div key={lane}>{gesture&&<div className={'pulse-hold-status '+(progress===100?'ready':'')} data-hold-progress={progress}>{note?.type==='hold'?<><strong>{progress===100?'已到时 · 松手收采':'按住中 '+progress+'%'}</strong><PulseMeter value={progress} max={100} label={LANES[lane]+'长按进度'}/></>:<strong>向左右短滑，再松手</strong>}</div>}</div>;})}</div>
       {!guide&&countdown>0&&<div className="pulse-countdown" role="status"><b>{countdown}</b><span>{guideLevel==='tap'?'静候一拍，音符抵线时轻点':'看准金线，按对应手势采样'}</span></div>}
       <div className="paper-pads">{lanes.map(lane=>{const name=LANES[lane];return <button type="button" key={name} className={'paper-pad lane-' + lane + (pressedLanes.includes(lane) ? ' pressed' : '')} aria-label={'采样' + name} aria-describedby="pulse-input-help" onPointerDown={e => pointerDown(lane, e)} onPointerMove={e => { const gesture=gestures.current.get(e.pointerId);if(gesture)gesture.maxX=Math.max(gesture.maxX,Math.abs(e.clientX-gesture.x)); }} onPointerUp={e => release(e.pointerId, e.clientX)} onPointerCancel={e => cancel(e.pointerId)} onLostPointerCapture={e => cancel(e.pointerId)} onKeyDown={e => keyDown(lane, e)} onKeyUp={e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); release(-lane-1, 0); } }}><PulseSprite ready={art} kind="pad"/><span>{name}</span></button>;})}</div>
     </div>
@@ -297,7 +312,7 @@ function PulseNavigation({onRoute}:{onRoute:(route:string)=>void}) {
 /** Preparation and saved results share the clinical screen's paper, navigation and wrist scene. */
 export function PulseStation({game,result=false,onRoute,onAssist,onStart}:{game:Game;result?:boolean;onRoute:(route:string)=>void;onAssist:()=>void;onStart:()=>void}) {
   const d=game.draft!,c=getCase(d.caseId),medical=clinicalCase(d.caseId),continuing=d.pulseElapsed>0;const difficulty=d.pulseDifficulty??(continuing?'full':choosePulseDifficulty(completedPulseVisits(game.visits),level(game),medical?.difficulty??(d.caseId.startsWith('routine-')?4:d.caseId.includes('follow')?2:1)));result=result||!!d.pulseCompleted;const next=visitTask(game),sampling=pulseSamplingResult(d.pulseHits),first=pulseSamplingResult(d.diagnosticRun?.pulse?.first.hits??d.pulseHits),full=sampling.usable;
-  const art = usePulseArt(difficulty !== 'sequential', !result);
+  const art = usePulseArt(!result);
   useEffect(()=>{document.querySelector('.pulse-station-container')?.scrollTo({top:0});},[result]);
   return <section className="pulse-screen pulse-station light3d-pulse-station pulse-continuous-station" data-pulse-mode={difficulty} data-text-size={game.settings.largeText>100?'large':'normal'} style={{'--pulse-paper':`url("${CSS_ART}paper-background.webp")`,'--pulse-button':`url("${CSS_ART}finish-button.webp")`} as CSSProperties}>
     <header className="pulse-header"><button className="pulse-header-button" aria-label="返回本次接诊" onClick={()=>onRoute('visit')}><ArrowLeft size={24}/></button><div className="pulse-hanging-title"><h1>{result?'采样札记':'切脉'}</h1></div><button className="pulse-header-button" aria-label="查看本次病案" onClick={()=>onRoute('evidence')}><ClipboardText size={23}/></button></header>
@@ -313,7 +328,7 @@ export function PulseStation({game,result=false,onRoute,onAssist,onStart}:{game:
 
       </>:<>
         <div className="pulse-station-heading"><small>放松手臂，静候脉动</small><h2>{continuing?'从刚才那一拍继续':'指下有节，心中有数'}</h2><p>{continuing?`已采 ${d.pulseHits} 段 · 进度 ${d.pulseElapsed.toFixed(1)} / 9 秒`:difficulty==='sequential'?'先寸、再关、再尺，每次只有一条轨道，只需轻点。':'音符落到金线时，在对应的轨道落指。'}</p></div>
-        {(!game.settings.pulseAssist||difficulty==='sequential')&&<div className="pulse-lesson-gestures">{(difficulty==='sequential'?['先采寸','再采关','最后尺']:['轻点','长按','短滑']).map((label,i)=><div key={label} className={'lane-'+i}><PulseSprite ready={art} kind={difficulty!=='sequential'&&i===1?'hold':'orb'}/>{difficulty!=='sequential'&&i===2&&<ArrowRight size={23}/>}<b>{label}</b><small>{difficulty==='sequential'?'一轨一轨来，只需轻点':['玉珠抵线时轻触',HOLD_HINT,'抵线后向左右短滑再松手'][i]}</small></div>)}</div>}
+        {(!game.settings.pulseAssist||difficulty==='sequential')&&<div className="pulse-lesson-gestures">{(difficulty==='sequential'?['先采寸','再采关','最后尺']:['轻点','长按','短滑']).map((label,i)=><div key={label} className={'lane-'+i}>{difficulty!=='sequential'&&i===1?<PulseHoldMark/>:<PulseSprite ready={art} kind="orb"/>}{difficulty!=='sequential'&&i===2&&<ArrowRight size={23}/>}<b>{label}</b><small>{difficulty==='sequential'?'一轨一轨来，只需轻点':['玉珠抵线时轻触',HOLD_HINT,'抵线后向左右短滑再松手'][i]}</small></div>)}</div>}
         <button className="pulse-assist" role="switch" aria-checked={game.settings.pulseAssist} onClick={onAssist}><Leaf size={24}/><span><b>稳定观察</b><small>轻触逐段采样，成长资格相同</small></span><strong>{game.settings.pulseAssist?'已开':'已关'}</strong></button>
       </>}
     </div>

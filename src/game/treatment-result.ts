@@ -42,10 +42,10 @@ export function treatmentAmounts(visit:Visit){
   virtueLabel:virtue>0?`+${virtue}`:virtue<0?`${virtue}`:'+0',
   virtueNote:virtue>0?'已入账':virtue<0?'已扣除':'本次未新增',
   insightLabel:insight>0?`+${insight}`:'未入账',
-  settlementNote:visit.ineffectiveSettlement?'治疗无效 · 本次诊金与感悟减半':undefined,
+  settlementNote:visit.ineffectiveSettlement?(visit.route==='needle'?'收效有限 · 本次诊金与感悟减半':'治疗无效 · 本次诊金与感悟减半'):undefined,
   incomeBefore:visit.ineffectiveSettlement?.feeBefore,
   insightBefore:visit.ineffectiveSettlement?.insightBefore,
-  feeNote:visit.ineffectiveSettlement?'治疗无效，诊金减半':visit.care?.fee?.choice==='waived'?'本次免诊金':visit.care?.fee?.choice==='half'?'本次诊金减半':'照常诊金',
+  feeNote:visit.ineffectiveSettlement?(visit.route==='needle'?'收效有限，诊金减半':'治疗无效，诊金减半'):visit.care?.fee?.choice==='waived'?'本次免诊金':visit.care?.fee?.choice==='half'?'本次诊金减半':'照常诊金',
  };
 }
 
@@ -67,7 +67,8 @@ export const GAME_COURSE_SCALE:Record<string,{onset:number;recovery:number;parti
 
 /** Shared outcome gate for new payouts and the visible ineffective-treatment result. */
 export function isIneffectiveTreatment(visit:Visit,courseState:string|undefined,root=visit.caseId):boolean{
- if(visit.followupRecord?.observationClosed||visit.route==='observe'||visit.route==='needle')return false;
+ if(visit.followupRecord?.observationClosed||visit.route==='observe')return false;
+ if(visit.route==='needle')return visit.simulation?.kind==='needle'&&visit.simulation.needleTier==='limited';
  if(visit.simulation)return visit.simulation.kind==='formula'&&visit.simulation.grade===0;
  return !visit.followupRecord?.observationClosed&&visit.route!=='observe'&&visit.route!=='needle'&&
   courseState==='uncertain'&&!!GAME_COURSE_SCALE[root];
@@ -151,7 +152,11 @@ export function directTreatmentSummary(visit:Visit,courseState:string,goals:read
  const simulation=visit.simulation;
  if(simulation){
   if(simulation.kind==='observe')return {title:visit.followupRecord?.observationClosed?'观察病案已归档':'未用药 · 记录已归档',tone:'neutral',label:'本次处置',result:simulation.reason,evidence:support,reaction};
-  if(simulation.kind==='needle')return {title:'针灸记录已保存',tone:'neutral',label:'本次处置',result:simulation.reason,evidence:report?.needle?.basis??support,reaction};
+  if(simulation.kind==='needle'){
+   const tier=simulation.needleTier;
+   const title=tier==='clear'?'经络通畅':tier==='relaxed'?'局部松缓':tier==='limited'?'收效有限':'针灸记录已保存';
+   return {title,tone:tier==='clear'?'positive':tier==='relaxed'?'mixed':tier==='limited'?'pending':'neutral',label:tier?'针灸定性反馈 · 游戏推演':'本次处置',result:simulation.reason,evidence:report?.needle?.basis??support,reaction};
+  }
   if(simulation.qualitative){
    const grade=simulation.grade??0;
    const title=grade===100?'治疗有效':grade>0?'治疗有效 · 部分改善':'治疗无效';

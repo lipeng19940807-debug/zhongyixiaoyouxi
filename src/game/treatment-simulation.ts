@@ -1,11 +1,29 @@
 import {GAME_COURSE_SCALE} from './treatment-result.js';
-import {clinicalCase,FOLLOWUP_GOALS} from './clinical.js';
+import {clinicalCase,clinicalNeedleRule,needleTechniqueMatches,FOLLOWUP_GOALS} from './clinical.js';
 import {prescriptionFit,recordedFacts,type DiagnosisScore} from './treatment-evaluation.js';
 import type {Visit} from './model.js';
 import {requiredInquiryFacts,scoredInquiryOf} from './qinghe-inquiry.js';
 import {unifiedClinicalSeed} from './unified-clinical-cases.js';
 
-export type TreatmentSimulation={version:1|2;qualitative?:true;kind:'formula'|'observe'|'needle';grade:0|35|65|85|100|null;improvement:number|null;onsetDays:number|null;recoveryDays:number|null;outcome:'recovered'|'partial'|'uncertain'|'observe'|'needle';symptoms:string[];missing:string[];reason:string};
+export type NeedleTier='clear'|'relaxed'|'limited';
+export type TreatmentSimulation={version:1|2|3;qualitative?:true;needleTier?:NeedleTier;kind:'formula'|'observe'|'needle';grade:0|35|65|85|100|null;improvement:number|null;onsetDays:number|null;recoveryDays:number|null;outcome:'recovered'|'partial'|'uncertain'|'observe'|'needle';symptoms:string[];missing:string[];reason:string};
+
+/** Qualitative needle outcome. No day count or percentage: this is a teaching simulation. */
+export function needleTierOf(v:Pick<Visit,'caseId'|'clinicalReport'>):NeedleTier|undefined{
+ const expected=clinicalNeedleRule(v.caseId)?.points,picked=v.clinicalReport?.needle?.points;
+ if(!expected?.length||!picked)return;
+ const matches=expected.filter(id=>picked.some(point=>point.id===id)).length;
+ const all=expected.every(id=>picked.some(point=>point.id===id));
+ if(all&&needleTechniqueMatches(v.caseId,v.clinicalReport?.needle?.technique))return 'clear';
+ return matches*2>=expected.length?'relaxed':'limited';
+}
+export function needleTierText(tier:NeedleTier|undefined,caseId:string,matched=0,total=0):string{
+ const c=clinicalCase(caseId),strength=c?.eight.strength[0]??'虚实待辨';
+ if(tier==='clear')return `选穴全中，手法与本例「${strength}」相合；本例目标达成。`;
+ if(tier==='relaxed')return `选穴对应 ${matched}/${total}，本次处置有改善方向；手法另记。`;
+ if(tier==='limited')return `选穴对应 ${matched}/${total}，本次处置偏离本例参考，收效有限。`;
+ return '选穴与模拟手法已保存。';
+}
 const fullyRecoverable=['clinic-qinghe','clinic-wind','clinic-food','clinic-qizhi','clinic-stiff'];
 /** Authored game result only, sealed once at settlement. No historical reassessment. */
 export function simulateTreatment(v:Visit,score:DiagnosisScore|undefined):TreatmentSimulation|undefined{
@@ -16,7 +34,11 @@ export function simulateTreatment(v:Visit,score:DiagnosisScore|undefined):Treatm
  const goals=FOLLOWUP_GOALS[root];
  const base={version:2 as const,symptoms:goals?[goals[0],goals[2]]:[],missing:[] as string[]};
  if(v.route==='observe')return {...base,kind:'observe',grade:null,improvement:null,onsetDays:null,recoveryDays:null,outcome:'observe',reason:v.followupRecord?.observationClosed?'变化已核对，观察病案已归档':'观察目标已保存，本次未计算药物疗效'};
- if(v.route==='needle')return {...base,kind:'needle',grade:null,improvement:null,onsetDays:null,recoveryDays:null,outcome:'needle',reason:'选穴与模拟时机已记录，本例只反馈选穴及操作'};
+ if(v.route==='needle'){
+  const tier=needleTierOf(v),expected=clinicalNeedleRule(c.id)?.points??[],picked=v.clinicalReport?.needle?.points??[];
+  const matches=expected.filter(id=>picked.some(point=>point.id===id)).length;
+  return {...base,version:3,kind:'needle',grade:null,improvement:null,onsetDays:null,recoveryDays:null,outcome:'needle',needleTier:tier,reason:needleTierText(tier,v.caseId,matches,expected.length)};
+ }
  if(v.route!=='formula')return;
  const r=v.clinicalReport!,parts=prescriptionFit(v);
  const recorded=recordedFacts(v.caseId,v.clues,v.diagnosticRun);
@@ -41,9 +63,15 @@ export function simulateTreatment(v:Visit,score:DiagnosisScore|undefined):Treatm
 }
 export function validTreatmentSimulation(value:unknown):value is TreatmentSimulation{
  const s=value as TreatmentSimulation;
- if(!s||![1,2].includes(s.version)||!['formula','observe','needle'].includes(s.kind)||!Array.isArray(s.symptoms)||s.symptoms.length>10||!s.symptoms.every(x=>typeof x==='string')||!Array.isArray(s.missing)||!s.missing.every(x=>typeof x==='string')||typeof s.reason!=='string')return false;
+ if(!s||![1,2,3].includes(s.version)||!['formula','observe','needle'].includes(s.kind)||!Array.isArray(s.symptoms)||s.symptoms.length>10||!s.symptoms.every(x=>typeof x==='string')||!Array.isArray(s.missing)||!s.missing.every(x=>typeof x==='string')||typeof s.reason!=='string')return false;
  const day=(n:unknown)=>n===null||typeof n==='number'&&Number.isSafeInteger(n)&&n>=1&&n<=100;
  if(!day(s.onsetDays)||!day(s.recoveryDays))return false;
+ if(s.kind==='needle'){
+  const basic=s.grade===null&&s.improvement===null&&s.onsetDays===null&&s.recoveryDays===null&&s.outcome==='needle';
+  if(s.version===3)return basic&&['clear','relaxed','limited'].includes(s.needleTier!);
+  return basic&&s.needleTier===undefined;
+ }
+ if(s.needleTier!==undefined)return false;
  if(s.qualitative!==undefined)return s.qualitative===true&&s.version===2&&s.kind==='formula'
   &&[0,35,65,85,100].includes(s.grade!)&&s.improvement===null&&s.onsetDays===null&&s.recoveryDays===null
   &&s.outcome===(s.grade===0?'uncertain':'partial');

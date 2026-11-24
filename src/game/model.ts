@@ -13,11 +13,14 @@ import type {ObserveAsset} from './observation.js';
 import {newCareTimeline,buildCourse,RECOVERY_ROOTS,advanceCareSegment,validCareTimeline,type CareTimeline} from './care-progress.js';
 import {scoreDiagnosis,type DiagnosisScore} from './treatment-evaluation.js';
 import {freshDispensing,dispensingAction,dispensingComplete,sameDispensingRecipe,validDispensing,type Dispensing,type DispensingAction} from './dispensing.js';
-import {newLearning,ensureLearning,learningChange,validLearning,readingUnlocked,readInsightCost,lessonVirtueCost,type LearningState} from './learning.js';
-import {AXES,CLINICAL_CASES,clinicalCase,clinicalNeedleBasis,clinicalNeedleRule,clinicalNeedleSelectionMatches,mealComparison,completeDecision,validDecision,validClinicalReport,assessClinical,supportsFollowupObservation,patternById,type ClinicalDecision,type ClinicalReport,type ClinicalNeedleReport,type FollowupOutcome} from './clinical.js';
+import {newLearning,ensureLearning,learningChange,validLearning,readingUnlocked,readInsightCost,lessonVirtueCost,cumulativeVirtue,type LearningState} from './learning.js';
+import {clinicBrand,facilityCapacityBonus,facilityDef,facilityDiscountFactor,facilityFeeBonus,facilityInsightBonus,facilityRequirement} from './clinic-facilities.js';
+import {AXES,CLINICAL_CASES,clinicalCase,clinicalNeedleBasis,clinicalNeedleRule,clinicalNeedleSelectionMatches,expectedNeedleTechnique,mealComparison,completeDecision,validDecision,validClinicalReport,assessClinical,supportsFollowupObservation,patternById,type ClinicalDecision,type ClinicalReport,type ClinicalNeedleReport,type FollowupOutcome} from './clinical.js';
+import type {NeedleTechnique} from './acupoint-guide.js';
 import { validListen, validInquiry, type ListenState, type InquiryState } from './dialogue.js';
 import { validObservation, observationAssetById, patientObservationMarks, patientObservationKey, type ObservationSession, type ObservationMark } from './observation.js';
 import { newDream, validDream, SKILLS, type DreamSkill, type DreamSession } from './dream.js';
+import { LEGACY_KEY_PREFIX } from './save-keys.js';
 import { ACUPUNCTURE_ENABLED, BOOKS, CASES, EXPANDED_HERBS, FORMULAS, MATERIALS, HERB_IDS, MASTERS, ROUTE_TITLES, CARE_ACTIONS, SUN_CARE_SCENE, careProfile, routineCase, type CareAction, type Clue, type HerbId, type MaterialId, type Stock } from './content.js';
 export type { Stock } from './content.js';
 export type LegacyStock={A:number;B:number;C:number;needle:number};
@@ -28,20 +31,26 @@ export const formulaName=(id:string)=>getFormula(id).name;
 export const prescriptionName=(id:string,r:Stock)=>formulaName(id)+(HERB_IDS.some(herb=>(r[herb]??0) !== (getFormula(id).recipe[herb]??0))?'（加减）':'');
 export const recipeWeight=(r:Stock)=>HERB_IDS.reduce((sum,id)=>sum+(r[id]??0),0);
 export const recipeSummary=(r:Stock)=>HERB_IDS.filter(id=>r[id]>0).map(id=>getMaterial(id).name+' '+r[id]+'g').join(' · ');
-export const purchaseCost=(id:MaterialId,qty:number)=>Math.ceil(qty*getMaterial(id).price/getMaterial(id).packSize);
+export const purchaseCost=(id:MaterialId,qty:number,g?:Pick<Game,'facilities'|'assistant'>)=>{
+ const base=Math.ceil(qty*getMaterial(id).price/getMaterial(id).packSize);
+ if(!g)return base;
+ let discounted=Math.max(1,Math.round(base*facilityDiscountFactor(g.facilities)));
+ if(g.assistant==='库存提醒'&&discounted>1)discounted-=1;
+ return discounted;
+};
 export function legacyStockToGrams(old:LegacyStock):Stock{return {...emptyStock(),baishao:15*old.A,zhigancao:15*old.B+6*old.C,renshen:9*old.A,baizhu:9*old.A,fuling:9*old.A,danggui:9*old.C,chuanxiong:6*old.C,shudihuang:12*old.C,chenpi:10*old.C,needle:old.needle};}
 export type Shot={id:string;target:string;error:number;grade:string;timingMs?:number;signedTimingMs?:number;direction?:'early'|'center'|'late'};
 export type FeeChoice='standard'|'half'|'waived';
 export type CareConversation={id:CareAction;title:string;doctor:string;patient:string};
 export type CareRecord={basis:string[];unresolved:string[];conversations:CareConversation[];fee:{choice:FeeChoice;standard:number;paid:number}};
 export type TreatmentUI={step:'select'|'adjust';selectedHerb:HerbId;extras:HerbId[];recipes:Record<string,Stock>;undo?:Stock;lastChange?:string};
-export type Draft={storyProgress?:StoryProgress;qingheInquiry?:ScoredInquiry;scoredInquiry?:ScoredInquiry;pulseResultRecorded?:boolean;casePlan?:CasePlan;diagnosticRun?:DiagnosticRun;treatmentUI?:TreatmentUI;dispensingRequired?:boolean;dispensing?:Dispensing;previousVisitId?:string;followupOutcome?:FollowupOutcome;clinical?:ClinicalDecision;clinicalNeedleId?:string;pulseDifficulty?:import('./pulse.js').PulseDifficulty;pulseCompleted?:boolean;listeningState?:ListenState;inquiry?:InquiryState;id:string;caseId:string;clues:Clue[];questions:string[];guess:number|null;support:string[];route:'formula'|'needle'|'observe'|null;formula:string;recipe:Stock;migratedDose?:boolean;targets:string[];shots:Shot[];pulseLayer:string;pulseHits:number;pulseElapsed:number;pulseSampleIds?:number[];explanations:string[];careConversations?:CareConversation[];feeChoice?:FeeChoice};
+export type Draft={storyProgress?:StoryProgress;qingheInquiry?:ScoredInquiry;scoredInquiry?:ScoredInquiry;pulseResultRecorded?:boolean;casePlan?:CasePlan;diagnosticRun?:DiagnosticRun;treatmentUI?:TreatmentUI;dispensingRequired?:boolean;dispensing?:Dispensing;previousVisitId?:string;followupOutcome?:FollowupOutcome;clinical?:ClinicalDecision;clinicalNeedleId?:string;needleTechnique?:NeedleTechnique;pulseDifficulty?:import('./pulse.js').PulseDifficulty;pulseCompleted?:boolean;listeningState?:ListenState;inquiry?:InquiryState;id:string;caseId:string;clues:Clue[];questions:string[];guess:number|null;support:string[];route:'formula'|'needle'|'observe'|null;formula:string;recipe:Stock;migratedDose?:boolean;targets:string[];shots:Shot[];pulseLayer:string;pulseHits:number;pulseElapsed:number;pulseSampleIds?:number[];explanations:string[];careConversations?:CareConversation[];feeChoice?:FeeChoice};
 export type FollowupRecord={comparisons?:{label:string;before:string;after:string}[];rootCaseId:string;previousVisitId:string;round:number;expected:'improved'|'unchanged';chosen:FollowupOutcome;verified:boolean;basis:string[];observationClosed?:true};
 export type Visit={storyProgress?:StoryProgress;simulation?:TreatmentSimulation;ineffectiveSettlement?:{feeBefore:number;insightBefore:number};unlockedClinicalStage?:2|3;growthBonus?:{fee:number;virtue:number};qingheInquiry?:ScoredInquiry;scoredInquiry?:ScoredInquiry;directResult?:true;casePlan?:CasePlan;diagnosticRun?:DiagnosticRun;period?:number;settlementReport?:DiagnosisScore;dispensing?:Dispensing;rewards?:{insight:number;virtue:number;experience:number};followupRecord?:FollowupRecord;clinical?:ClinicalDecision;clinicalReport?:ClinicalReport;listeningState?:ListenState;inquiry?:InquiryState;observationMarks?:ObservationMark[];id:string;caseId:string;day:number;clues:Clue[];guess:number;correct:boolean;route:string;formula:string;formulaName?:string;recipe:Stock;targets:string[];shots:Shot[];income:number;cost:number;xp:number;note:string;legacyRecipe?:LegacyStock;care?:CareRecord};
 export type Ledger={id:string;title:string;amount:number;day:number;kind:string;ref?:string};
 export type Lesson={id:string;masterId:string;unit:number;startedMonth:number;practiced:boolean;complete:boolean};
-export type Game={trialPromptShown?:true;trialFeedback?:string;trialReviewPromptDay?:number;comicLegacyReading?:true;comicClinicId?:string;studyReminderResolvedDay?:number;dailyQueue?:{day:number;ids:string[];limit?:number};guidedExams?:true;singleVisitResults?:true;directResults?:true;careTimeline?:CareTimeline;learning?:LearningState;contentEdition?:2;parkedDrafts?:Record<string,Draft>;observationSessions?:Record<string,ObservationSession>;activeObservation?:string;dreamSessions?:Record<string,DreamSession>;activeDreamId?:string;version:1;inventoryVersion:2;revision:number;route:string;day:number;period:number;cash:number;xp:number;stock:Stock;visits:Visit[];draft:Draft|null;lastVisitId:string|null;ledger:Ledger[];books:string[];readUnits:string[];nodes:string[];allocations:string[];masterUses:Record<string,string>;lesson:Lesson|null;lessons:Lesson[];facilities:string[];assistant:string;settings:{sound:boolean;largeText:number;pulseAssist:boolean;needleAssist:boolean;reduceMotion:boolean};selectedCase:string;selectedBook:string;selectedMaster:string;unitIndex:number;selectedRecord:string|null;returnTo:string;practice:'none'|'lesson'|'review'|'book';practiceTargets:string[];practiceShots:Shot[];practiceGuess:number|null;practiceSupport:string[];transactions:string[];lastClosedPeriod:number};
-export function createGame():Game{return {careTimeline:newCareTimeline(),learning:newLearning(),contentEdition:2,version:1,inventoryVersion:2,revision:0,route:'title',day:1,period:1,cash:144,xp:0,stock:legacyStockToGrams({A:2,B:1,C:1,needle:3}),visits:[],draft:null,lastVisitId:null,ledger:[{id:'opening',title:'开馆资金',amount:160,day:1,kind:'开馆'},{id:'starter-stock',title:'基础材料采购',amount:-16,day:1,kind:'采购'}],books:[],readUnits:[],nodes:[],allocations:[],masterUses:{},lesson:null,lessons:[],facilities:[],assistant:'接待',settings:{sound:false,largeText:100,pulseAssist:false,needleAssist:false,reduceMotion:false},selectedCase:'clinic-qinghe',selectedBook:'neijing',selectedMaster:'cheng',unitIndex:0,selectedRecord:null,returnTo:'home',practice:'none',practiceTargets:[],practiceShots:[],practiceGuess:null,practiceSupport:[],transactions:['opening','starter-stock'],lastClosedPeriod:0};}
+export type Game={trialDayClosed?:true;trialMakeupCase?:string;trialPromptShown?:true;trialFeedback?:string;trialReviewPromptDay?:number;comicLegacyReading?:true;comicClinicId?:string;studyReminderResolvedDay?:number;dailyQueue?:{day:number;ids:string[];limit?:number};guidedExams?:true;singleVisitResults?:true;directResults?:true;careTimeline?:CareTimeline;learning?:LearningState;contentEdition?:2;parkedDrafts?:Record<string,Draft>;observationSessions?:Record<string,ObservationSession>;activeObservation?:string;dreamSessions?:Record<string,DreamSession>;activeDreamId?:string;version:1;inventoryVersion:2;revision:number;route:string;day:number;period:number;cash:number;xp:number;stock:Stock;visits:Visit[];draft:Draft|null;lastVisitId:string|null;ledger:Ledger[];books:string[];readUnits:string[];nodes:string[];allocations:string[];masterUses:Record<string,string>;lesson:Lesson|null;lessons:Lesson[];facilities:string[];assistant:string;settings:{sound:boolean;music:boolean;sfx:boolean;largeText:number;pulseAssist:boolean;needleAssist:boolean;reduceMotion:boolean};selectedCase:string;selectedBook:string;selectedMaster:string;unitIndex:number;selectedRecord:string|null;returnTo:string;practice:'none'|'lesson'|'review'|'book';practiceTargets:string[];practiceShots:Shot[];practiceGuess:number|null;practiceSupport:string[];transactions:string[];lastClosedPeriod:number};
+export function createGame():Game{return {careTimeline:newCareTimeline(),learning:newLearning(),contentEdition:2,version:1,inventoryVersion:2,revision:0,route:'title',day:1,period:1,cash:144,xp:0,stock:legacyStockToGrams({A:2,B:1,C:1,needle:3}),visits:[],draft:null,lastVisitId:null,ledger:[{id:'opening',title:'开馆资金',amount:160,day:1,kind:'开馆'},{id:'starter-stock',title:'基础材料采购',amount:-16,day:1,kind:'采购'}],books:[],readUnits:[],nodes:[],allocations:[],masterUses:{},lesson:null,lessons:[],facilities:[],assistant:'接待',settings:{sound:true,music:true,sfx:true,largeText:100,pulseAssist:false,needleAssist:false,reduceMotion:false},selectedCase:'clinic-qinghe',selectedBook:'neijing',selectedMaster:'cheng',unitIndex:0,selectedRecord:null,returnTo:'home',practice:'none',practiceTargets:[],practiceShots:[],practiceGuess:null,practiceSupport:[],transactions:['opening','starter-stock'],lastClosedPeriod:0};}
 export const useDirectResults=(g:Game):Game=>g.directResults?g:{...g,directResults:true};
 /** Old follow-up drafts remain in the save but are no longer live work. */
 const retiredFollowup=(id:string)=>!getCase(id).initial;
@@ -95,7 +104,8 @@ function guidedExamNavigation(g:Game,task:GuidedExamTask):Partial<Game>{
 export const month=(g:Game)=>Math.floor((g.day-1)/30)+1;
 export const dayInMonth=(g:Game)=>(g.day-1)%30+1;
 export function level(g:Game){let l=1,left=g.xp,need=80;while(left>=need){left-=need;l++;need+=40;}return l;}
-export function nextThreshold(g:Game){let sum=0;for(let n=1;n<=level(g);n++)sum+=80+(n-1)*40;return sum;}
+function experienceForLevel(target:number){let sum=0;for(let n=1;n<target;n++)sum+=80+(n-1)*40;return sum;}
+export function nextThreshold(g:Game){return experienceForLevel(level(g)+1);}
 export const availableGrowth=(g:Game)=>level(g)-1-g.allocations.length;
 export const monthlyAvailable=(g:Game)=>!g.masterUses[String(month(g))];
 export function isUnifiedConsultationCase(id:string):boolean {
@@ -168,22 +178,38 @@ export function visitClinicGrowth(g:Game,visit:Visit){
 export const DAILY_OPERATING_COST=4;
 /** Keep low-cash trial clinics open without crediting or owing any money. */
 export function dailyOperatingCharge(g:Game):number{
- return g.careTimeline?.pendingAdvance||isTrialCampaign(g)&&g.cash<DAILY_OPERATING_COST?0:DAILY_OPERATING_COST;
+ const fee=clinicBrand(g.facilities).operatingCost;
+ return g.careTimeline?.pendingAdvance||isTrialCampaign(g)&&g.cash<fee?0:fee;
 }
 // Old model callers may run a pre-learning save before the application's learning migration.
-export const clinicalArrivalLimit=(g:Game)=>g.learning?(level(g)>=2?2:1):(g.day===1?1:2);
+export const clinicalArrivalLimit=(g:Game)=>(g.learning?(level(g)>=2?2:1):(g.day===1?1:2))+facilityCapacityBonus(g.facilities);
 const admittedCaseIds=(g:Game)=>new Set([g.draft?.caseId,...Object.keys(g.parkedDrafts??{})]
  .filter((id):id is string=>!!id&&!completedCase(g,id)&&(!g.singleVisitResults||!retiredFollowup(id))));
+const authoredDayCap=(g:Game):number=>{
+ const base=clinicalArrivalLimit(g);
+ if(!isTrialCampaign(g)||g.day<5||!CLINICAL_ROTATION.every(c=>completedCase(g,c.id)))return base;
+ const authored=ACTIVE_STORY_CASES.filter(c=>c.day===g.day).length;
+ return g.day>=TRIAL_LAST_DAY?Math.min(base,authored):Math.min(base,authored+facilityCapacityBonus(g.facilities));
+};
+export const trialFinished=(g:Game)=>trialComplete(g)||!!(trialAtLastDay(g)&&g.trialDayClosed);
+export function trialMakeupCases(g:Game){
+ if(!trialFinished(g)||trialComplete(g))return [];
+ const stage=clinicalStage(g);
+ return [...CLINICAL_ROTATION.filter(c=>c.stage<=stage).map(c=>c.id),...(CLINICAL_ROTATION.every(c=>completedCase(g,c.id))?ACTIVE_STORY_CASES.map(c=>c.id):[])]
+  .filter(id=>!completedCase(g,id)).map(id=>activeCaseInfo(g,id));
+}
+export function startTrialMakeup(g:Game,id:string):Game{
+ if(!trialFinished(g)||g.route!=='trialEnd'||!trialMakeupCases(g).some(c=>c.id===id))return g;
+ return startPlayableCase({...g,trialMakeupCase:id},id);
+}
 export function dailyClinicCapacity(g:Game){
  const finished=g.visits.filter(v=>v.day===g.day&&(!g.singleVisitResults||!retiredFollowup(v.caseId))).length;
  const admitted=admittedCaseIds(g).size;
- const typical=clinicalArrivalLimit(g);
- // Preserve the campaign cap without expiring cases the player previously skipped.
- const remaining=trialAtLastDay(g)&&!trialComplete(g)?TRIAL_PATIENT_COUNT-trialCompletedCount(g):0;
- const limit=remaining?Math.max(typical,finished+Math.max(admitted,Math.min(2,remaining))):typical;
- return {limit,finished,admitted,slots:Math.max(0,limit-finished-admitted)};
+ const limit=authoredDayCap(g);
+ return {limit,finished,admitted,slots:trialFinished(g)?0:Math.max(0,limit-finished-admitted)};
 }
 function clinicCases(g:Game,includeNewStage=false){
+ if(trialFinished(g)){const selected=g.trialMakeupCase;return selected?trialMakeupCases(g).filter(c=>c.id===selected):[];}
  const stage=clinicalStage(g);
  const admitted=admittedCaseIds(g);
  // Existing in-progress visits are never discarded, even when an older save exceeds today's cap.
@@ -205,7 +231,7 @@ function clinicCases(g:Game,includeNewStage=false){
   const today=new Set(followupAppointments(g).filter(a=>a.dueDay===g.day).map(a=>a.caseId));
   unique.sort((a,b)=>{
    const x=storyCase(a.id),y=storyCase(b.id);
-   if(x&&y)return x.day-y.day;
+   if(x&&y)return (isTrialCampaign(g)?Number(y.day===g.day)-Number(x.day===g.day):0)||x.day-y.day;
    if(x||y)return x?1:-1;
    return Number(today.has(b.id))-Number(today.has(a.id))||rank(a.id)-rank(b.id);
   });
@@ -220,7 +246,7 @@ function clinicCases(g:Game,includeNewStage=false){
   });
   // An upgrade appends to today's list. Preserve already shown patients in order.
   const previous=g.dailyQueue.limit??Math.min(2,g.dailyQueue.ids.length||1);
-  const additions=[...ordered.values()].filter(c=>previous<limit||includeNewStage&&c.initial&&clinicalCase(c.id)?.stage===stage||g.contentEdition===2&&!!storyCase(c.id)||trialAtLastDay(g));
+  const additions=[...ordered.values()].filter(c=>previous<limit||includeNewStage&&c.initial&&clinicalCase(c.id)?.stage===stage||!isTrialCampaign(g)&&g.contentEdition===2&&!!storyCase(c.id));
   unique=[...locked,...additions];
  }
  const offered=[...continuing,...unique.slice(0,slots)];
@@ -241,7 +267,7 @@ function openClinicalStage(before:Game,after:Game){
  if(queue?.day===after.day){
   const admitted=admittedCaseIds(after);
   const additions=clinicCases(after,true).filter(c=>!admitted.has(c.id)&&!queue.ids.includes(c.id));
-  if(additions.length)after.dailyQueue={...queue,ids:[...queue.ids,...additions.map(c=>c.id)],limit:clinicalArrivalLimit(after)};
+  if(additions.length)after.dailyQueue={...queue,ids:[...queue.ids,...additions.map(c=>c.id)],limit:authoredDayCap(after)};
  }
  return stage;
 }
@@ -258,18 +284,29 @@ export function followupAppointments(g:Game):{caseId:string;root:string;name:str
  });
 }
 export function pendingStage(g:Game){const required=clinicalStageTarget(g);return g.learning&&level(g)<required?{required,label:'先研读或阅读名医故事，提升医术再接进阶病例'}:undefined;}
+export function emptyClinicStudyPrompt(g:Game){
+ if(trialFinished(g)||g.draft||g.careTimeline?.pendingAdvance||g.visits.some(v=>v.day===g.day))return;
+ const stage=pendingStage(g);
+ if(!stage||availableCases(g).length)return;
+ const threshold=experienceForLevel(stage.required);
+ const unlocked={...g,xp:threshold};
+ openClinicalStage(g,unlocked);
+ if(!availableCases(unlocked).length)return;
+ return {threshold,missing:threshold-g.xp};
+}
 export const recipeCost=(r:Stock)=>Math.ceil(MATERIALS.reduce((sum,m)=>sum+(r[m.id]??0)*m.price*(10/m.packSize),0)/10);
 export const validRecipe=(r:Stock)=>!!r&&MATERIALS.every(m=>Number.isSafeInteger(r[m.id])&&r[m.id]>=0)&&r.needle===0&&recipeWeight(r)>0;
 export const treatmentRecipe=(draft:Draft):Stock=>draft.route==='formula'?{...draft.recipe}:{...emptyStock(),needle:draft.route==='needle'?draft.shots.length:0};
 export const canAffordRecipe=(g:Game,r:Stock)=>validRecipe(r)&&HERB_IDS.every(id=>g.stock[id]>=r[id]);
 export const GROWTH_FEE_PERCENT=20;
 export const GROWTH_VIRTUE_BONUS=1;
-export const standardVisitFee=(d:Draft,medicalLevel=1)=>{
+export const standardVisitFee=(d:Draft,medicalLevel=1,facilities:readonly string[]=[])=>{
  const c=getCase(d.caseId),base=d.route==='observe'?20:c.fee??(c.initial?40:20);
- return medicalLevel>=2?base+Math.round(base*GROWTH_FEE_PERCENT/100):base;
+ const grown=medicalLevel>=2?base+Math.round(base*GROWTH_FEE_PERCENT/100):base;
+ return grown+(d.route==='observe'?0:facilityFeeBonus(facilities));
 };
-export const visitFee=(d:Draft,medicalLevel=1)=>{
- const standard=standardVisitFee(d,medicalLevel);
+export const visitFee=(d:Draft,medicalLevel=1,facilities:readonly string[]=[])=>{
+ const standard=standardVisitFee(d,medicalLevel,facilities);
  return d.feeChoice==='waived'?0:d.feeChoice==='half'?Math.ceil(standard/2):standard;
 };
 export const feeLabel=(choice:FeeChoice)=>choice==='waived'?'免本次诊金':choice==='half'?'诊金减半':'照常收取';
@@ -441,7 +478,7 @@ export function setVisitFee(g:Game,choice:FeeChoice):Game{
 }
 const copy=(g:Game):Game=>structuredClone(g);
 function addTransaction(g:Game,id:string,title:string,amount:number,kind:string,ref?:string){if(g.transactions.includes(id))return;g.cash+=amount;g.transactions.push(id);g.ledger.unshift({id,title,amount,kind,day:g.day,ref});}
-export function navigate(g:Game,route:string):Game{if(['careDiary','patientMail'].includes(route))route='records';if(route==='upgrade')route='ledger';if(!(route in ROUTE_TITLES))return g;const n=['pulseReady','pulseResult'].includes(g.route)?syncPulseEvidence(g):g;const target=route==='closeDay'&&trialAtLastDay(n)?(trialComplete(n)?'trialEnd':'queue'):route!=='diagnose'&&guidedDecisionRoutes.includes(route)&&requiresEightJudgments(n)?'diagnose':route;return {...n,route:target,revision:n.revision+1};}
+export function navigate(g:Game,route:string):Game{if(['careDiary','patientMail'].includes(route))route='records';if(route==='upgrade')route='ledger';if(!(route in ROUTE_TITLES))return g;const n=['pulseReady','pulseResult'].includes(g.route)?syncPulseEvidence(g):g;const target=trialFinished(n)&&(route==='closeDay'||route==='queue'&&!n.trialMakeupCase)?'trialEnd':route!=='diagnose'&&guidedDecisionRoutes.includes(route)&&requiresEightJudgments(n)?'diagnose':route;return {...n,route:target,revision:n.revision+1};}
 // One forward task at a time. Review pages never become required work again.
 export function visitTask(g:Game){
  const d=g.draft;
@@ -491,11 +528,10 @@ export function startCase(g:Game,id:string,enableCasePlans=false,enableScoredInq
  if(completedCase(g,id))return navigate({...g,selectedRecord:g.visits.find(v=>v.caseId===id)!.id},'record');
  const waiting=availableCases(g);
  if(!waiting.some(c=>c.id===id))throw new Error('这位患者尚未到本次来访时段。');
- const limit=clinicalArrivalLimit(g);
+ const limit=authoredDayCap(g);
  const previousQueue=g.dailyQueue?.day===g.day?g.dailyQueue:undefined;
- if(!previousQueue||(previousQueue.limit??Math.min(2,previousQueue.ids.length||1))<limit){
-  const admitted=admittedCaseIds(g);
-  const ids=[...new Set([...(previousQueue?.ids??[]),...waiting.filter(c=>!admitted.has(c.id)).map(c=>c.id)])];
+ if(!trialFinished(g)&&(!previousQueue||(previousQueue.limit??Math.min(2,previousQueue.ids.length||1))<limit)){
+  const ids=[...new Set([...(previousQueue?.ids??[]),...waiting.map(c=>c.id)])];
   g={...g,dailyQueue:{day:g.day,ids,limit}};
  }
  if(g.draft?.caseId===id){const exam=guidedExamTask(g);return navigate({...g,practice:'none',...(exam?guidedExamNavigation(g,exam):{})},visitTask(g).route);}
@@ -567,7 +603,7 @@ export function advanceStoryClinic(g:Game,action:StoryAction):Game{
    income:0,cost:0,xp:0,note:c.urgent?'已求援并完成交接，患者结果未知。':c.feedback};
   if(storyExamFor(c.id)&&result.observation==='marked')record.observationMarks=structuredClone(n.observationSessions?.[patientObservationKey(d.id,'face')]?.marks??[]);
   if(storyReauthored(c.id)&&!c.urgent)record.note=recordedStoryCase(c,clues).feedback;
-  n.visits.push(record);n.draft=null;n.lastVisitId=record.id;n.selectedRecord=record.id;n.route='settlement';
+  n.visits.push(record);if(n.trialMakeupCase===c.id)delete n.trialMakeupCase;n.draft=null;n.lastVisitId=record.id;n.selectedRecord=record.id;n.route='settlement';
   if(!trialComplete(g)&&trialComplete(n))n.trialReviewPromptDay=TRIAL_LAST_DAY;
  }
  n.revision++;return n;
@@ -628,13 +664,17 @@ export function startClinicalNeedle(g:Game):Game{
  if(!d||!rule||g.practice!=='none'||visitTask(g).step!==2)throw Error('请先完成本次诊察与辨证。');
  if(!d.clinicalNeedleId&&(d.route==='needle'||d.recipe.needle>0))throw Error('这份旧针灸记录可从原来的入口继续。');
  const issue=clinicalNeedleEligibility(d);if(issue)throw Error(issue);
- if(d.clinicalNeedleId===rule.id)return navigate(g,'needleSelect');
+ if(d.clinicalNeedleId===rule.id){
+  if(d.needleTechnique)return navigate(g,'needleSelect');
+  const n=copy(g);n.draft!.needleTechnique=expectedNeedleTechnique(d.caseId);return navigate(n,'needleSelect');
+ }
  const n=copy(g),draft=n.draft!;
  if(draft.route==='formula'&&draft.formula){
   draft.treatmentUI??={step:'select',selectedHerb:'renshen',extras:[],recipes:{}};
   draft.treatmentUI.recipes[draft.formula]={...draft.recipe};
  }
  draft.route='needle';draft.clinicalNeedleId=rule.id;draft.formula='';draft.recipe=emptyStock();draft.targets=[];draft.shots=[];
+ draft.needleTechnique=expectedNeedleTechnique(d.caseId);
  return navigate(n,'needleSelect');
 }
 function clearClinicalNeedle(d:Draft){
@@ -679,6 +719,9 @@ export function clinicalNeedleBlock(g:Game,finish=false):string|undefined{
 }
 export function startClinicalNeedleTiming(g:Game):Game{
  const issue=clinicalNeedleBlock(g);if(issue)throw Error(issue);
+ if(!g.draft!.needleTechnique){
+  const n=copy(g);n.draft!.needleTechnique=expectedNeedleTechnique(n.draft!.caseId);g=n;
+ }
  return navigate(g,g.draft!.shots.length===g.draft!.targets.length?'needleResult':'needle');
 }
 function recordClinicalNeedleShot(g:Game,shot:Shot):Game{
@@ -789,7 +832,7 @@ export function commitVisit(g:Game,route?:'observe',acceptMissingEvidence=false)
  if(d.route==='needle'&&d.clinicalNeedleId){
   const issue=clinicalNeedleBlock(g,true);if(issue)throw Error(issue);
   const rule=clinicalNeedleRule(d.caseId)!;
-  needle={ruleId:rule.id,basis:needleReportBasis(d)!,points:d.targets.map(id=>({...rule.options.find(point=>point.id===id)!}))};
+  needle={ruleId:rule.id,basis:needleReportBasis(d)!,points:d.targets.map(id=>({...rule.options.find(point=>point.id===id)!})),...(d.needleTechnique?{technique:d.needleTechnique}:{})};
  }else if(d.route==='needle'&&d.shots.length<d.targets.length)throw new Error('本轮目标尚未完成，可以暂存后继续。');
  const required=requiredInquiryFacts(d.caseId,!!d.scoredInquiry);
  const rawMedical=assessClinical(d.caseId,d.clinical,effectiveClues(d.caseId,d.clues,d.diagnosticRun),judgmentSupport(d),d.route,d.formula,d.recipe,needle,required);
@@ -798,12 +841,12 @@ export function commitVisit(g:Game,route?:'observe',acceptMissingEvidence=false)
  const medical=usePlan&&rawMedical?applyPlanEvidence(rawMedical,d,observationClosed):rawMedical;
  if(route==='observe'&&!usePlan&&!d.scoredInquiry&&!observationClosed)throw Error('本次资料仍待核对，请先确认复诊变化与判断依据。');
  const n=observationClosed&&!g.learning?ensureLearning(g):copy(g),c=getCase(d.caseId),correct=medical?medical.matched:d.guess===c.correct&&(d.route==='observe'||d.route==='formula'&&validRecipe(d.recipe)||d.route==='needle'&&d.targets.length===3&&d.targets.every(t=>c.targets.includes(t)));
- const medicalLevel=g.learning?level(g):1,quotedIncome=visitFee(d,medicalLevel),xp=g.learning?0:c.initial?30+(correct?15:0):20;
+ const medicalLevel=g.learning?level(g):1,quotedIncome=visitFee(d,medicalLevel,g.facilities),xp=g.learning?0:c.initial?30+(correct?15:0):20;
  const follow=clinical?.revisit;
  const followupRecord:FollowupRecord|undefined=follow&&d.previousVisitId&&d.followupOutcome?{comparisons:usePlan?planComparisons(g,d):follow.comparisons.map(item=>({...item,before:clinicalCase(g.visits.find(v=>v.id===d.previousVisitId)?.caseId??'')?.revisit?.comparisons.find(old=>old.label===item.label)?.after??item.before})),rootCaseId:follow.rootCaseId,previousVisitId:d.previousVisitId,round:follow.round,expected:follow.outcome,chosen:d.followupOutcome,verified:observationClosed||d.followupOutcome===follow.outcome&&!!medical?.matched&&(usePlan||clinical.requiredFacts.every(id=>d.clues.some(clue=>clue.id===id&&clinical.facts.some(f=>f.id===id&&f.title===clue.title)))&&['digest','general'].some(id=>judgmentSupport(d).includes(id))),basis:usePlan?planComparisons(g,d).map(item=>item.after):citedBasis(d),...(observationClosed?{observationClosed:true as const}:{})}:undefined;
  let virtueBonus=medicalLevel>=2&&n.learning&&medical?.matched&&medical.evidence&&!medical.missing.length&&
   medical.eight.every(axis=>axis.correct)&&(!follow||followupRecord?.verified)?GROWTH_VIRTUE_BONUS:0;
- const care:CareRecord={basis:usePlan&&followupRecord?followupRecord.basis:citedBasis(d),unresolved:unresolvedCare(d),conversations:structuredClone(d.careConversations??[]),fee:{choice:d.feeChoice??'standard',standard:standardVisitFee(d,medicalLevel),paid:quotedIncome}};
+ const care:CareRecord={basis:usePlan&&followupRecord?followupRecord.basis:citedBasis(d),unresolved:unresolvedCare(d),conversations:structuredClone(d.careConversations??[]),fee:{choice:d.feeChoice??'standard',standard:standardVisitFee(d,medicalLevel,g.facilities),paid:quotedIncome}};
  const inquiry=scoredInquiryOf(d);
  const savedInquiry=inquiry?{[d.qingheInquiry?'qingheInquiry':'scoredInquiry']:{version:1 as const,answers:[...inquiry.answers]}}:{};
  const v:Visit={...savedInquiry,...(g.directResults?{directResult:true as const}:{}),...(usePlan?{casePlan:structuredClone(d.casePlan)}:{}),diagnosticRun:d.diagnosticRun?structuredClone(d.diagnosticRun):undefined,period:g.period,dispensing:d.route==='formula'&&dispensingComplete(d.dispensing,d.formula,d.recipe)?structuredClone(d.dispensing):undefined,followupRecord,clinical:d.clinical?structuredClone(d.clinical):undefined,clinicalReport:medical,listeningState:d.listeningState?structuredClone({...d.listeningState,pending:''}):undefined,inquiry:d.inquiry?structuredClone(d.inquiry):undefined,observationMarks:structuredClone(patientObservationMarks(g.observationSessions,d.id)),id:d.id,caseId:d.caseId,day:g.day,clues:d.clues,guess:d.guess??getCase(d.caseId).judgments.indexOf(patternById(d.clinical?.pattern??'')?.name??''),correct,route:d.route,formula:d.formula,formulaName:d.route==='formula'?prescriptionName(d.formula,d.recipe):undefined,recipe:treatmentRecipe(d),targets:d.targets,shots:d.shots,income:quotedIncome,cost:recipeCost(treatmentRecipe(d)),xp,note:c.followup,care};
@@ -818,8 +861,17 @@ export function commitVisit(g:Game,route?:'observe',acceptMissingEvidence=false)
  const plan=n.careTimeline?buildCourse(v):undefined;
  if(v.simulation&&plan)v.simulation.symptoms=plan.goals.map(goal=>goal.label);
  const ineffective=isIneffectiveTreatment(v,plan?.outcome,plan?.root);
- const income=ineffective?Math.floor(quotedIncome/2):quotedIncome;
- const insight=ineffective?Math.floor(baseInsight/2):baseInsight;
+ const firstToday=!g.visits.some(item=>item.day===g.day);
+ const tidiedToday=g.transactions.includes('tidy-'+g.period);
+ const tidyFeeBonus=!ineffective&&firstToday&&tidiedToday&&g.facilities.includes('tea-bench-2')?6:0;
+ const assistantFeeBonus=!ineffective&&firstToday&&g.facilities.length>0&&g.assistant==='接待'?4:0;
+ const tidyInsightBonus=!ineffective&&firstToday&&tidiedToday?(g.facilities.includes('tea-bench-2')?2:1):0;
+ const assistantInsightBonus=!ineffective&&g.assistant==='病案整理'?1:0;
+ const facilityInsight=!ineffective?facilityInsightBonus(g.facilities):0;
+ const plaqueDiscountVirtue=g.facilities.includes('plaque-1')&&(care.fee.choice==='half'||care.fee.choice==='waived')?1:0;
+ const plaqueMasterVirtue=!ineffective&&g.facilities.includes('plaque-2')?1:0;
+ const income=(ineffective?Math.floor(quotedIncome/2):quotedIncome)+tidyFeeBonus+assistantFeeBonus;
+ const insight=(ineffective?Math.floor(baseInsight/2):baseInsight)+facilityInsight+tidyInsightBonus+assistantInsightBonus;
  if(ineffective)v.ineffectiveSettlement={feeBefore:quotedIncome,insightBefore:baseInsight};
  v.income=income;
  care.fee.paid=income;
@@ -829,15 +881,19 @@ export function commitVisit(g:Game,route?:'observe',acceptMissingEvidence=false)
  if(needle)n.stock.needle-=d.targets.length;
  addTransaction(n,d.id,'接诊 · '+c.name+(care.fee.choice==='standard'?'':' · '+feeLabel(care.fee.choice)),income,'诊金',d.id);
  n.xp+=xp;
+ const needleClear=v.simulation?.kind==='needle'&&v.simulation.needleTier==='clear';
  if(n.learning){const beforeVirtue=n.learning.virtue;
   if(insight)learningChange(n,{id:'insight:'+d.id,currency:'insight',amount:insight,title:'接诊感悟 · '+c.name,source:'visit',ref:d.id});
   if(g.learning&&followupRecord?.verified&&followupRecord.expected==='improved'&&(!n.careTimeline||RECOVERY_ROOTS.includes(followupRecord.rootCaseId)))learningChange(n,{id:'recovery:'+followupRecord.rootCaseId,currency:'virtue',amount:3,title:'复诊目标好转 · '+c.name,source:'followup',ref:d.id});
+  if(needleClear)learningChange(n,{id:'recovery:'+(clinical?.revisit?.rootCaseId??d.caseId),currency:'virtue',amount:3,title:'经络通畅 · '+c.name,source:'followup',ref:d.id});
   if(observationClosed)learningChange(n,{id:'observation-closure:'+d.id,currency:'virtue',amount:1,title:'克制用药 · '+c.name,source:'followup',ref:d.id});
   if(virtueBonus)learningChange(n,{id:'growth-virtue:'+d.id,currency:'virtue',amount:virtueBonus,title:'医术加成 · '+c.name,source:'visit',ref:d.id});
+  if(plaqueDiscountVirtue)learningChange(n,{id:'plaque-discount-virtue:'+d.id,currency:'virtue',amount:plaqueDiscountVirtue,title:'杏林仁心 · 惠民减免',source:'visit',ref:d.id});
+  if(plaqueMasterVirtue)learningChange(n,{id:'plaque-master-virtue:'+d.id,currency:'virtue',amount:plaqueMasterVirtue,title:'仁心济世 · 街坊口碑',source:'visit',ref:d.id});
   v.rewards={insight,virtue:n.learning.virtue-beforeVirtue,experience:xp};
  }
  if(n.careTimeline){if(plan){if(n.singleVisitResults){plan.processed=true;const before=n.learning?.virtue??0;if(plan.outcome==='recovered')learningChange(n,{id:'recovery:'+plan.root,currency:'virtue',amount:3,title:'本例研习目标达成 · '+c.name,source:'followup',ref:v.id});if(v.rewards)v.rewards.virtue+=(n.learning?.virtue??0)-before;}n.careTimeline.courses.push(plan);}const a=n.careTimeline.appointments.find(a=>a.caseId===v.caseId&&a.visitId===d.previousVisitId);if(a)a.status='completed';}
- n.visits.push(v);if(n.parkedDrafts)delete n.parkedDrafts[d.caseId];n.lastVisitId=d.id;n.selectedRecord=d.id;n.draft=null;n.route='settlement';n.revision++;
+ n.visits.push(v);if(n.trialMakeupCase===d.caseId)delete n.trialMakeupCase;if(n.parkedDrafts)delete n.parkedDrafts[d.caseId];n.lastVisitId=d.id;n.selectedRecord=d.id;n.draft=null;n.route='settlement';n.revision++;
  const opened=openClinicalStage(g,n);
  if(opened)v.unlockedClinicalStage=opened;
  if(!trialComplete(g)&&trialComplete(n))n.trialReviewPromptDay=TRIAL_LAST_DAY;
@@ -852,7 +908,8 @@ export function unlockReading(g:Game,bookId:string,index:number):Game{
  const id=b.id+'-'+index;learningChange(n,{id:'read-cost:'+id,currency:'insight',amount:-readInsightCost(index),title:'研读 '+b.short+' · '+b.units[index].title,source:'reading',ref:id});n.learning!.paidUnits.push(id);return n;
 }
 export function shouldRemindStudy(g:Game):boolean{
- if(g.route!=='closeDay'||g.studyReminderResolvedDay===g.day||!g.visits.some(visit=>visit.day===g.day))return false;
+ if(g.route!=='closeDay'||g.studyReminderResolvedDay===g.day)return false;
+ if(!g.visits.some(visit=>visit.day===g.day)&&!emptyClinicStudyPrompt(g))return false;
  return !g.learning?.entries.some(entry=>entry.day===g.day&&entry.source==='reading'&&
   entry.currency==='experience'&&entry.id==='read-xp:'+entry.ref&&g.readUnits.includes(entry.ref));
 }
@@ -941,32 +998,84 @@ export function finishDream(g:Game):Game {
 export function prescriptionShortage(g:Game){
  if(g.draft?.route!=='formula')return {items:[] as {id:HerbId;grams:number;cost:number}[],cost:0};
  const items=HERB_IDS.map(id=>({id,grams:Math.max(0,g.draft!.recipe[id]-g.stock[id])}))
-  .filter(item=>item.grams>0).map(item=>({...item,cost:purchaseCost(item.id,item.grams)}));
+  .filter(item=>item.grams>0).map(item=>({...item,cost:purchaseCost(item.id,item.grams,g)}));
  return {items,cost:items.reduce((sum,item)=>sum+item.cost,0)};
 }
 export function buyPrescriptionShortage(g:Game,id:string):Game{
  if(g.transactions.includes(id))return g;
  if(g.draft?.route!=='formula')throw new Error('请先选好本次方药与克数。');
  const plan=prescriptionShortage(g);if(!plan.items.length)return g;
+ const reserve=dailyOperatingCharge(g);
  if(g.cash<plan.cost)throw new Error('可用资金不足，还差'+(plan.cost-g.cash)+'文。');
- if(availableCases(g).length===0&&g.cash-plan.cost<DAILY_OPERATING_COST)throw new Error('请保留今日4文开销，明日可继续采购。');
+ if(availableCases(g).length===0&&g.cash-plan.cost<reserve)throw new Error(`请保留今日${reserve}文开销，明日可继续采购。`);
  const n=copy(g);
  addTransaction(n,id,'补齐 '+prescriptionName(g.draft.formula,g.draft.recipe)+' · '+plan.items.map(item=>getMaterial(item.id).name+' '+item.grams+'g').join('、'),-plan.cost,'采购');
  for(const item of plan.items)n.stock[item.id]+=item.grams;
+ return n;
+}
+const COMMON_RESTOCK_TARGETS:readonly {id:MaterialId;min:number}[]=[
+ {id:'renshen',min:20},{id:'baizhu',min:20},{id:'fuling',min:20},{id:'zhigancao',min:20},
+ {id:'baishao',min:20},{id:'danggui',min:20},{id:'chenpi',min:20},{id:'guizhi',min:20},
+ {id:'shengjiang',min:20},{id:'dazao',min:20},{id:'needle',min:4},
+];
+export function commonRestockPlan(g:Game){
+ const items=COMMON_RESTOCK_TARGETS
+  .filter(t=>ACUPUNCTURE_ENABLED||t.id!=='needle')
+  .map(t=>({id:t.id,qty:Math.max(0,t.min-(g.stock[t.id]??0))}))
+  .filter(item=>item.qty>0)
+  .map(item=>({...item,cost:purchaseCost(item.id,item.qty,g)}));
+ return {items,cost:items.reduce((sum,item)=>sum+item.cost,0)};
+}
+export function hasLowCommonStock(g:Game):boolean{
+ return COMMON_RESTOCK_TARGETS.some(t=>(ACUPUNCTURE_ENABLED||t.id!=='needle')&&(g.stock[t.id]??0)<Math.ceil(t.min/2));
+}
+export function restockCommonMaterials(g:Game,id:string):Game{
+ if(g.transactions.includes(id))return g;
+ if(!g.facilities.includes('herb-cabinet-2'))throw new Error('升级「樟木防潮药柜」后可使用一键补齐常用料。');
+ const plan=commonRestockPlan(g);
+ if(!plan.items.length)return g;
+ const reserve=dailyOperatingCharge(g);
+ if(g.cash<plan.cost)throw new Error('可用资金不足，还差'+(plan.cost-g.cash)+'文。');
+ if(availableCases(g).length===0&&g.cash-plan.cost<reserve)throw new Error(`请保留今日${reserve}文开销，明日再补仓。`);
+ const n=copy(g);
+ addTransaction(n,id,'樟木药柜一键补仓（'+plan.items.length+'味）',-plan.cost,'采购');
+ for(const item of plan.items)n.stock[item.id]+=item.qty;
  return n;
 }
 export function buyStock(g:Game,key:MaterialId,qty:number,id:string):Game{
  if(g.transactions.includes(id))return g;
  const m=MATERIALS.find(m=>m.id===key);if(!m)throw new Error('药材不在当前药柜目录中。');
  if(!Number.isSafeInteger(qty)||qty<1||qty>(key==='needle'?20:2000))throw new Error(key==='needle'?'采购数量为1到20份。':'采购重量为1到2000的整数克。');
- const cost=purchaseCost(key,qty);if(g.cash<cost)throw new Error('可用资金不足，还差'+(cost-g.cash)+'文。');
- if(availableCases(g).length===0&&g.cash-cost<DAILY_OPERATING_COST)throw new Error('请保留今日4文开销，明日可继续采购。');
+ const cost=purchaseCost(key,qty,g);if(g.cash<cost)throw new Error('可用资金不足，还差'+(cost-g.cash)+'文。');
+ const reserve=dailyOperatingCharge(g);
+ if(availableCases(g).length===0&&g.cash-cost<reserve)throw new Error(`请保留今日${reserve}文开销，明日可继续采购。`);
  const n=copy(g);addTransaction(n,id,'采购 · '+m.name+' '+qty+m.unit,-cost,'采购');n.stock[key]+=qty;return n;
 }
-export function buyFacility(g:Game,id:string):Game{if(g.facilities.includes(id))return g;if(g.cash<60)throw new Error('还差'+(60-g.cash)+'文。');if(availableCases(g).length===0&&g.cash-60<DAILY_OPERATING_COST)throw new Error('请先保留今日4文开销，再改善医馆。');const n=copy(g);addTransaction(n,'facility-'+id,'病案柜改善',-60,'改善');n.facilities.push(id);return n;}
+export function buyFacility(g:Game,id:string):Game{
+ if(g.facilities.includes(id))return g;
+ const def=facilityDef(id);
+ if(!def)throw new Error('未找到这项医馆改善。');
+ const req=facilityRequirement(g,id,level(g),cumulativeVirtue(g));
+ if(req)throw new Error(req);
+ if(g.cash<def.price)throw new Error('还差'+(def.price-g.cash)+'文。');
+ const nextFee=clinicBrand([...g.facilities,def.id]).operatingCost;
+ if(availableCases(g).length===0&&g.cash-def.price<nextFee)throw new Error(`请先保留今日${nextFee}文开销，再改善医馆。`);
+ const n=copy(g);
+ addTransaction(n,'facility-'+def.id,'改善 · '+def.name,-def.price,'改善');
+ n.facilities.push(def.id);
+ if(n.dailyQueue?.day===n.day){const current=n.dailyQueue;const ids=[...new Set([...current.ids,...availableCases(n).map(c=>c.id)])];n.dailyQueue={...current,ids,limit:authoredDayCap(n)};}
+ return n;
+}
 export function closePeriod(g:Game,expectedPeriod=g.period):Game{
  if(expectedPeriod!==g.period)return g;
- if(trialAtLastDay(g))return navigate(g,trialComplete(g)?'trialEnd':'queue');
+ if(trialAtLastDay(g)){
+  if(trialFinished(g))return navigate(g,'trialEnd');
+  // Explicit closure is separate from a completed visit. Keep uncompleted drafts and the same calendar day.
+  const n=copy(g);
+  if(n.draft)n.parkedDrafts={...n.parkedDrafts,[n.draft.caseId]:n.draft};
+  n.draft=null;n.practice='none';n.trialDayClosed=true;n.trialReviewPromptDay=TRIAL_LAST_DAY;n.route='trialEnd';n.revision++;
+  return n;
+ }
  if(g.careTimeline?.pendingAdvance){const n=copy(g),pending={...n.careTimeline!.pendingAdvance!};advanceCareSegment(n,Math.min(n.day+1,pending.targetDay));if(n.day<pending.targetDay)n.careTimeline!.pendingAdvance=pending;n.route='home';return n;}
  if(g.lastClosedPeriod===g.period)return g;const fee=dailyOperatingCharge(g);if(g.cash<fee)throw new Error('今日开销还差'+(fee-g.cash)+'文，先完成来访或提供基础沟通。');
  const n=copy(g);addTransaction(n,'period-'+g.period,fee?'每日营业开销':'余额不足 · 本期免营业费',fee?-fee:0,'营业');n.lastClosedPeriod=g.period;n.period++;advanceCareSegment(n,g.day+1);n.route='home';return n;
@@ -974,6 +1083,7 @@ export function closePeriod(g:Game,expectedPeriod=g.period):Game{
 function validClinicalNeedleDraft(d:Draft){
  const rule=clinicalNeedleRule(d.caseId);
  return !!rule&&d.clinicalNeedleId===rule.id&&d.route==='needle'&&d.formula===''&&d.recipe?.needle===0
+  &&(d.needleTechnique===undefined||['bu','ping','xie'].includes(d.needleTechnique))
   &&Array.isArray(d.targets)&&d.targets.length<=rule.points.length&&new Set(d.targets).size===d.targets.length
   &&d.targets.every(id=>rule.options.some(point=>point.id===id))&&Array.isArray(d.shots)
   &&(!d.shots.length||clinicalNeedleTargetsReady(d)&&d.shots.length<=d.targets.length
@@ -996,7 +1106,7 @@ function validDailyQueue(q:unknown,g:Game):q is NonNullable<Game['dailyQueue']>{
  const x=q as NonNullable<Game['dailyQueue']>;
  const known=(id:string)=>!!storyCase(id)||!!clinicalCase(id)||CASES.some(c=>c.id===id)||/^routine-[1-9][0-9]*$/.test(id)||g.draft?.caseId===id||!!g.parkedDrafts?.[id]||!!g.careTimeline?.appointments?.some(a=>a.caseId===id)||!!g.visits?.some(v=>v.caseId===id);
  return !!x&&Number.isSafeInteger(x.day)&&x.day>=1&&Number.isSafeInteger(g.day)&&x.day<=g.day&&
-  (x.limit===undefined||x.limit===1||x.limit===2)&&Array.isArray(x.ids)&&x.ids.length<=100&&new Set(x.ids).size===x.ids.length&&x.ids.every(id=>typeof id==='string'&&id.length>0&&id.length<=200&&known(id));
+  (x.limit===undefined||Number.isSafeInteger(x.limit)&&x.limit!>=0&&x.limit!<=4)&&Array.isArray(x.ids)&&x.ids.length<=100&&new Set(x.ids).size===x.ids.length&&x.ids.every(id=>typeof id==='string'&&id.length>0&&id.length<=200&&known(id));
 }
 function validIneffectiveSettlement(v:Visit){
  const original=v.ineffectiveSettlement;
@@ -1019,7 +1129,9 @@ export function validateSave(value:unknown):value is Game{
  const g=value as Game,d=g.draft;
  if(g.trialFeedback!==undefined&&(typeof g.trialFeedback!=='string'||g.trialFeedback.length>500||!Array.isArray(g.visits)||!completedLegacyTrial(g)))return false;
  if(g.trialPromptShown!==undefined&&(g.trialPromptShown!==true||!Array.isArray(g.visits)||!completedLegacyTrial(g)))return false;
- if(g.trialReviewPromptDay!==undefined&&(g.trialReviewPromptDay!==TRIAL_LAST_DAY||!Array.isArray(g.visits)||!trialComplete(g)))return false;
+ if(g.trialDayClosed!==undefined&&(g.trialDayClosed!==true||!trialAtLastDay(g)))return false;
+ if(g.trialMakeupCase!==undefined&&(!g.trialDayClosed||!trialIds.includes(g.trialMakeupCase)||completedCase(g,g.trialMakeupCase)))return false;
+ if(g.trialReviewPromptDay!==undefined&&(g.trialReviewPromptDay!==TRIAL_LAST_DAY||!Array.isArray(g.visits)||!trialFinished(g)))return false;
  const storyDraft=d&&storyCase(d.caseId);
  if(d?.storyProgress!==undefined){
   if(!storyDraft||!validStoryProgress(storyDraft,d.storyProgress))return false;
@@ -1049,7 +1161,7 @@ export function validateSave(value:unknown):value is Game{
  if(Array.isArray(g.visits)&&g.visits.some(v=>!validStoredInquiry(v,true,true)))return false;
  if(d?.clinicalNeedleId!==undefined&&!validClinicalNeedleDraft(d))return false;
  if(d&&(!Number.isSafeInteger(d.pulseHits)||d.pulseHits<0||d.pulseHits>9||!Number.isFinite(d.pulseElapsed)||d.pulseElapsed<0||d.pulseElapsed>9||d.pulseSampleIds!==undefined&&(!Array.isArray(d.pulseSampleIds)||d.pulseSampleIds.length>9||new Set(d.pulseSampleIds).size!==d.pulseSampleIds.length||!d.pulseSampleIds.every(id=>Number.isSafeInteger(id)&&id>=0&&id<9))))return false;
- if(!Number.isSafeInteger(g.revision)||g.revision<0||!Number.isSafeInteger(g.period)||g.period<1||!Number.isSafeInteger(g.lastClosedPeriod)||g.lastClosedPeriod<0||!g.settings||![100,115,130].includes(g.settings.largeText)||!['sound','pulseAssist','needleAssist','reduceMotion'].every(k=>typeof g.settings[k as keyof Game['settings']]==='boolean'))return false;
+ if(!Number.isSafeInteger(g.revision)||g.revision<0||!Number.isSafeInteger(g.period)||g.period<1||!Number.isSafeInteger(g.lastClosedPeriod)||g.lastClosedPeriod<0||!g.settings||![100,115,130].includes(g.settings.largeText)||!['sound','music','sfx','pulseAssist','needleAssist','reduceMotion'].every(k=>typeof g.settings[k as keyof Game['settings']]==='boolean'))return false;
  if(g.learning!==undefined&&!validLearning(g.learning))return false;
  if(g.careTimeline!==undefined&&(!Array.isArray(g.visits)||!validCareTimeline(g.careTimeline,g)))return false;
  if(Array.isArray(g.visits)&&g.visits.some(v=>v.settlementReport!==undefined&&!validDiagnosisScore(v.settlementReport)))return false;
@@ -1077,7 +1189,18 @@ export function validateSave(value:unknown):value is Game{
  const quantities=(r:unknown)=>!!r&&typeof r==='object'&&MATERIALS.every(m=>{const n=(r as Record<string,unknown>)[m.id];return typeof n==='number'&&Number.isSafeInteger(n)&&n>=0;});
  return g.version===1&&g.inventoryVersion===2&&Number.isSafeInteger(g.cash)&&g.cash>=0&&Number.isSafeInteger(g.xp)&&g.xp>=0&&Number.isSafeInteger(g.day)&&g.day>0&&g.route in ROUTE_TITLES&&quantities(g.stock)&&Array.isArray(g.visits)&&Array.isArray(g.transactions)&&Array.isArray(g.books)&&Array.isArray(g.nodes)&&Array.isArray(g.ledger)&&Array.isArray(g.lessons)&&Array.isArray(g.readUnits)&&Array.isArray(g.allocations)&&!!g.settings&&!!g.masterUses&&typeof g.masterUses==='object'&&typeof g.selectedBook==='string'&&(!d||(typeof d.id==='string'&&Array.isArray(d.clues)&&Array.isArray(d.shots)&&quantities(d.recipe)&&(d.feeChoice===undefined||['standard','half','waived'].includes(d.feeChoice))&&(d.careConversations===undefined||(Array.isArray(d.careConversations)&&d.careConversations.every(c=>CARE_ACTIONS.some(a=>a.id===c.id)&&typeof c.doctor==='string'&&typeof c.patient==='string'&&typeof c.title==='string')))));
 }
-export const SAVE_KEY='qa-unified-test71-20261121:qinghe-clinic-v1',BACKUP_KEY=SAVE_KEY+'-backup';
+/**
+ * Permanent clinic save identity. Never derive this from a build number or
+ * channel: the same key must keep working across releases and hosts.
+ */
+export const SAVE_KEY='qinghe-clinic-v1',BACKUP_KEY=SAVE_KEY+'-backup';
+/**
+ * Temporary 0.2.0-test.71 – test.85 namespace. These keys are migration
+ * sources only: the game copies them into SAVE_KEY/BACKUP_KEY when the
+ * permanent key is empty, verifies the copy by reading it back, and keeps the
+ * temporary originals untouched as a read-only recovery source.
+ */
+export const LEGACY_SAVE_KEY=LEGACY_KEY_PREFIX+SAVE_KEY,LEGACY_BACKUP_KEY=LEGACY_KEY_PREFIX+BACKUP_KEY;
 // One-time adjustment for clinics created under the former 60-wen opening balance.
 export function grantOpeningSupport(g:Game):Game{
  const id='opening-support-20261030';
@@ -1113,6 +1236,14 @@ export function restoreSave(raw:string|null):Game|null{
   // A corrupt derived queue must not make an otherwise valid patient save unreadable.
   if(parsed?.dailyQueue!==undefined&&!validDailyQueue(parsed.dailyQueue,parsed))delete parsed.dailyQueue;
   if(parsed?.studyReminderResolvedDay!==undefined&&!validStudyReminderDay(parsed.studyReminderResolvedDay,parsed.day))delete parsed.studyReminderResolvedDay;
+  // Older saves only carried one combined sound switch. Open both new channels and keep the
+  // legacy boolean in sync so a clinic last played without background music gets the new score
+  // (and can still mute it from settings at any time).
+  if(parsed?.settings&&typeof parsed.settings==='object'){
+   if(typeof parsed.settings.music!=='boolean')parsed.settings.music=true;
+   if(typeof parsed.settings.sfx!=='boolean')parsed.settings.sfx=true;
+   parsed.settings.sound=parsed.settings.music||parsed.settings.sfx;
+  }
   if(!validateSave(parsed))return null;const g=parsed as Game;
   // Old unfinished visits survive; old automatic +5 appointments become unbooked.
   g.careTimeline??=newCareTimeline();
@@ -1147,9 +1278,8 @@ export function restoreSave(raw:string|null):Game|null{
    advanceCareSegment(g,LEGACY_TRIAL_LAST_DAY+1);
    delete g.dailyQueue;
    if(['trialEnd','settlement','closeDay','queue'].includes(g.route))g.route='home';
-  }else if(g.route==='trialEnd'&&!trialComplete(g))g.route='home';
-  if(trialComplete(g)&&['home','queue','closeDay'].includes(g.route))g.route='trialEnd';
-  else if(trialAtLastDay(g)&&g.route==='closeDay')g.route='queue';
+  }else if(g.route==='trialEnd'&&!trialFinished(g))g.route='home';
+  if(trialFinished(g)&&!g.trialMakeupCase&&['home','queue','closeDay'].includes(g.route))g.route='trialEnd';
   if(['careDiary','patientMail'].includes(g.route))g.route='records';
   if(g.route==='upgrade')g.route='ledger';
   if(g.singleVisitResults)Object.assign(g,useSingleVisitResults(g));
@@ -1221,9 +1351,51 @@ export function archiveLocalSave(storage:SaveStorageLike,raw:string):string{
   throw err;
  }
 }
+function copyLegacySaveKeyIfEmpty(storage:SaveStorageLike,permanentKey:string,temporaryKey:string):'migrated'|'present'|'missing'|'invalid'{
+ if(storage.getItem(permanentKey)!==null)return 'present';
+ const temporaryRaw=storage.getItem(temporaryKey);
+ if(temporaryRaw===null)return 'missing';
+ if(!restoreSave(temporaryRaw))return 'invalid';
+ storage.setItem(permanentKey,temporaryRaw);
+ if(storage.getItem(permanentKey)!==temporaryRaw)throw new Error('存储未能读回核实，请导出当前进度后重试。');
+ return 'migrated';
+}
+export type SaveKeyMigration={migrated:string[];failed:string[]};
+/**
+ * One-way, copy-only migration from the temporary QA save keys. Runs only
+ * while the permanent key is empty; an existing permanent save is never
+ * replaced, and the temporary bytes stay on disk.
+ */
+export function migrateLocalSaveKeys(storage:SaveStorageLike):SaveKeyMigration{
+ const report:SaveKeyMigration={migrated:[],failed:[]};
+ try{
+  if(copyLegacySaveKeyIfEmpty(storage,SAVE_KEY,LEGACY_SAVE_KEY)==='migrated')report.migrated.push(SAVE_KEY);
+ }catch{report.failed.push(SAVE_KEY);}
+ try{
+  if(copyLegacySaveKeyIfEmpty(storage,BACKUP_KEY,LEGACY_BACKUP_KEY)==='migrated')report.migrated.push(BACKUP_KEY);
+ }catch{report.failed.push(BACKUP_KEY);}
+ return report;
+}
+/** Read the permanent save, falling back to the untouched temporary original. */
+export function readLocalSaveRaw(storage:Pick<Storage,'getItem'>):string|null{
+ try{migrateLocalSaveKeys(storage as SaveStorageLike);}catch{}
+ try{
+  const permanent=storage.getItem(SAVE_KEY);
+  return permanent!==null?permanent:storage.getItem(LEGACY_SAVE_KEY);
+ }catch{return null;}
+}
+/** Read the permanent backup, falling back to the untouched temporary original. */
+export function readLocalBackupRaw(storage:Pick<Storage,'getItem'>):string|null{
+ try{migrateLocalSaveKeys(storage as SaveStorageLike);}catch{}
+ try{
+  const permanent=storage.getItem(BACKUP_KEY);
+  return permanent!==null?permanent:storage.getItem(LEGACY_BACKUP_KEY);
+ }catch{return null;}
+}
 export function saveGame(storage:SaveStorageLike,g:Game,expectedRaw?:string|null){
  if(!validateSave(g))throw new Error('存档校验未通过，旧存档保留。');
- const previous=storage.getItem(SAVE_KEY);
+ try{migrateLocalSaveKeys(storage);}catch{/* keep temporary original as read-only fallback below */}
+ const previous=readLocalSaveRaw(storage);
  if(expectedRaw!==undefined&&previous!==expectedRaw)throw new Error('另一页面已更新医馆。为保留双方进度，本页暂停写入；请先导出当前操作，再重新打开游戏。');
  const previousValid=!!previous&&!!restoreSave(previous);
  let previousRevision=0;

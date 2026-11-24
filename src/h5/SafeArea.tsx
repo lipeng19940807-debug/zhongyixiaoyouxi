@@ -1,12 +1,12 @@
 import {createContext,useContext,useLayoutEffect,useRef,useState,type PropsWithChildren} from 'react';
-import {DEFAULT_SAFETY,SAFETY_PREF_KEY,safeAreaLayout,safetyPreferences,type SafetyMetrics,type SafetyPreferences,type NativeWindow} from './safe-area-policy';
+import {DEFAULT_SAFETY,SAFETY_PREF_KEY,safeAreaLayout,safetyPreferences,readSafetyPreferenceRaw,type SafetyMetrics,type SafetyPreferences,type NativeWindow} from './safe-area-policy';
 import '../safe-area.css';
 type Value={preferences:SafetyPreferences;setPreferences:(p:SafetyPreferences)=>void;remembered:boolean;layout:ReturnType<typeof safeAreaLayout>|null};
 const Context=createContext<Value>({preferences:DEFAULT_SAFETY,setPreferences:()=>{},remembered:true,layout:null});
 export const useScreenSafety=()=>useContext(Context);
 /** Only the isolated DEV fixtures provide metrics; production reads actual CSS/native capabilities. */
 export function SafeAreaProvider({children,metrics}:{children:React.ReactNode;metrics?:SafetyMetrics}){
- const [preferences,setPreferencesState]=useState(()=>{if(metrics)return DEFAULT_SAFETY;try{return safetyPreferences(JSON.parse(localStorage.getItem(SAFETY_PREF_KEY)??'null'));}catch{return DEFAULT_SAFETY;}}),[remembered,setRemembered]=useState(true),[layout,setLayout]=useState<ReturnType<typeof safeAreaLayout>|null>(null),prefs=useRef(preferences);prefs.current=preferences;
+ const [preferences,setPreferencesState]=useState(()=>{if(metrics)return DEFAULT_SAFETY;try{return safetyPreferences(JSON.parse(readSafetyPreferenceRaw(localStorage)??'null'));}catch{return DEFAULT_SAFETY;}}),[remembered,setRemembered]=useState(true),[layout,setLayout]=useState<ReturnType<typeof safeAreaLayout>|null>(null),prefs=useRef(preferences);prefs.current=preferences;
  const setPreferences=(p:SafetyPreferences)=>{const next=safetyPreferences(p);setPreferencesState(next);if(!metrics)try{localStorage.setItem(SAFETY_PREF_KEY,JSON.stringify(next));setRemembered(localStorage.getItem(SAFETY_PREF_KEY)===JSON.stringify(next));}catch{setRemembered(false);}};
  useLayoutEffect(()=>{
   const probe=document.createElement('div');probe.setAttribute('aria-hidden','true');probe.style.cssText='position:fixed;visibility:hidden;pointer-events:none;inset:0 auto auto 0;width:0;height:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px)';document.body.append(probe);

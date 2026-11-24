@@ -40,3 +40,6 @@
 @keyframes dream-gate-shade{0%{background-color:#10232366}75%,100%{background-color:#e2c987bf}}
 @media(prefers-reduced-motion:reduce){.dream-gallery-transition,.dream-gallery-transition>span{animation:none}}
 @media(max-height:680px){.dream-gallery-stage{min-height:230px}.dream-gallery-label{padding-top:7px}.dream-gallery-paper{min-height:82px}.dream-gallery-header{padding-bottom:2px;min-height:50px}}
+
+.dream-gallery-bonus{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:0!important;padding-top:7px;border-top:1px solid #c9b17d;color:#6a4f2c!important;font-size:11px!important;line-height:1.45!important}
+.dream-gallery-bonus b{color:#8a5a22;font-weight:700}.dream-gallery-bonus small{font-size:10px;color:#5b6f5c;line-height:1.4}.dream-gallery-bonus[data-active="true"] b{color:#24574b}.dream-gallery-bonus[data-active="true"] b:before{content:'✓ '}

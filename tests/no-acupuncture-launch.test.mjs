@@ -6,11 +6,11 @@ import * as m from '../qa/test-build/model.js';
 import {AXES,clinicalCase} from '../qa/test-build/clinical.js';
 import {firstVisitLesson} from '../qa/test-build/first-visit-lesson.js';
 
-test('首次上线总开关关闭针灸，并从出场队列下线10位纯针灸病例',()=>{
- assert.equal(ACUPUNCTURE_ENABLED,false);
- assert.equal(m.ACTIVE_STORY_CASES.length,18);
- assert.equal(m.TRIAL_PATIENT_COUNT,25);
- assert.ok(m.ACTIVE_STORY_CASES.every(c=>!m.isNeedleOnlyCase(c.id)));
+test('v0.3.0 针药并举：总开关开启，35位来访者含10位纯针灸病例',()=>{
+ assert.equal(ACUPUNCTURE_ENABLED,true);
+ assert.equal(m.ACTIVE_STORY_CASES.length,28);
+ assert.equal(m.TRIAL_PATIENT_COUNT,35);
+ assert.equal(m.ACTIVE_STORY_CASES.filter(c=>m.isNeedleOnlyCase(c.id)).length,10);
  for(const id of ['story-lu-qian','story-bai-weiyang','story-wen-ling']){
   assert.equal(m.isNeedleOnlyCase(id),true);
  }

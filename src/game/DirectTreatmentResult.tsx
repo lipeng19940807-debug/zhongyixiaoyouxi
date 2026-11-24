@@ -38,7 +38,7 @@ export default function DirectTreatmentResult({game,visit,nextLabel,onRecord,onN
     <div className="direct-result-outcome"><span>{result.label}</span><p>{result.result}</p></div>
     {trialComplete(game)&&visit.id===game.lastVisitId&&<p className="direct-result-evidence" data-testid="trial-end-receipt">第{TRIAL_LAST_DAY}日 · 试玩已结束。所有来访记录已保留，可继续回看。</p>}
     {result.evidence&&<p className="direct-result-evidence">{result.tone==='pending'?<MagnifyingGlass size={19}/>:<CheckCircle size={19} weight="fill"/>}{result.evidence}</p>}
-    <p className="direct-result-evidence" data-testid="instant-result-notice">{story?(story.urgent?'本案只记录求援与交接，不推定患者结果。':'本次记录已保存。没有确认的方面仍保留为未知。') :DIRECT_RESULT_NOTICE}</p>
+    <p className="direct-result-evidence" data-testid="instant-result-notice">{story?(story.urgent?'本案只记录求援与交接，不推定患者结果。':'本次记录已保存。没有确认的方面仍保留为未知。'):visit.clinicalReport?.needle?'本次已结案，无需等待游戏日或再次复诊。针灸定性反馈仅为教学脚本推演，不代表现实疗效，也不是现实针刺指导。':DIRECT_RESULT_NOTICE}</p>
     {reasoning&&<section className="settlement-reasoning" data-testid="settlement-reasoning" data-evidence-tone={reasoning.evidence.tone}>
      <h3>这次为什么是这个结果</h3>
      <div className="settlement-reasoning-row">
@@ -59,7 +59,7 @@ export default function DirectTreatmentResult({game,visit,nextLabel,onRecord,onN
     {feedback.length>0&&!reasoning&&<div data-testid="instant-result-feedback"><h3>这次哪里需要改进</h3><ul>{feedback.map(item=><li key={item}>{item}</li>)}</ul></div>}
     <p className="direct-result-reaction"><b>{story?story.urgent?'交接记录':'本次处理':'患者反应'}</b><span>{result.reaction}</span></p>
     <dl className="direct-result-rewards" data-virtue={amounts.virtue!==0} aria-label="本次已入账">
-     <div><dt>诊金</dt><dd>{amounts.incomeLabel}</dd>{amounts.incomeBefore!==undefined&&<small className="growth-reward-receipt">原约定 {amounts.incomeBefore} 文</small>}{!!visit.growthBonus?.fee&&<small className="growth-reward-receipt">医术加成 +{visit.growthBonus.fee} 文</small>}</div>
+     <div><dt>诊金</dt><dd>{amounts.incomeLabel}</dd>{amounts.incomeBefore!==undefined&&<small className="growth-reward-receipt">原约定 {amounts.incomeBefore} 文</small>}{!visit.ineffectiveSettlement&&!!visit.growthBonus?.fee&&<small className="growth-reward-receipt">医术加成 +{visit.growthBonus.fee} 文</small>}</div>
      <div><dt>感悟</dt><dd>{amounts.insight>0?amounts.insightLabel:'本次未新增'}</dd>{amounts.insightBefore!==undefined&&<small className="growth-reward-receipt">原可得 {amounts.insightBefore}</small>}</div>
      {amounts.virtue!==0&&<div><dt>医德</dt><dd>{amounts.virtueLabel}</dd>{!!visit.growthBonus?.virtue&&<small className="growth-reward-receipt">有据处置 +{visit.growthBonus.virtue}</small>}</div>}
     </dl>

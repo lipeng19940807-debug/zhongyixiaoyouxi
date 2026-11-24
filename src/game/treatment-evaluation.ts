@@ -1,5 +1,5 @@
 import {effectiveClues,diagnosticEvidence,differentialOptions,type DiagnosticRun} from './diagnostic-play.js';
-import {AXES,assessClinical,clinicalCase,clinicalNeedleRule,patternById,type FormulaRule,type ClinicalDecision} from './clinical.js';
+import {AXES,assessClinical,clinicalCase,clinicalNeedleRule,expectedNeedleTechnique,patternById,type FormulaRule,type ClinicalDecision} from './clinical.js';
 import {FORMULAS,HERB_IDS,type Clue,type HerbId,type Stock} from './content.js';
 import type {Draft,Visit} from './model.js';
 import {planTargets,planQuestions} from './three-patient-plan.js';
@@ -137,8 +137,11 @@ export function scoreDiagnosis(v:Visit,lockedDiagnosis=false):DiagnosisScore|und
   const expected=clinicalNeedleRule(c.id)?.points;
   const picked=r.needle?.points;
   const matches=expected&&picked?expected.filter(id=>picked.some(point=>point.id===id)).length:0;
-  disposition=expected?.length?30*matches/expected.length:0;
-  reason=expected?.length&&picked?`选穴对应 ${matches}/${expected.length} · ${scorePoints(disposition)}/30；点击时机另列`:'尚未保存可核对的选穴记录';
+  const technique=r.needle?.technique,techName=technique==='bu'?'补法':technique==='xie'?'泻法':technique==='ping'?'平法':undefined;
+  const techOk=!!technique&&technique===expectedNeedleTechnique(c.id);
+  const selection=expected?.length?24*matches/expected.length:0;
+  disposition=selection+(techOk?6:0);
+  reason=expected?.length&&picked?`选穴对应 ${matches}/${expected.length} · ${scorePoints(selection)}/24；${techName?`手法${techName}${techOk?' · 与本例虚实相合':' · 与本例虚实不合'}`:'旧记录未记录手法'} · ${techOk?6:0}/6`:'尚未保存可核对的选穴记录';
  }else if(v.route==='observe'){
   title='观察安排';
   const archived=!!v.followupRecord?.observationClosed;

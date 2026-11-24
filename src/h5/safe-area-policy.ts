@@ -1,12 +1,42 @@
 export type Insets={top:number;right:number;bottom:number;left:number};
 export type SafetyMode='auto'|'notch'|'island'|'plain';
 export type SafetyPreferences={mode:SafetyMode;platform:'auto'|'on'|'off'};
-export const SAFETY_PREF_KEY='qa-unified-test71-20261121:qinghe-clinic-display-v1';
+/** Permanent device-local preference. Not part of the clinic save or its export. */
+export const SAFETY_PREF_KEY='qinghe-clinic-display-v1';
+/** Temporary QA namespace (0.2.0-test.71 – test.83): read-only migration source. */
+export const LEGACY_SAFETY_PREF_KEY='qa-unified-test71-20261121:'+SAFETY_PREF_KEY;
 export const DEFAULT_SAFETY:SafetyPreferences={mode:'auto',platform:'auto'};
 export type NativeWindow={screenWidth?:number;screenHeight?:number;windowWidth?:number;windowHeight?:number;screenTop?:number;safeArea?:{top:number;bottom:number;left:number;right:number}};
 export type SafetyMetrics={width:number;height:number;layoutHeight:number;offsetTop:number;scale:number;screenWidth:number;screenHeight:number;ios:boolean;embedded:boolean;tapHost:boolean;keyboard:boolean;css:Insets;native?:NativeWindow};
 const px=(n:unknown,max=120)=>typeof n==='number'&&Number.isFinite(n)?Math.max(0,Math.min(max,n)):0;
 export function safetyPreferences(value:unknown):SafetyPreferences{const p=value as SafetyPreferences;return {mode:p&&['auto','notch','island','plain'].includes(p.mode)?p.mode:'auto',platform:p&&['auto','on','off'].includes(p.platform)?p.platform:'auto'};}
+type PreferenceStorage={getItem(key:string):string|null;setItem(key:string,value:string):void};
+function looksLikePreference(raw:string):boolean{
+ try{const value:unknown=JSON.parse(raw);return !!value&&typeof value==='object'&&!Array.isArray(value);}catch{return false;}
+}
+/**
+ * Copy the temporary display preference into the permanent key when it is
+ * empty. The temporary bytes stay untouched and remain a read-only fallback.
+ */
+export function migrateSafetyPreference(storage:PreferenceStorage):'migrated'|'present'|'missing'|'invalid'|'failed'{
+ try{
+  if(storage.getItem(SAFETY_PREF_KEY)!==null)return 'present';
+  const temporary=storage.getItem(LEGACY_SAFETY_PREF_KEY);
+  if(temporary===null)return 'missing';
+  if(!looksLikePreference(temporary))return 'invalid';
+  storage.setItem(SAFETY_PREF_KEY,temporary);
+  if(storage.getItem(SAFETY_PREF_KEY)!==temporary)throw new Error('显示偏好迁移未能读回核实。');
+  return 'migrated';
+ }catch{return 'failed';}
+}
+/** Read the display preference with the temporary key as read-only fallback. */
+export function readSafetyPreferenceRaw(storage:PreferenceStorage):string|null{
+ migrateSafetyPreference(storage);
+ try{
+  const permanent=storage.getItem(SAFETY_PREF_KEY);
+  return permanent!==null?permanent:storage.getItem(LEGACY_SAFETY_PREF_KEY);
+ }catch{return null;}
+}
 /** All coordinates are CSS pixels. Native portrait rectangles are never reused for landscape. */
 export function safeAreaLayout(m:SafetyMetrics,p:SafetyPreferences){
  const portrait=m.width<=m.height,css={top:px(m.css.top),right:px(m.css.right),bottom:px(m.css.bottom),left:px(m.css.left)};

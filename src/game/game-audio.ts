@@ -55,7 +55,8 @@ type PlayingMusic = {source: AudioBufferSourceNode; gain: GainNode; track: Track
 
 class Soundscape {
   private graph?: SoundGraph;
-  private enabled = false;
+  private musicEnabled = false;
+  private sfxEnabled = false;
   private inPage = true;
   private track: Track | null = 'clinic';
   private playing?: PlayingMusic;
@@ -72,18 +73,17 @@ class Soundscape {
   private activeEffects = new Set<AudioBufferSourceNode>();
   private effectTimes = new Map<Effect, number>();
 
-  get isEnabled() { return this.enabled; }
+  get isEnabled() { return this.musicEnabled || this.sfxEnabled; }
 
-  configure(enabled: boolean, track: Track | null | undefined) {
+  configure(music: boolean, sfx: boolean, track: Track | null | undefined) {
     const trackChanged = track !== undefined && track !== this.track;
     if (track !== undefined) this.track = track;
-    this.enabled = enabled;
-    if (!enabled) {
-      this.stopMusic(true);
-      this.stopEffects();
-      return;
-    }
+    this.musicEnabled = music;
+    this.sfxEnabled = sfx;
+    if (!music) this.stopMusic(true);
+    if (!sfx) this.stopEffects();
     if (trackChanged) this.stopMusic(track === null);
+    if (!music && !sfx) return;
     this.refreshMusic();
   }
 
@@ -119,7 +119,7 @@ class Soundscape {
       this.voice = null;
       voice?.pause();
       this.mix(true);
-    } else if (this.enabled && this.graph) {
+    } else if ((this.musicEnabled || this.sfxEnabled) && this.graph) {
       this.unlock();
     }
   }
@@ -186,22 +186,27 @@ class Soundscape {
     return decoded;
   }
 
-  private canPlay() {
-    return this.enabled && this.inPage && !document.hidden && this.graph?.context.state === 'running';
+  private audioLive() {
+    return this.inPage && !document.hidden && this.graph?.context.state === 'running';
   }
 
+  private canPlayMusic() { return this.musicEnabled && this.audioLive(); }
+
+  private canPlaySfx() { return this.sfxEnabled && this.audioLive(); }
+
   private refreshMusic() {
-    if (!this.canPlay()) return;
-    if (!this.effectsWarmed) {
+    if (!this.audioLive()) return;
+    if (this.sfxEnabled && !this.effectsWarmed) {
       this.effectsWarmed = true;
       for (const cue of Object.keys(EFFECTS) as Effect[]) void this.pullEffect(cue).catch(() => {});
     }
+    if (!this.canPlayMusic()) return;
     const track = this.track;
     if (!track || this.playing?.track === track || this.musicRequest) return;
     const request = {};
     this.musicRequest = request;
     void this.pullMusic(track).then(buffer => {
-      if (this.musicRequest !== request || !this.canPlay() || this.track !== track) return;
+      if (this.musicRequest !== request || !this.canPlayMusic() || this.track !== track) return;
       const {context, music} = this.graph!;
       const start = Math.max(context.currentTime, this.musicStartsAfter);
       const source = context.createBufferSource();
@@ -256,13 +261,13 @@ class Soundscape {
   }
 
   play(cue: Effect) {
-    if (!this.canPlay()) return;
+    if (!this.canPlaySfx()) return;
     const at = performance.now();
     if (at - (this.effectTimes.get(cue) ?? -Infinity) < (cue === 'pulse-hit' ? 32 : 85)) return;
     this.effectTimes.set(cue, at);
     const generation = this.effectGeneration;
     void this.pullEffect(cue).then(buffer => {
-      if (!this.canPlay() || this.effectGeneration !== generation || performance.now() - at > 280) return;
+      if (!this.canPlaySfx() || this.effectGeneration !== generation || performance.now() - at > 280) return;
       const {context, effects} = this.graph!;
       const source = context.createBufferSource();
       const gain = context.createGain();
@@ -289,8 +294,8 @@ export function useGameAudio(game: Game, displayRoute = game.route) {
   const track = musicFor(game, displayRoute);
   const lastVisit = useRef({id: game.lastVisitId, count: game.visits.length});
   useLayoutEffect(() => {
-    soundscape.configure(game.settings.sound, track);
-  }, [game.settings.sound, track]);
+    soundscape.configure(game.settings.music, game.settings.sfx, track);
+  }, [game.settings.music, game.settings.sfx, track]);
   useEffect(() => {
     const activate = (event: Event) => {
       if (event.isTrusted && soundscape.isEnabled) soundscape.unlock();

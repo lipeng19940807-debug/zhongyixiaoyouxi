@@ -1,4 +1,4 @@
-import {clinicalCase,DIGEST_RECHECK_CASE,FOLLOWUP_GOALS,IMPROVED_GOALS,supportsFollowupObservation} from './clinical.js';
+import {clinicalCase,DIGEST_RECHECK_CASE,expectedNeedleTechnique,FOLLOWUP_GOALS,IMPROVED_GOALS,supportsFollowupObservation} from './clinical.js';
 import {effectiveClues} from './diagnostic-play.js';
 import {learningChange} from './learning.js';
 import type {Game,Visit} from './model.js';
@@ -125,13 +125,15 @@ export function coursePreview(g:Game,v:Visit){
  const simulatedCourse=v.simulation?.qualitative?v.simulation.outcome:undefined;
  const state=report?.needle?'needle':observation?'observation':v.route==='observe'?'observe':course?.outcome??simulatedCourse??'missing';
  const days=course?course.reviewDay-course.createdDay:null;
- const title=state==='needle'?(v.directResult?'针灸记录已保存':'等待复诊记录'):state==='observation'?'本次变化已核对，继续观察':state==='observe'?'暂缓用药，变化仍待观察':state==='recovered'?'预计本例目标可达成':state==='partial'?'有改善方向，尚不能判定恢复':state==='uncertain'?'当前方案尚不能判断好转':'本例尚无封存推演';
+ const needleTier=v.simulation?.kind==='needle'?v.simulation.needleTier:undefined;
+ const title=state==='needle'?(needleTier==='clear'?'经络通畅 · 本例目标达成':needleTier==='relaxed'?'局部松缓 · 有改善方向':needleTier==='limited'?'收效有限 · 本次处置偏离':v.directResult?'针灸记录已保存':'等待复诊记录'):state==='observation'?'本次变化已核对，继续观察':state==='observe'?'暂缓用药，变化仍待观察':state==='recovered'?'预计本例目标可达成':state==='partial'?'有改善方向，尚不能判定恢复':state==='uncertain'?'当前方案尚不能判断好转':'本例尚无封存推演';
  const explanation=v.simulation?.reason??(state==='needle'?'已收好本例选穴依据和模拟点击记录。下次再核对胃口、饭后感受和活动耐受的变化。':state==='observation'?'本次观察记录已归档。尚未到核对时点的目标，继续保留不确定性。':state==='observe'?'本次没有开具方药，不能把后续变化归因于药物。':state==='recovered'?'封存判断与本例方药规则匹配，进入预写的目标达成分支。这里只是游戏推演，不代表已经恢复。':state==='partial'?(report?.matched?'本例方案匹配，但已编写病程只支持继续核对，不承诺全部恢复。':'方剂或证候有部分对应，但依据、治法或克数仍有待核对，不承诺恢复。'):state==='uncertain'?'本次方案与资料尚未形成完整对应，已编写病程不能确认好转。':'旧案或本例没有保存病程模型，不补写恢复时间或结果。');
  const links=report?[
   {label:'本次依据',ok:v.simulation?.kind==='formula'?v.simulation.missing.length===0:report.evidence&&!report.missing.length,text:v.simulation?.version===2&&v.simulation.kind==='formula'?(v.simulation.missing.length?'四诊资料仍有缺项，已在综合评分中体现':'本次已采集资料保留在病案'):v.simulation?.kind==='formula'?v.simulation.reason:report.missing.length?'仍缺：'+(report.casePlan?report.missing:report.missing.map(id=>({pulse:'切脉记录',observe:'人物望诊',tongue:'舌象记录',digest:'饭后追问'} as Record<string,string>)[id]??'问诊资料')).join('、'):report.evidence?'必要依据已记录':'依据仍待核对'},
   ...(!report.casePlan||report.eight.length?[{label:'八纲判断',ok:report.eight.every(axis=>axis.correct),text:report.eight.every(axis=>axis.correct)?'已填写的维度与本例对应':'仍有维度与本例资料不符'}]:[]),
   ...(!report.casePlan||v.route==='formula'?[{label:'证候与治法',ok:report.pattern&&report.method,text:report.pattern&&report.method?'与本例资料对应':'证候或治法尚未对应'}]:[]),
-  report.needle?{label:'针灸选穴',ok:needleMatched,text:needleMatched?'所选穴位与本例研习参考一致，点击时机另记':'部分穴位与本例研习参考有差异，点击时机另记'}:{label:v.route==='formula'?'方剂与克数':'本次处置',ok:v.simulation?.version===2&&v.simulation.kind==='formula'?v.simulation.grade===100:v.route==='formula'?report.formula===true&&report.dose===true:report.matched,text:v.simulation?.version===2&&v.simulation.kind==='formula'?v.simulation.reason:v.route==='formula'?(report.formula===true?(report.dose===true?'方剂与克数均在本例研习范围':'方剂方向对应，配伍或克数仍待核对'):'方剂不在本例已核对方案内'):v.route==='observe'?'未开具方药，按观察记录核对':'本例按已封存处置记录保留'}
+  ...(report.needle?[{label:'针灸选穴',ok:needleMatched,text:needleMatched?'所选穴位与本例研习参考一致，点击时机另记':'部分穴位与本例研习参考有差异，点击时机另记'},
+   ...(report.needle.technique?(()=>{const expected=expectedNeedleTechnique(v.caseId),ok=report.needle!.technique===expected,name={bu:'补法',ping:'平法',xie:'泻法'};return [{label:'施针手法',ok,text:`本次${name[report.needle!.technique!]} · ${ok?'与本例「'+clinicalCase(v.caseId)?.eight.strength[0]+'」相合':'本例偏「'+clinicalCase(v.caseId)?.eight.strength[0]+'」，'+name[expected]+'更契合'}`}];})():[])]:[{label:v.route==='formula'?'方剂与克数':'本次处置',ok:v.simulation?.version===2&&v.simulation.kind==='formula'?v.simulation.grade===100:v.route==='formula'?report.formula===true&&report.dose===true:report.matched,text:v.simulation?.version===2&&v.simulation.kind==='formula'?v.simulation.reason:v.route==='formula'?(report.formula===true?(report.dose===true?'方剂与克数均在本例研习范围':'方剂方向对应，配伍或克数仍待核对'):'方剂不在本例已核对方案内'):v.route==='observe'?'未开具方药，按观察记录核对':'本例按已封存处置记录保留'}])
  ]:[];
  return {state,title,explanation,days,createdDay:course?.createdDay,reviewDay:course?.reviewDay,
   goals:observation?(v.followupRecord?.comparisons??[]).map(x=>({label:x.label,before:x.before,after:x.after,confirmed:true})):course?.goals.map(x=>({label:x.label,before:x.before,after:state==='recovered'?x.after:'目标：'+x.after+'（尚待核对）',confirmed:false}))??[],

@@ -24,3 +24,30 @@
 
 .clinic-app .pulse-continuous-station .pulse-reference-state{border:0;border-left:3px solid #b7914e;border-radius:0;box-shadow:none;background:transparent;padding:14px 12px}
 .clinic-app .pulse-continuous-station .pulse-honest{border:0;border-top:1px solid #ddcfb4;border-radius:0;background:transparent;padding:12px 0}
+
+/* Stable pulse graphics: translate a fixed-size layer instead of changing
+   layout every frame. Hold marks/meter fills never load or swap images. */
+.pulse-screen .pulse-note-motion {position:absolute;inset:0;pointer-events:none}
+.pulse-screen .pulse-note-motion > .paper-note {top:0}
+.pulse-screen .paper-note.hold {filter:none}
+.pulse-screen .paper-note.slide {filter:none}
+.pulse-screen .paper-note.slide > :is(img,.pulse-orb-fallback) {filter:var(--lane-filter)}
+.pulse-hold-mark {
+  display:block;box-sizing:border-box;width:100%;height:100%;pointer-events:none;
+  border:1px solid var(--pulse-hold-rim,#a3d3bc);border-radius:999px;
+  background:linear-gradient(90deg,var(--pulse-hold-edge,#267062),var(--pulse-hold-center,#a6d4bc) 52%,var(--pulse-hold-edge,#267062));
+  box-shadow:inset 0 0 0 1px #143b3540;
+}
+.lane-1 {--pulse-hold-rim:#d8bc7b;--pulse-hold-edge:#936a31;--pulse-hold-center:#e3c380}
+.lane-2 {--pulse-hold-rim:#99c2d4;--pulse-hold-edge:#3c7086;--pulse-hold-center:#a2cbd9}
+.pulse-screen .paper-note.slide > .pulse-hold-mark.paper-slide-tail {position:absolute;left:8px;top:-6px;width:16px;height:54px;transform:rotate(90deg);opacity:.72}
+.pulse-guide-note .pulse-hold-mark {width:20px;height:52px}
+.pulse-guide-note .pulse-hold-mark.guide-note-tail {width:16px;height:22px}
+.pulse-screen .pulse-legend .pulse-hold-mark {width:12px;height:22px}
+.pulse-lesson-gestures .pulse-hold-mark {width:20px;height:44px}
+.pulse-screen .pulse-stable-meter {height:9px;overflow:hidden;border-radius:8px;background:#ded5b9;pointer-events:none}
+.pulse-screen .pulse-stable-meter > span {display:block;width:100%;height:100%;transform-origin:left center;background:#387955;border-radius:inherit}
+.pulse-screen .pulse-hold-status .pulse-stable-meter {margin-top:5px}
+.pulse-screen .pulse-hold-status {border-width:2px}
+.pulse-screen .pulse-hold-status.ready {border-width:2px}
+.pulse-screen .pulse-time .pulse-time-meter {position:absolute;left:9px;right:9px;bottom:-6px;height:5px}

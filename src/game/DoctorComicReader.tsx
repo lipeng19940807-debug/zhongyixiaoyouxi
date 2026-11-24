@@ -3,7 +3,7 @@ import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,BookOpen} from '@phosphor-icons/react';
 import type {DoctorComic} from './doctor-comics';
 import type {ComicCompletion} from './comic-reading';
-import {emptyProgress,loadComicProgress,saveComicProgress,type ComicProgress,type ComicStorageScope} from './comic-progress';
+import {emptyProgress,loadComicProgress,loadComicShelfFromDatabase,mergeComicProgress,saveComicProgress,saveComicProgressToDatabase,type ComicProgress,type ComicStorageScope} from './comic-progress';
 import {comicPageUrl,comicSwipeDirection,createComicNeighbors} from './comic-page-loader';
 import '../li-ke-story.css';
 
@@ -22,13 +22,44 @@ export default function DoctorComicReader({story,scope,onExit,onComplete,onFinis
  const adjacent=useMemo(()=>createComicNeighbors(story.assetDirectory),[story.assetDirectory]);
  const [endIntent,setEndIntent]=useState(false),[atEnd,setAtEnd]=useState(false),[completionError,setCompletionError]=useState(''),[saving,setSaving]=useState(false);
  const heading=useRef<HTMLHeadingElement>(null),storyRef=useRef<HTMLElement>(null),endRef=useRef<HTMLParagraphElement>(null);
+ const dbQueue=useRef<Promise<void>>(Promise.resolve()),dbMode=useRef(false);
  const imageUrl=(index:number)=>comicPageUrl(story.assetDirectory,index);
  const persist=(patch:Partial<ComicProgress>={})=>{
   progress.current={...progress.current,...patch};
-  let ok=false;
-  try{ok=saveComicProgress(story.id,progress.current,localStorage,storageScope);}catch{/* Access can be denied by the host. */}
-  setSaved({...progress.current});setSaveError(!ok);return ok;
+  const snapshot:ComicProgress={...progress.current,visited:[...progress.current.visited]};
+  setSaved(snapshot);
+  if(!dbMode.current){
+   let ok=false;
+   try{ok=saveComicProgress(story.id,snapshot,localStorage,storageScope);}catch{/* Access can be denied by the host. */}
+   if(ok){setSaveError(false);return true;}
+  }
+  const run=async()=>{
+   const ok=await saveComicProgressToDatabase(story.id,snapshot,storageScope);
+   if(ok){dbMode.current=true;setSaveError(false);}
+   else setSaveError(true);
+  };
+  dbQueue.current=dbQueue.current.then(run,run);
+  return true;
  };
+ useEffect(()=>{
+  let cancelled=false;
+  loadComicShelfFromDatabase(storageScope).then(shelf=>{
+   if(cancelled||!shelf)return;
+   const fromDb=shelf.stories[story.id];
+   if(!fromDb)return;
+   dbMode.current=true;
+   const merged=mergeComicProgress(fromDb,progress.current);
+   progress.current=merged;
+   setSaved({...merged});
+   setSaveError(false);
+   if(pageRef.current===0&&merged.page>0){
+    const targetPage=Math.min(merged.page,story.pages.length-1);
+    pageRef.current=targetPage;
+    setPage(targetPage);
+   }
+  }).catch(()=>{/* ignore */});
+  return ()=>{cancelled=true;};
+ },[story.id,scope.clinicId]);
  const jump=(index:number,refresh=false)=>{
   if(turning.current||saving||index===pageRef.current||index<0||index>=story.pages.length)return;
   turning.current=true;const token=++request.current;setPageError(null);
@@ -66,10 +97,8 @@ export default function DoctorComicReader({story,scope,onExit,onComplete,onFinis
   const area=root.getBoundingClientRect(),target=end.getBoundingClientRect();
   setAtEnd(target.top>=area.top&&target.bottom<=area.bottom-100);
  };
- const complete=(retryCompletion=false)=>{
-  if(completing.current||!last||!loaded||!allLoaded||document.hidden||!(atEnd||retryCompletion&&completionQualified.current))return;
-  // A failed transaction already proved the actual reading endpoint on this exact loaded page.
-  // Explicit retry must not lose that proof when error text or foreground changes the viewport.
+ const complete=(explicit=false)=>{
+  if(completing.current||!last||!loaded||!allLoaded||document.hidden||!(explicit||atEnd||completionQualified.current))return;
   completionQualified.current=true;
   // Best-effort local page-progress save; do not block main clinic save (which has IndexedDB fallback).
   persist();
@@ -90,7 +119,7 @@ export default function DoctorComicReader({story,scope,onExit,onComplete,onFinis
  const navigation=<nav className="like-actions comic-fixed-navigation" aria-label="故事翻页">
   <button className="wood-action secondary" disabled={page===0||saving||pending!==null} onClick={()=>jump(Math.max(0,page-1))}><ArrowLeft size={18}/>上一页</button>
   <span className="comic-nav-position" data-testid="comic-page-position" aria-live="polite">{page+1} / {story.pages.length}</span>
-  <button className="wood-action" disabled={pending!==null||saving||last&&allLoaded} onClick={()=>last?jump(Array.from({length:story.pages.length},(_,index)=>index).find(index=>!saved.visited.includes(index))??0):jump(page+1)}>{last?(allLoaded?'末页':'继续未读页'):'下一页'}<ArrowRight size={18}/></button>
+  <button className="wood-action" disabled={pending!==null||saving||(last&&allLoaded&&!loaded)} onClick={()=>{if(last){if(allLoaded)complete(true);else jump(Array.from({length:story.pages.length},(_,index)=>index).find(index=>!saved.visited.includes(index))??0);}else jump(page+1);}}>{last?(allLoaded?'完成梦境':'继续未读页'):'下一页'}{!(last&&allLoaded)&&<ArrowRight size={18}/>}</button>
  </nav>;
  return <section className="like-story comic-direct-reader" ref={storyRef} onScroll={()=>{if(last&&loaded&&(storyRef.current?.scrollTop??0)>0)setEndIntent(true);checkEnd();}} onWheel={event=>{if(event.deltaY>0&&loaded)setEndIntent(true);}} onKeyDown={event=>{if(loaded&&['ArrowDown','PageDown','End',' '].includes(event.key))setEndIntent(true);}}>
   <header className="like-header"><button className="jade-back" aria-label="返回名医故事目录" onClick={exit}><ArrowLeft size={22}/></button><span>{story.name} · {story.title}</span></header>
