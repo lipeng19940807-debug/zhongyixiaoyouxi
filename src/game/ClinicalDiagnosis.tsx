@@ -1,3 +1,4 @@
+import SourceLink from '../h5/SourceLink';
 import ClinicDecisionFrame,{DecisionFeedback} from './ClinicDecisionFrame';
 import {prescriptionEvidenceMissing} from './treatment-result';
 import {requiredInquiryFacts,scoredInquiryOf} from './qinghe-inquiry';
@@ -216,11 +217,11 @@ export function ClinicalDiagnosis({game,onChange,onContinue,onObserve,onRoute}:P
    <button className="clinical-next" disabled={!caseDecisionComplete(draft)} onClick={onContinue}>下一步 · 选择处置 <ArrowRight size={19}/></button>
   </div>}
   {onObserve&&(!mustCompleteEight||allAxes)&&<button className="clinical-back" onClick={onObserve}>暂缓用药，先观察</button>}
-  {!openPlan&&<details className="clinical-sources"><summary><BookOpen size={17}/>本例编写依据</summary><p>{c.kind} · {c.authorship}</p>{c.sources.map(id=>{const source=sourceById(id);return <p key={id}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a><small>{source.scope}</small></p>;})}</details>}
+  {!openPlan&&<details className="clinical-sources"><summary><BookOpen size={17}/>本例编写依据</summary><p>{c.kind} · {c.authorship}</p>{c.sources.map(id=>{const source=sourceById(id);return <p key={id}><SourceLink href={source.url} target="_blank" rel="noreferrer">{source.title}</SourceLink><small>{source.scope}</small></p>;})}</details>}
  </ClinicDecisionFrame>;
 }
 export function ClinicalReportView({visit}:{visit:Visit}){
  const r=visit.clinicalReport;if(!r)return null;
  const doseIssue=(issue:string)=>{const [id,...rest]=issue.split('：');try{return getMaterial(id as HerbId)?.name?getMaterial(id as HerbId).name+'：'+rest.join('：'):issue;}catch{return issue;}};
- return <section className="clinical-sheet clinical-report"><span className="small-label">本次辨证复盘</span><h3>{r.needle?'选穴与点击已分别记录':r.matched?(visit.followupRecord?'本次变化与后续安排已核对':'方证与本例资料吻合'):'把待核对之处留在案头'}</h3><p>{r.summary}</p><ClinicalReview visit={visit}/><p>证候：{r.pattern?'一致':'需要重新对照'} · 治法：{r.method?'一致':'需要重新对照'} · 已记录依据：{r.evidence?'覆盖各维度':'尚未覆盖各维度'}</p>{r.missing.length>0&&<p>未采集：{r.missing.join('、')}</p>}{r.formula!==null&&<p>方药：{r.formula?(prescriptionEvidenceMissing(visit)?'配伍与克数符合本例，加味依据尚未记录':r.dose?'配伍与克数在本关研习范围':'克数或加味需核对'):'与已核对的本例方案不一致'}</p>}{r.doseIssues.map(x=><p key={x}>{doseIssue(x)}</p>)}{r.matchedRule&&<p>本次认可方案：{r.matchedRule}</p>}<p>{clinicalCase(visit.caseId)?.revision===r.caseRevision?clinicalCase(visit.caseId)?.differential:undefined}</p><details className="clinical-sources"><summary>查看依据与编写状态</summary><p>病例版本 {r.caseRevision} · 教学判定，尚未经执业中医逐案审稿。</p>{r.sources.map(id=>{const s=sourceById(id);return s?<p key={id}><a href={s.url} target="_blank" rel="noreferrer">{s.title}</a></p>:null;})}</details></section>;
+ return <section className="clinical-sheet clinical-report"><span className="small-label">本次辨证复盘</span><h3>{r.needle?'选穴与点击已分别记录':r.matched?(visit.followupRecord?'本次变化与后续安排已核对':'方证与本例资料吻合'):'把待核对之处留在案头'}</h3><p>{r.summary}</p><ClinicalReview visit={visit}/><p>证候：{r.pattern?'一致':'需要重新对照'} · 治法：{r.method?'一致':'需要重新对照'} · 已记录依据：{r.evidence?'覆盖各维度':'尚未覆盖各维度'}</p>{r.missing.length>0&&<p>未采集：{r.missing.join('、')}</p>}{r.formula!==null&&<p>方药：{r.formula?(prescriptionEvidenceMissing(visit)?'配伍与克数符合本例，加味依据尚未记录':r.dose?'配伍与克数在本关研习范围':'克数或加味需核对'):'与已核对的本例方案不一致'}</p>}{r.doseIssues.map(x=><p key={x}>{doseIssue(x)}</p>)}{r.matchedRule&&<p>本次认可方案：{r.matchedRule}</p>}<p>{clinicalCase(visit.caseId)?.revision===r.caseRevision?clinicalCase(visit.caseId)?.differential:undefined}</p><details className="clinical-sources"><summary>查看依据与编写状态</summary><p>病例版本 {r.caseRevision} · 教学判定，尚未经执业中医逐案审稿。</p>{r.sources.map(id=>{const s=sourceById(id);return s?<p key={id}><SourceLink href={s.url} target="_blank" rel="noreferrer">{s.title}</SourceLink></p>:null;})}</details></section>;
 }

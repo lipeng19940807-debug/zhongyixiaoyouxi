@@ -1,3 +1,4 @@
+import SourceLink from '../h5/SourceLink';
 import {useEffect,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,Pause,Play,Check,CheckCircle,Scales,Drop,Fire,Package,Minus,Plus,Leaf,BookOpen,ArrowCounterClockwise} from '@phosphor-icons/react';
 import {getCase,getMaterial,prescriptionName,type Game} from './model';
@@ -37,7 +38,7 @@ export default function DispensingRoom({game:g,onAction,onRoute}:Props){
     {done&&<><CheckCircle className="brew-done-seal" size={42} weight="duotone"/><h2>本次药已备好</h2><p>{dispensingSummary(s)}</p><p>下一步：说明本次安排，和患者约定复诊要核对的变化。</p><button className="wood-action" onClick={()=>onRoute('communicate')}>带着药签去沟通 <ArrowRight size={22}/></button></>}
    </div>
    {!done&&<button className="brew-assist" role="switch" aria-checked={s.assist} onClick={()=>run({type:'assist'})}><Leaf size={18}/>操作辅助 · {s.assist?'已开':'已关'}<small>只辅助称药与火候</small></button>}
-   <details className="brew-sources"><summary><BookOpen size={17}/>药签与煎药参考</summary><p>{profile.note}</p><p>火力、进度和等待已压缩为游戏操作。按当前处方逐味核对克数，不按插画里的药材辨认药方。</p>{Object.entries(s.weighed).map(([key,grams])=><span key={key}>{getMaterial(key as keyof typeof s.recipe)?.name} {grams}g · </span>)}{BREW_SOURCES.map(source=><p key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></p>)}</details>
+   <details className="brew-sources"><summary><BookOpen size={17}/>药签与煎药参考</summary><p>{profile.note}</p><p>火力、进度和等待已压缩为游戏操作。按当前处方逐味核对克数，不按插画里的药材辨认药方。</p>{Object.entries(s.weighed).map(([key,grams])=><span key={key}>{getMaterial(key as keyof typeof s.recipe)?.name} {grams}g · </span>)}{BREW_SOURCES.map(source=><p key={source.url}><SourceLink href={source.url} target="_blank" rel="noreferrer">{source.title}</SourceLink></p>)}</details>
   </div>
   {menu&&<div className="brew-pause" role="dialog" aria-label="煎药已暂停"><div className="brew-paper"><h2>{s.stage==='heat'&&!burned?'火候停在这一刻':'本次进度已保留'}</h2><p>本次阶段和药包已保留，暂停期间不会继续煎，也不会重复扣材料。</p><button className="wood-action" onClick={resume}>{burned?'返回重试这轮':done?'返回完成记录':'继续这次操作'} <Play size={20}/></button><button className="wood-action secondary" onClick={()=>leave('adjust')}>回看处方</button><button className="wood-action secondary" onClick={()=>leave('home')}>暂存回医馆</button></div></div>}
  </section>;

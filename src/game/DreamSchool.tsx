@@ -1,3 +1,4 @@
+import SourceLink from '../h5/SourceLink';
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import { ArrowLeft, ArrowRight, Pause, Play, Leaf, Check, HandPalm, BookOpen, Drop, Fire, X } from '@phosphor-icons/react';
 import * as Dialog from '@radix-ui/react-dialog';
@@ -101,8 +102,8 @@ export default function DreamSchool({game,session:s,onChange,onIdentifyNeedle,on
     <Dialog.Title>足三里 · 足阳明胃经</Dialog.Title>
     <Dialog.Description>从铜人的膝盖往下找，留意小腿前外侧。认穴圈记录所选部位，亮点训练靶记录点击时机。</Dialog.Description>
     <div className="dream-acupoint-sources">
-     <a href="https://iris.who.int/bitstream/handle/10665/353407/9789290613831-eng.pdf" target="_blank" rel="noreferrer">WHO 穴位定位标准</a>
-     <a href="https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202403/t20240321_3595754.html" target="_blank" rel="noreferrer">北京市卫健委定位资料</a>
+     <SourceLink href="https://iris.who.int/bitstream/handle/10665/353407/9789290613831-eng.pdf" target="_blank" rel="noreferrer">WHO 穴位定位标准</SourceLink>
+     <SourceLink href="https://wjw.beijing.gov.cn/bmfw_20143/jkzs/jksh/202403/t20240321_3595754.html" target="_blank" rel="noreferrer">北京市卫健委定位资料</SourceLink>
     </div>
     <Action onClick={()=>setShowChart(false)}>对照好，回练习</Action>
    </Dialog.Content>

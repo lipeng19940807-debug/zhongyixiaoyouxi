@@ -1,0 +1,5 @@
+.xhs-startup { max-width: 26em; margin: 0 auto; padding: 104px 28px 24px; color: #40372e; }
+.xhs-startup p { line-height: 1.6; }
+.h5-game, .h5-sheet { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.h5-game input, .h5-game textarea, .h5-sheet textarea { -webkit-user-select: text; user-select: text; -webkit-touch-callout: default; }
+.xhs-save-text { display: block; width: 100%; min-height: 7em; margin: 10px 0; padding: 8px; background: #fff9ee; color: #40372e; border: 1px solid #d9c5a7; border-radius: 8px; }

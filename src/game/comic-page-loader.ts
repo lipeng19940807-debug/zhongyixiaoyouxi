@@ -1,3 +1,4 @@
+import { packedAsset } from '../h5/packed-assets';
 export const comicPageUrl=(directory:string,index:number)=>import.meta.env.BASE_URL+'assets/game/'+directory+'/page-'+String(index+1).padStart(2,'0')+'.webp';
 type PendingImage={image:HTMLImageElement;ready:Promise<boolean>;decoded:boolean;cancel:()=>void};
 function requestPage(url:string,decode:boolean,priority:'low'|'auto'|'high'):PendingImage{
@@ -25,8 +26,14 @@ function requestPage(url:string,decode:boolean,priority:'low'|'auto'|'high'):Pen
  timer=window.setTimeout(()=>finish(image.complete&&image.naturalWidth>0),4000);
  image.onload=()=>{void handleLoad();};
  image.onerror=()=>finish(false);
- image.src=url;
- if(image.complete&&image.naturalWidth>0){void handleLoad();}
+ function assign(source:string){
+  if(done)return;
+  image.src=source;
+  if(image.complete&&image.naturalWidth>0)void handleLoad();
+ }
+ const pending=packedAsset(url);
+ if(pending)void pending.then(assign);
+ else assign(url);
  return item;
 }
 /** In the reader retain at most the visible page plus the two adjacent decoded images. */

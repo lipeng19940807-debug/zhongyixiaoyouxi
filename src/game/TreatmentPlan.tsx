@@ -1,3 +1,4 @@
+import SourceLink from '../h5/SourceLink';
 import {planEvidence,planTargets,type PlanTarget} from './three-patient-plan';
 import {requiredInquiryFacts,scoredInquiryOf} from './qinghe-inquiry';
 import {guidanceFactLabel} from './clinical-guidance';
@@ -120,11 +121,11 @@ export default function TreatmentPlan({game:g,update,onBack,onCommit,onObserve,o
    <p>{ev.goals.map(goal=>goal.name+'：'+(goal.ok?'已核对':'待核对')).join('；')}。配伍结构：{ev.structure?'基础方保留':'药味待核对'}。</p>
    <p>{medical?.differential??'旧案按原始资料保留。'}</p>
    {ev.report?.doseIssues.map(x=><p key={x}>{x.replace(/^([^：]+)：/,(_,id:string)=>(MATERIALS.find(m=>m.id===id)?.name??id)+'：')}</p>)}
-   {ev.properties&&<p>当前药味：{ev.properties.text}。性味不会随加减克数改变。<a href={ev.properties.source} target="_blank" rel="noreferrer">药材资料</a></p>}
+   {ev.properties&&<p>当前药味：{ev.properties.text}。性味不会随加减克数改变。<SourceLink href={ev.properties.source} target="_blank" rel="noreferrer">药材资料</SourceLink></p>}
    {f&&<p>{f.origin}</p>}
    {f?.doseNote&&<p>{f.doseNote}</p>}
    {!f?.doseNote&&<p>参考区间为本例游戏研习规则，不是现实用药建议。</p>}
-   {f?.sources.map(x=><a key={x.url} href={x.url} target="_blank" rel="noreferrer">{x.title}</a>)}
+   {f?.sources.map(x=><SourceLink key={x.url} href={x.url} target="_blank" rel="noreferrer">{x.title}</SourceLink>)}
   </div>
   <CareAction quiet onClick={()=>setSources(false)}>返回加减</CareAction>
  </PlanDialog>}

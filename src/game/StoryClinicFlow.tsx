@@ -1,3 +1,4 @@
+import { isXiaohongshu } from '../h5/channel';
 import {storyExamFor,storyExamChoice,storyQuestionOptions} from './story-exam-pilot';
 import type {Clue} from './content';
 import {useEffect,useRef,useState} from 'react';
@@ -91,10 +92,10 @@ export function StoryVoiceEvidence({c,act,onBack}:Pick<Base,'c'|'act'>&{onBack:(
  const mark=(set:(v:(x:number[])=>number[])=>void,i:number)=>set(xs=>xs.includes(i)?xs:[...xs,i]);
  return <ClinicDecisionFrame name={c.name}>
   <div className="clinical-sheet" data-testid="story-voice-evidence">
-   <h3>{night?'听他和同屋怎么说':'听前后两段，留意哪里停住'}</h3><p>{night?'是两段虚构合成口述，不是当夜录音，没有播放未知的咳声。也可只读字幕。':'声音为本机合成的虚构演绎，不是患者录音。也可只读字幕，声音大小不说明不适程度。'}</p>
+   <h3>{isXiaohongshu?'对照两段口述':night?'听他和同屋怎么说':'听前后两段，留意哪里停住'}</h3><p>{isXiaohongshu?'通过文字对照两段虚构口述，查找本次线索。':night?'是两段虚构合成口述，不是当夜录音，没有播放未知的咳声。也可只读字幕。':'声音为本机合成的虚构演绎，不是患者录音。也可只读字幕，声音大小不说明不适程度。'}</p>
    <div className="story-voices">{clips.map((a,i)=><article key={a.file}><b>{a.label}</b>
-    <audio ref={el=>{audio.current[i]=el;}} controls preload="none" src={AUDIO_ART+a.file} aria-label={a.label}
-     onPlay={()=>audio.current.forEach((el,j)=>{if(i!==j)el?.pause();})} onEnded={()=>mark(setHeard,i)}/>
+    {!isXiaohongshu&&<audio ref={el=>{audio.current[i]=el;}} controls preload="none" src={AUDIO_ART+a.file} aria-label={a.label}
+     onPlay={()=>audio.current.forEach((el,j)=>{if(i!==j)el?.pause();})} onEnded={()=>mark(setHeard,i)}/>}
     <details onToggle={e=>{if(e.currentTarget.open)mark(setRead,i);}}><summary>读片段{['一','二'][i]}字幕</summary><p>{a.caption}</p></details></article>)}</div>
    <button type="button" className="clinical-next" disabled={!ready} onClick={()=>act({type:'reviewStoryAudio',mode})}>记录听读对照 · 核对依据 <ArrowRight size={19}/></button>
    <button type="button" className="clinical-back" onClick={()=>act({type:'observeStory',marked:false})}>暂未对照 · 保留缺口</button>

@@ -1,3 +1,4 @@
+import { gameDeviceStorage } from '../h5/channel';
 import {clinicalCase} from './clinical';
 import { useEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
@@ -91,7 +92,7 @@ const seenGuides = new Set<GuideLevel>();
 // Tutorial acknowledgement is local UI state, separate from the clinic save.
 function hasSeenGuide(level: GuideLevel) {
   if (seenGuides.has(level)) return true;
-  try { return hasSeenPulseGuide(localStorage, level); }
+  try { return hasSeenPulseGuide(gameDeviceStorage(), level); }
   catch { return false; }
 }
 
@@ -99,7 +100,7 @@ function rememberGuide(level: GuideLevel) {
   const covered: GuideLevel[] = level === 'gestures' ? ['tap', 'gestures'] : ['tap'];
   for (const kind of covered) {
     seenGuides.add(kind);
-    try { rememberPulseGuide(localStorage, kind); }
+    try { rememberPulseGuide(gameDeviceStorage(), kind); }
     catch { /* Session acknowledgement is enough to continue playing. */ }
   }
 }

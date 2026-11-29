@@ -1,3 +1,4 @@
+import SourceLink from '../h5/SourceLink';
 import {ArrowRight,Check,Sparkle,Target} from '@phosphor-icons/react';
 import {clinicalCase,clinicalNeedleBasis,clinicalNeedleRule,QINGHE_NEEDLE,sourceById,type ClinicalNeedleReport} from './clinical';
 import {CareAction,CareScene} from './CareScene';
@@ -166,7 +167,7 @@ export default function ClinicalNeedlePlan({game,review=false,technique,onTechni
      </div>
 
      {rule.sources.length>0&&<details className="clinical-needle-source"><summary>查看本例配穴参考</summary>{isQinghe&&<p>公开资料将足三里、中脘、内关列为餐后不适常用配穴示例，本例以这三穴作为教学配穴。</p>}
-      {rule.sources.map(id=>{const source=sourceById(id);return <a key={id} href={source.url} target="_blank" rel="noreferrer">{source.title}</a>;})}
+      {rule.sources.map(id=>{const source=sourceById(id);return <SourceLink key={id} href={source.url} target="_blank" rel="noreferrer">{source.title}</SourceLink>;})}
      </details>}
     </>}
     <p className="clinical-needle-note">本轮为教学铜人配穴与候气模拟，非现实针刺操作指导。</p>

@@ -1,3 +1,5 @@
+import SourceLink from '../h5/SourceLink';
+import { gameDeviceStorage, isXiaohongshu } from '../h5/channel';
 import {createPortal} from 'react-dom';
 import {useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {ArrowLeft,ArrowRight,BookOpen} from '@phosphor-icons/react';
@@ -8,9 +10,9 @@ import {comicPageUrl,comicSwipeDirection,createComicNeighbors} from './comic-pag
 import '../li-ke-story.css';
 
 export type ComicFinishResult={saved:boolean;awarded?:boolean;error?:string;levelBefore?:number;levelAfter?:number};
-export type DoctorComicReaderProps={story:DoctorComic;scope:ComicStorageScope;onExit:()=>void;onComplete:(proof:ComicCompletion)=>ComicFinishResult;onFinished:(result:ComicFinishResult)=>void};
+export type DoctorComicReaderProps={story:DoctorComic;scope:ComicStorageScope;onExit:()=>void;onComplete:(proof:ComicCompletion)=>ComicFinishResult|Promise<ComicFinishResult>;onFinished:(result:ComicFinishResult)=>void};
 export default function DoctorComicReader({story,scope,onExit,onComplete,onFinished}:DoctorComicReaderProps){
- const [initial]=useState(()=>{try{return loadComicProgress(story.id,localStorage,scope);}catch{return {progress:emptyProgress(),error:true,legacy:false};}});
+ const [initial]=useState(()=>{try{return loadComicProgress(story.id,gameDeviceStorage(),scope);}catch{return {progress:emptyProgress(),error:true,legacy:false};}});
  const storageScope={...scope,fromLegacy:initial.legacy===true};
  const progress=useRef<ComicProgress>(initial.progress);
  const [saved,setSaved]=useState(initial.progress),[saveError,setSaveError]=useState(initial.error);
@@ -22,7 +24,7 @@ export default function DoctorComicReader({story,scope,onExit,onComplete,onFinis
  const adjacent=useMemo(()=>createComicNeighbors(story.assetDirectory),[story.assetDirectory]);
  const [endIntent,setEndIntent]=useState(false),[atEnd,setAtEnd]=useState(false),[completionError,setCompletionError]=useState(''),[saving,setSaving]=useState(false);
  const heading=useRef<HTMLHeadingElement>(null),storyRef=useRef<HTMLElement>(null),endRef=useRef<HTMLParagraphElement>(null);
- const dbQueue=useRef<Promise<void>>(Promise.resolve()),dbMode=useRef(false);
+ const dbQueue=useRef<Promise<void>>(Promise.resolve()),dbMode=useRef(isXiaohongshu);
  const imageUrl=(index:number)=>comicPageUrl(story.assetDirectory,index);
  const persist=(patch:Partial<ComicProgress>={})=>{
   progress.current={...progress.current,...patch};
@@ -30,7 +32,7 @@ export default function DoctorComicReader({story,scope,onExit,onComplete,onFinis
   setSaved(snapshot);
   if(!dbMode.current){
    let ok=false;
-   try{ok=saveComicProgress(story.id,snapshot,localStorage,storageScope);}catch{/* Access can be denied by the host. */}
+   try{ok=saveComicProgress(story.id,snapshot,gameDeviceStorage(),storageScope);}catch{/* Access can be denied by the host. */}
    if(ok){setSaveError(false);return true;}
   }
   const run=async()=>{
@@ -97,13 +99,13 @@ export default function DoctorComicReader({story,scope,onExit,onComplete,onFinis
   const area=root.getBoundingClientRect(),target=end.getBoundingClientRect();
   setAtEnd(target.top>=area.top&&target.bottom<=area.bottom-100);
  };
- const complete=(explicit=false)=>{
+ const complete=async(explicit=false)=>{
   if(completing.current||!last||!loaded||!allLoaded||document.hidden||!(explicit||atEnd||completionQualified.current))return;
   completionQualified.current=true;
   // Best-effort local page-progress save; do not block main clinic save (which has IndexedDB fallback).
   persist();
   completing.current=true;setSaving(true);
-  const outcome=onComplete({version:1,clinicId:scope.clinicId,storyId:story.id,assetDirectory:story.assetDirectory,loadedPages:[...progress.current.visited],lastPage:page,endReached:true});
+  const outcome=await onComplete({version:1,clinicId:scope.clinicId,storyId:story.id,assetDirectory:story.assetDirectory,loadedPages:[...progress.current.visited],lastPage:page,endReached:true});
   if(outcome.saved){onFinished(outcome);return;}
   completing.current=false;setSaving(false);setCompletionError(outcome.error??'阅读奖励尚未保存');
  };
@@ -115,7 +117,7 @@ export default function DoctorComicReader({story,scope,onExit,onComplete,onFinis
  },[last,loaded,atEnd,allLoaded,completionError]);
  useEffect(()=>{const changed=()=>{if(document.hidden){setEndIntent(false);setAtEnd(false);}};document.addEventListener('visibilitychange',changed);return()=>document.removeEventListener('visibilitychange',changed);},[]);
  const exit=()=>{request.current++;turning.current=false;adjacent.clear();persist();onExit();};
- const sources=<><p>{story.evidence}</p><p>{story.boundary}</p>{story.sources?.map(source=><p key={source.url}><a href={source.url} target="_blank" rel="noreferrer">{source.title}</a></p>)}</>;
+ const sources=<><p>{story.evidence}</p><p>{story.boundary}</p>{story.sources?.map(source=><p key={source.url}><SourceLink href={source.url} target="_blank" rel="noreferrer">{source.title}</SourceLink></p>)}</>;
  const navigation=<nav className="like-actions comic-fixed-navigation" aria-label="故事翻页">
   <button className="wood-action secondary" disabled={page===0||saving||pending!==null} onClick={()=>jump(Math.max(0,page-1))}><ArrowLeft size={18}/>上一页</button>
   <span className="comic-nav-position" data-testid="comic-page-position" aria-live="polite">{page+1} / {story.pages.length}</span>

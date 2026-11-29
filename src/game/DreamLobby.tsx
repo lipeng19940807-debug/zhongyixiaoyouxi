@@ -1,3 +1,4 @@
+import { gameDeviceStorage } from '../h5/channel';
 import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'react';
 import {ArrowLeft,ArrowRight,CheckCircle,LockSimple} from '@phosphor-icons/react';
 import {type Game} from './model';
@@ -14,7 +15,7 @@ const NEEDLE_REWARDS:Record<string,{label:string;detail:string}>={
  'cheng_danan-comic12-v1':{label:'读毕解锁 · 候气判定更从容',detail:'临床施针的亮点窗口会放宽'},
  'cheng_xinnong-comic12-v1':{label:'读毕解锁 · 结案配穴点拨',detail:'针案结案时显示程莘农点拨'},
 };
-type Props={game:Game;onRoute:(route:string,extra?:Partial<Game>)=>void;onComplete:(proof:ComicCompletion)=>ComicFinishResult};
+type Props={game:Game;onRoute:(route:string,extra?:Partial<Game>)=>void;onComplete:(proof:ComicCompletion)=>ComicFinishResult|Promise<ComicFinishResult>};
 export default function DreamLobby({game,onRoute,onComplete}:Props){
  const [index,setIndex]=useState(0);
  const [storyOpen,setStoryOpen]=useState<string|null>(null);
@@ -31,7 +32,7 @@ export default function DreamLobby({game,onRoute,onComplete}:Props){
   loadComicShelfFromDatabase(scope).then(shelf=>{if(!cancelled&&shelf)setDbShelf(shelf);}).catch(()=>{/* ignore */});
   return ()=>{cancelled=true;};
  },[activeComic,scope.clinicId]);
- const localLoaded=loadComicProgress(displayed.id,localStorage,scope);
+ const localLoaded=loadComicProgress(displayed.id,gameDeviceStorage(),scope);
  const dbEntry=dbShelf?.stories[displayed.id];
  const progress=dbEntry?mergeComicProgress(localLoaded.progress,dbEntry):localLoaded.progress;
  const {open,completed,virtue,threshold}=storyAccess(game,displayed.id,progress);

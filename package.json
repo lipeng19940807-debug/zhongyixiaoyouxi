@@ -28,7 +28,9 @@
     "test:settlement": "tsc --ignoreConfig --outDir qa/test-build --module NodeNext --moduleResolution NodeNext --target ES2022 --skipLibCheck --resolveJsonModule src/game/treatment-result.ts src/game/qinghe-inquiry.ts src/game/patient-inquiry-content.ts src/game/unified-clinical-cases.ts && node --test tests/settlement-reasoning.test.mjs",
     "test:observe-gesture": "tsc --ignoreConfig --outDir qa/test-build --module NodeNext --moduleResolution NodeNext --target ES2022 --skipLibCheck --resolveJsonModule src/game/observation.ts && node --test tests/observation-gesture.test.mjs",
     "test:story-inquiry": "tsc --ignoreConfig --outDir qa/test-build --module NodeNext --moduleResolution NodeNext --target ES2022 --skipLibCheck --resolveJsonModule src/game/story-exam-pilot.ts src/game/story-clinic.ts && node --test tests/story-inquiry-options.test.mjs",
-    "test:save": "npm run test:game && node --test tests/save-reliability.test.mjs tests/cloud-save.test.mjs"
+    "test:save": "npm run test:game && node --test tests/save-reliability.test.mjs tests/cloud-save.test.mjs",
+    "build:xiaohongshu": "npm run check:runtime && tsc && node scripts/build-xiaohongshu.mjs",
+    "test:xiaohongshu": "node --test tests/xiaohongshu-package.verification.mjs"
   },
   "dependencies": {
     "@fontsource/roboto": "5.2.10",
@@ -46,6 +48,7 @@
     "@types/react": "19.2.17",
     "@types/react-dom": "19.2.3",
     "@vitejs/plugin-react": "6.0.3",
+    "esbuild": "0.28.2",
     "typescript": "7.0.2",
     "vite": "8.1.3"
   }

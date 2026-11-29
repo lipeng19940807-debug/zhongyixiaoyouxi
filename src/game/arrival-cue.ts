@@ -1,3 +1,4 @@
+import { gameDeviceStorage } from '../h5/channel';
 import {useEffect} from 'react';
 import {playGameSound} from './game-audio';
 import {ARRIVAL_CUE_KEY,clearArrivalCueMarker,readArrivalCueRaw,writeArrivalCueRaw} from './local-markers.js';
@@ -10,7 +11,7 @@ let resetPending = false;
 // A successful save switch starts a fresh baseline, even if storage removal fails.
 export function resetArrivalCue() {
  resetPending = true;
- try { clearArrivalCueMarker(localStorage); } catch { /* baseline remains pending in memory */ }
+ try { clearArrivalCueMarker(gameDeviceStorage()); } catch { /* baseline remains pending in memory */ }
 }
 type Seen = {day:number; ids:string[]};
 export function nextArrivalMarker(previous:Seen|null, day:number, ids:string[]):{marker:Seen;isNew:boolean} {
@@ -25,7 +26,7 @@ export function useArrivalCue(day:number, ids:string[], enabled:boolean, saveSta
  const group=JSON.stringify([...new Set(ids)].sort());
  useEffect(()=>{
   try {
-   const raw=readArrivalCueRaw(localStorage);
+   const raw=readArrivalCueRaw(gameDeviceStorage());
    let previous:Seen|null=null;
    if(raw && !resetPending){
     const value:unknown=JSON.parse(raw);
@@ -33,7 +34,7 @@ export function useArrivalCue(day:number, ids:string[], enabled:boolean, saveSta
    }
    const result=nextArrivalMarker(previous,day,JSON.parse(group));
    const serialized=JSON.stringify(result.marker);
-   if(!writeArrivalCueRaw(localStorage,serialized)) return;
+   if(!writeArrivalCueRaw(gameDeviceStorage(),serialized)) return;
    resetPending = false;
    // Mark arrivals even while muted; enabling sound later must not replay them.
    if(result.isNew && enabled) playGameSound('arrival-cough');

@@ -15,7 +15,7 @@ export type GrowthResult =
 
 type Props = {
   game: Game;
-  onAllocate: (intent: GrowthIntent) => GrowthResult;
+  onAllocate: (intent: GrowthIntent) => GrowthResult | Promise<GrowthResult>;
   onBack: () => void;
   onSettings: () => void;
   fromSettlement: boolean;
@@ -157,12 +157,12 @@ export default function GrowthScene({ game, onAllocate, onBack, onSettings, from
     else historyEntry.current = null;
   }
 
-  function confirmAllocation() {
+  async function confirmAllocation() {
     const current = activeSheet.current;
     if (current?.kind !== 'allocation' || !branch || !canSubmit || submitting.current) return;
     submitting.current = true;
     try {
-      const outcome = onAllocate(current.intent);
+      const outcome = await onAllocate(current.intent);
       if (outcome.kind === 'saved') {
         closeSheet();
         setReceipt('已记录：' + branch.name.split('：').at(-1));
