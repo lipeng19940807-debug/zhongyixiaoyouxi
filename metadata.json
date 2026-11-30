@@ -1,0 +1,6 @@
+{
+  "name": "中医练习生 · 针灸H5体验工坊",
+  "description": "《中医练习生》H5 针灸交互优化原型，包含29穴分区缩放铜人、补平泻三手法差异化手感、得气视听震动反馈与24+6结案复盘。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
